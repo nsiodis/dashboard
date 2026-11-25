@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дашборд выручки «Розница» — май–ноябрь 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14100a; --bg2:#181309; --surface:#20180e; --surface2:#261d11; --overlay:#2c2214;
+  --border:#3b2e1a; --border2:#54401f;
+  --text:#f4ead6; --muted:#b7a78d; --faint:#8a7b62;
+  --amber:#f5a524; --amber2:#ffb020; --copper:#ff7847; --cyan:#38d6e0; --magenta:#ff4fa3;
+  --green:#46d68c; --red:#ff5c5c; --violet:#b48bff; --blue:#5b8cff;
+  --grad-amber:linear-gradient(135deg,#ffb020,#ff7847);
+  --f-ui:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
+  --f-disp:'Unbounded',var(--f-ui);
+  --hh:150px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:#8a6a2a #181309;scrollbar-width:thin}
+body{background:var(--bg);color:var(--text);font-family:var(--f-ui);font-size:14px;line-height:1.45;overflow-x:hidden}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg2);border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a6a2a,#6b5426);border-radius:8px;border:3px solid var(--bg2)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#f5a524,#c97f16)}
+::selection{background:rgba(245,165,36,.35)}
+.bg-aurora{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 520px at 8% -6%,rgba(245,165,36,.14),transparent 60%),
+   radial-gradient(820px 560px at 96% 12%,rgba(56,214,224,.09),transparent 62%),
+   radial-gradient(760px 620px at 55% 108%,rgba(255,79,163,.08),transparent 60%),
+   radial-gradient(520px 380px at 30% 55%,rgba(180,139,255,.05),transparent 65%),
+   var(--bg);}
+.bg-grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");}
+.container{max-width:1460px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:60;background:rgba(20,16,10,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.hline{height:2px;background:linear-gradient(90deg,#f5a524,#ff7847,#ff4fa3,#38d6e0,#46d68c,#f5a524);background-size:280% 100%;animation:hue 16s linear infinite;opacity:.85}
+@keyframes hue{to{background-position:280% 0}}
+.hrow{display:flex;align-items:center;gap:18px;padding:13px 0 8px;flex-wrap:wrap}
+.brand{min-width:0}
+.eyebrow{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:var(--amber);font-weight:700}
+h1{font-family:var(--f-disp);font-size:16.5px;font-weight:600;letter-spacing:.2px;line-height:1.3}
+h1 span{color:var(--muted);font-weight:500}
+.src{font-size:11px;color:var(--faint);font-family:var(--f-mono);margin-top:2px}
+.hmeta{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);font-family:var(--f-mono);border:1px solid var(--border);background:var(--surface);padding:7px 12px;border-radius:99px;white-space:nowrap}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(70,214,140,.55)}70%{box-shadow:0 0 0 9px rgba(70,214,140,0)}100%{box-shadow:0 0 0 0 rgba(70,214,140,0)}}
+.hrow2{display:flex;align-items:center;gap:12px;padding:4px 0 9px}
+.plabel{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--faint);font-weight:700;flex:0 0 auto}
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);padding:4px;border-radius:13px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;color:var(--muted);font-family:var(--f-ui);font-size:12.5px;font-weight:700;padding:8px 13px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:all .22s;display:flex;align-items:center;gap:7px}
+.tab:hover{color:var(--text);background:rgba(245,165,36,.08)}
+.tab.on{background:var(--grad-amber);color:#221503;box-shadow:0 4px 18px rgba(245,165,36,.35)}
+.tab.on svg{stroke:#221503}
+.tab svg{stroke:var(--muted)}
+.ttag{font-size:8.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:2px 6px;border-radius:5px;font-family:var(--f-mono)}
+.ttag.real{color:var(--green);background:rgba(70,214,140,.12);border:1px solid rgba(70,214,140,.4)}
+.ttag.model{color:var(--faint);background:rgba(138,123,98,.1);border:1px solid rgba(138,123,98,.35)}
+.tab.on .ttag.real{color:#0d3a24;background:rgba(70,214,140,.55);border-color:transparent}
+.tab.on .ttag.model{color:#4a3a1c;background:rgba(34,21,3,.14);border-color:transparent}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:0 0 auto;font-size:11px;font-weight:600;color:var(--faint);text-decoration:none;border:1px solid var(--border);padding:5px 11px;border-radius:99px;transition:all .2s;background:rgba(32,24,14,.6)}
+.chips a:hover{color:var(--amber);border-color:var(--border2)}
+.chips a.on{color:var(--amber);border-color:rgba(245,165,36,.55);background:rgba(245,165,36,.1)}
+main{padding:20px 0 10px}
+.srcnote{display:flex;align-items:flex-start;gap:11px;border:1px solid rgba(70,214,140,.35);background:linear-gradient(90deg,rgba(70,214,140,.09),rgba(70,214,140,.02));border-radius:13px;padding:11px 15px;margin-bottom:16px;font-size:12px;color:var(--muted);line-height:1.55}
+.srcnote svg{flex:0 0 auto;margin-top:1px;stroke:var(--green)}
+.srcnote b{color:var(--text)}
+.srcnote .real{color:var(--green);font-weight:800}
+.srcnote .mdl{color:var(--amber);font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(184px,1fr));gap:14px;margin-bottom:20px}
+.kpi{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:15px;padding:15px 16px 14px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-amber);opacity:.55}
+.kpi:hover{border-color:var(--border2);transform:translateY(-2px)}
+.kpi-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.kpi-ic{width:26px;height:26px;border-radius:8px;background:rgba(245,165,36,.12);border:1px solid rgba(245,165,36,.3);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.kpi-ic svg{stroke:var(--amber)}
+.kpi-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);font-weight:700;line-height:1.25}
+.kpi-val{font-family:var(--f-mono);font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.kpi-sub{font-size:11px;color:var(--faint);margin-top:5px;font-family:var(--f-mono)}
+.kpi-bar{height:5px;background:#3a2e1d;border-radius:4px;margin-top:9px;overflow:hidden}
+.kpi-bar div{height:100%;border-radius:4px;background:var(--grad-amber);width:0;transition:width .9s cubic-bezier(.22,1,.36,1)}
+.kdelta{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;font-family:var(--f-mono);padding:2px 8px;border-radius:99px;margin-top:6px}
+.kdelta.pos{color:var(--green);background:rgba(70,214,140,.12)}
+.kdelta.neg{color:var(--red);background:rgba(255,92,92,.12)}
+.kdelta.neu{color:var(--muted);background:rgba(183,167,141,.1)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:linear-gradient(180deg,#221a10,#1c150c);border:1px solid var(--border);border-radius:17px;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:border-color .25s;scroll-margin-top:calc(var(--hh) + 14px);min-width:0}
+.card:hover{border-color:var(--border2)}
+.span12{grid-column:span 12}.span7{grid-column:span 7}.span5{grid-column:span 5}
+.pre{opacity:0;transform:translateY(20px)}
+.pre.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.card-head{display:flex;align-items:center;gap:11px;padding:17px 20px 0;flex-wrap:wrap}
+.idx{font-family:var(--f-mono);font-size:10.5px;font-weight:700;color:var(--amber);border:1px solid rgba(245,165,36,.45);background:rgba(245,165,36,.08);padding:3px 7px;border-radius:7px}
+.card-head h2{font-size:15px;font-weight:800;letter-spacing:.1px}
+.csub{margin-left:auto;font-size:11px;color:var(--faint);font-family:var(--f-mono)}
+.card-body{padding:14px 20px 20px}
+.chart{width:100%;height:320px;position:relative}
+.chart.tall{height:352px}
+.chart.short{height:262px}
+.chart svg{width:100%;height:100%;display:block;overflow:visible}
+.gl{stroke:rgba(245,165,36,.09);stroke-width:1}
+.gl0{stroke:rgba(245,165,36,.22)}
+.yl,.xl{font-family:var(--f-mono);font-size:10px;fill:var(--faint)}
+.gd{stroke:rgba(183,167,141,.3);stroke-dasharray:3 4}
+.gt{font-family:var(--f-mono);font-size:9.5px;fill:var(--muted)}
+.ln{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.ar{opacity:0;transition:opacity 1s ease .25s}
+.ar.in{opacity:1}
+.hv{transition:opacity .15s;pointer-events:none}
+.hl{stroke:rgba(244,234,214,.4);stroke-width:1;stroke-dasharray:2 3}
+.ov{cursor:crosshair}
+.bar{transform-box:fill-box;transform-origin:50% 100%;transition:transform .75s cubic-bezier(.22,1,.36,1),filter .15s}
+.bv{font-family:var(--f-mono);font-size:10.5px;font-weight:700;fill:var(--text)}
+.bg-l{font-family:var(--f-ui);font-size:11.5px;font-weight:700;fill:var(--muted)}
+.bg-s{font-family:var(--f-mono);font-size:10px;fill:var(--faint)}
+.gbg{fill:rgba(245,165,36,.06);opacity:0;transition:opacity .15s}
+.dseg{fill:none;transition:stroke-width .2s;cursor:pointer}
+.dc-val{font-family:var(--f-mono);font-size:25px;font-weight:700;fill:var(--text);text-anchor:middle}
+.dc-lab{font-family:var(--f-mono);font-size:9.5px;fill:var(--faint);text-anchor:middle}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.lg-chip{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--border);background:var(--surface);padding:5px 11px;border-radius:99px;cursor:pointer;transition:all .2s;font-family:var(--f-ui)}
+.lg-chip:hover{border-color:var(--border2);color:var(--text)}
+.lg-chip.off{opacity:.38;filter:grayscale(.7)}
+.lg-chip .dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.lg-chip small{font-family:var(--f-mono);font-weight:500;color:var(--faint)}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block;flex:0 0 auto}
+.miniseg{display:inline-flex;gap:3px;background:var(--surface);border:1px solid var(--border);padding:3px;border-radius:10px}
+.miniseg button{border:0;background:transparent;color:var(--muted);font-family:var(--f-ui);font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:7px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.miniseg button:hover{color:var(--text)}
+.miniseg button.on{background:var(--grad-amber);color:#221503}
+.miniseg button svg{stroke:currentColor}
+.compwrap{margin-top:14px;border-top:1px dashed var(--border);padding-top:12px}
+.comptitle{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:var(--faint);font-weight:800;margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.comptitle b{margin-left:auto;font-family:var(--f-mono);color:var(--muted);font-size:11px;letter-spacing:0;font-weight:700}
+.compbar{display:flex;height:28px;border-radius:9px;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
+.compseg{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:10.5px;font-weight:700;color:#1a1206;transition:filter .2s;min-width:0;cursor:default}
+.compseg:hover{filter:brightness(1.18)}
+.compseg span{white-space:nowrap;overflow:hidden;padding:0 5px}
+.trow{display:grid;grid-template-columns:30px minmax(0,1fr) 100px;gap:12px;align-items:center;padding:7px 8px;border-radius:11px;cursor:pointer;transition:background .18s;animation:rowin .5s both;animation-delay:var(--d)}
+@keyframes rowin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.trow:hover{background:rgba(245,165,36,.07)}
+.rank{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--faint);width:26px;height:26px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.rank.hot{color:#221503;background:var(--grad-amber);border-color:transparent;box-shadow:0 3px 10px rgba(245,165,36,.3)}
+.rank.cold{color:var(--red);border-color:rgba(255,92,92,.4);background:rgba(255,92,92,.08)}
+.tname{display:flex;align-items:center;gap:7px;font-size:12.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tname b{font-weight:800}
+.tname span{color:var(--faint);font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+.ttrack{height:8px;background:#33281a;border-radius:5px;overflow:hidden}
+.tfill{height:100%;border-radius:5px;width:var(--w);animation:grow .8s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d)}
+@keyframes grow{from{width:0}}
+.tval{text-align:right;font-family:var(--f-mono)}
+.tval b{font-size:13.5px;font-variant-numeric:tabular-nums}
+.tval span{display:block;font-size:9.5px;color:var(--faint)}
+.donutwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#chartDonut{width:236px;height:236px;flex:0 0 auto;margin:0 auto}
+.dlegend{flex:1 1 200px;display:flex;flex-direction:column;gap:8px;min-width:190px}
+.dl-row{display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--border);border-radius:11px;background:var(--surface);cursor:pointer;transition:all .2s}
+.dl-row:hover,.dl-row.hot{border-color:var(--border2);background:var(--surface2)}
+.dl-row .nm{font-size:12px;font-weight:700}
+.dl-row .vl{margin-left:auto;font-family:var(--f-mono);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.dl-row .sh{font-family:var(--f-mono);font-size:10.5px;color:var(--faint);width:46px;text-align:right}
+.chipsrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.fchip{display:flex;flex-direction:column;gap:2px;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:9px 14px;min-width:150px}
+.fchip small{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--faint);font-weight:700}
+.fchip b{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.fchip.file{border-color:rgba(70,214,140,.4);background:rgba(70,214,140,.07)}
+.tcontrols{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.searchwrap{position:relative;flex:0 1 250px;min-width:170px}
+.searchwrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);stroke:var(--faint);pointer-events:none}
+.search{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-family:var(--f-ui);font-size:12.5px;padding:8px 12px 8px 33px;border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search:focus{border-color:rgba(245,165,36,.6);box-shadow:0 0 0 3px rgba(245,165,36,.12)}
+.search::placeholder{color:var(--faint)}
+.chipsmini{display:flex;gap:5px;flex-wrap:wrap}
+.cm{border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:11px;font-weight:700;padding:6px 11px;border-radius:99px;cursor:pointer;transition:all .2s;font-family:var(--f-ui);display:inline-flex;align-items:center;gap:6px}
+.cm:hover{color:var(--text);border-color:var(--border2)}
+.cm.on{color:var(--amber);border-color:rgba(245,165,36,.55);background:rgba(245,165,36,.1)}
+.cm .dot{width:7px;height:7px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(245,165,36,.45);background:rgba(245,165,36,.09);color:var(--amber);font-family:var(--f-ui);font-size:11.5px;font-weight:700;padding:8px 13px;border-radius:10px;cursor:pointer;transition:all .2s;margin-left:auto}
+.btn:hover{background:rgba(245,165,36,.18);box-shadow:0 4px 14px rgba(245,165,36,.2)}
+.btn svg{stroke:var(--amber)}
+.iconbtn{border:1px solid var(--border);background:var(--surface);color:var(--muted);width:34px;height:34px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.iconbtn:hover{color:var(--red);border-color:rgba(255,92,92,.5)}
+.table-scroll{max-height:430px;overflow:auto;border:1px solid var(--border);border-radius:13px;background:rgba(24,19,9,.5)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+thead th{position:sticky;top:0;z-index:2;background:#241c10;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:800;text-align:left;padding:11px 12px;border-bottom:1px solid var(--border2);cursor:pointer;user-select:none;white-space:nowrap}
+thead th:hover{color:var(--amber)}
+thead th:not([data-k]){cursor:default}
+thead th:not([data-k]):hover{color:var(--muted)}
+thead th.num,td.num{text-align:right}
+thead th .arr{color:var(--amber);font-family:var(--f-mono)}
+tbody td{padding:9px 12px;border-top:1px solid rgba(59,46,26,.55);font-size:12.5px;vertical-align:middle}
+tbody tr{transition:background .15s;cursor:pointer}
+tbody tr:hover{background:rgba(245,165,36,.06)}
+tbody tr.wkend{background:rgba(255,120,71,.045)}
+tbody tr.wkend:hover{background:rgba(255,120,71,.09)}
+tbody tr.hlrow{background:rgba(70,214,140,.07)}
+tfoot td{padding:10px 12px;border-top:2px solid var(--border2);font-weight:800;font-family:var(--f-mono);font-size:12px;background:#241c10;position:sticky;bottom:0;z-index:2}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:12px}
+.pcell{display:flex;align-items:center;gap:9px;min-width:158px}
+.pcell b{font-weight:800;font-size:12.5px;display:block}
+.pcell span{color:var(--faint);font-size:11px;display:block}
+.citychip{font-size:10.5px;font-weight:700;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-on{color:var(--green);background:rgba(70,214,140,.11);border:1px solid rgba(70,214,140,.35)}
+.p-off{color:var(--red);background:rgba(255,92,92,.1);border:1px solid rgba(255,92,92,.35)}
+.p-new{color:var(--cyan);background:rgba(56,214,224,.1);border:1px solid rgba(56,214,224,.4)}
+.p-new::before{background:var(--cyan)}
+.opcell{display:flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:11px;white-space:nowrap}
+.opbar{width:34px;height:5px;border-radius:3px;background:#33281a;overflow:hidden;flex:0 0 auto}
+.opbar i{display:block;height:100%;border-radius:3px}
+.pbar{height:6px;background:#33281a;border-radius:4px;overflow:hidden;min-width:70px;flex:1}
+.pfill{height:100%;border-radius:4px}
+.pcellbar{display:flex;align-items:center;gap:9px;min-width:148px}
+.pctv{font-family:var(--f-mono);font-size:11.5px;font-weight:700;width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.heat{font-family:var(--f-mono);font-size:11.5px;font-weight:700;text-align:center;border-radius:7px;padding:4px 6px;font-variant-numeric:tabular-nums}
+.pos{color:var(--green)}.neg{color:var(--red)}.dim{color:var(--faint)}
+.spark{display:block}
+.daycell{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.wdchip{font-family:var(--f-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(183,167,141,.1);color:var(--muted)}
+.wdchip.we{background:rgba(255,120,71,.14);color:var(--copper)}
+.seg{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--border);padding:4px;border-radius:12px;margin-bottom:14px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);font-family:var(--f-ui);font-size:12px;font-weight:700;padding:7px 13px;border-radius:8px;cursor:pointer;transition:all .2s;display:flex;gap:7px;align-items:center}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:var(--grad-amber);color:#221503}
+.seg button span{font-family:var(--f-mono);font-size:10.5px;opacity:.75}
+.statusgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:12px}
+.scard{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 14px;cursor:pointer;transition:all .22s;animation:rowin .45s both;animation-delay:var(--d)}
+.scard:hover{border-color:rgba(245,165,36,.5);transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.scard.off{opacity:.72}
+.scard.off:hover{border-color:rgba(255,92,92,.5)}
+.scard.isnew{border-color:rgba(56,214,224,.4)}
+.scard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.scode{font-weight:800;font-size:13px;display:flex;align-items:center;gap:7px}
+.sname{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.savg{font-family:var(--f-mono);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.savg small{font-size:9.5px;color:var(--faint);font-weight:500;display:block;letter-spacing:.6px;text-transform:uppercase}
+.snote{font-size:10.5px;color:var(--copper);margin-top:7px;font-family:var(--f-mono);line-height:1.4}
+.sfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:6px}
+.tl{display:flex;flex-direction:column}
+.tl-item{display:grid;grid-template-columns:92px 24px minmax(0,1fr);gap:14px;padding:11px 8px;border-radius:12px;cursor:pointer;transition:background .2s;animation:rowin .45s both;animation-delay:var(--d)}
+.tl-item:hover{background:rgba(245,165,36,.06)}
+.tl-date{font-family:var(--f-mono);font-size:11.5px;font-weight:700;color:var(--muted);text-align:right;padding-top:3px;line-height:1.3}
+.tl-date small{display:block;font-size:9.5px;color:var(--faint);font-weight:500}
+.tl-axis{position:relative;display:flex;justify-content:center}
+.tl-axis::before{content:'';position:absolute;top:-11px;bottom:-11px;width:2px;background:linear-gradient(180deg,rgba(245,165,36,.22),rgba(56,214,224,.16))}
+.tl-item:first-child .tl-axis::before{top:9px}
+.tl-item:last-child .tl-axis::before{bottom:auto;height:20px}
+.tl-dot{position:relative;width:13px;height:13px;border-radius:50%;background:var(--bg2);border:2px solid var(--c);margin-top:4px;box-shadow:0 0 0 4px rgba(24,19,9,.95),0 0 12px var(--c)}
+.tl-body{min-width:0}
+.tl-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.tl-h b{font-size:13px;font-weight:800}
+.tl-txt{font-size:11.5px;color:var(--muted);line-height:1.5}
+.tag{font-size:9px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;padding:2px 7px;border-radius:5px;font-family:var(--f-mono);border:1px solid}
+.tag.open{color:var(--cyan);border-color:rgba(56,214,224,.45);background:rgba(56,214,224,.1)}
+.tag.close{color:var(--red);border-color:rgba(255,92,92,.4);background:rgba(255,92,92,.09)}
+.tag.holiday{color:var(--magenta);border-color:rgba(255,79,163,.42);background:rgba(255,79,163,.09)}
+.tag.record{color:var(--green);border-color:rgba(70,214,140,.45);background:rgba(70,214,140,.1)}
+.tag.real{color:var(--green);border-color:rgba(70,214,140,.4);background:rgba(70,214,140,.09)}
+.tag.model{color:var(--faint);border-color:rgba(138,123,98,.35);background:rgba(138,123,98,.08)}
+.notes{list-style:none;display:flex;flex-direction:column;gap:9px}
+.notes li{position:relative;padding-left:22px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.notes li::before{content:'';position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:2px;background:var(--grad-amber);transform:rotate(45deg)}
+.notes li b{color:var(--text);font-family:var(--f-mono);font-weight:700;font-size:12px}
+.fine{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);font-size:11px;color:var(--faint);line-height:1.6;font-family:var(--f-mono)}
+footer{padding:26px 0 34px;text-align:center;font-size:11px;color:var(--faint);font-family:var(--f-mono)}
+footer b{color:var(--amber)}
+.scrim{position:fixed;inset:0;background:rgba(10,7,4,.62);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(510px,100vw);z-index:90;background:linear-gradient(180deg,#241c10,#1a140b);border-left:1px solid var(--border2);transform:translateX(105%);transition:transform .5s cubic-bezier(.22,1,.3,1);display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(0,0,0,.5)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--border)}
+.drawer-head h3{font-family:var(--f-disp);font-size:15px;font-weight:600}
+.drawer-head .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 20px 24px}
+.dmeta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.dkpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.dkpi{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:11px 13px}
+.dkpi small{font-size:9.5px;text-transform:uppercase;letter-spacing:1px;color:var(--faint);font-weight:700;display:block;margin-bottom:4px}
+.dkpi b{font-family:var(--f-mono);font-size:17px;font-variant-numeric:tabular-nums}
+#drawerChart{height:220px;margin-bottom:16px}
+.drawer .table-scroll{max-height:260px}
+.drawer-foot{padding:14px 20px;border-top:1px solid var(--border)}
+.drawer-foot .btn{margin-left:0;width:100%;justify-content:center}
+.dsect{font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;color:var(--faint);font-weight:800;margin:0 0 8px}
+.tooltip{position:fixed;z-index:120;pointer-events:none;background:rgba(44,34,20,.96);border:1px solid rgba(245,165,36,.4);border-radius:11px;padding:10px 13px;font-size:12px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transform:translateY(5px) scale(.98);transition:opacity .15s,transform .15s;max-width:290px}
+.tooltip.show{opacity:1;transform:none}
+.tt-title{font-weight:800;font-size:12px;margin-bottom:6px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tt-row{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11.5px;padding:2px 0;font-variant-numeric:tabular-nums}
+.tt-row .dot{width:8px;height:8px}
+.tt-row b{margin-left:auto;font-weight:700}
+.tt-row span{color:var(--muted)}
+.tt-note{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(245,165,36,.3);font-size:10.5px;color:var(--amber);font-family:var(--f-mono);line-height:1.45}
+.tt-badge{font-size:9.5px;font-weight:800;color:var(--magenta);border:1px solid rgba(255,79,163,.45);padding:1px 7px;border-radius:99px}
+@media (max-width:1180px){.span7,.span5{grid-column:span 12}.chart.tall{height:300px}}
+@media (max-width:760px){
+  .container{padding:0 14px}
+  h1{font-size:13.5px}.src{display:none}.hmeta{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi-val{font-size:19px}
+  .card-head h2{font-size:13.5px}.csub{width:100%;margin-left:0}
+  .chart{height:262px}.chart.tall{height:272px}
+  .btn{margin-left:0}
+  .trow{grid-template-columns:26px minmax(0,1fr) 88px}
+  #chartDonut{width:200px;height:200px}
+  .fchip{min-width:132px;flex:1 1 132px}
+  .compseg span{font-size:9.5px}
+  .srcnote{font-size:11px}
+  .tl-item{grid-template-columns:70px 20px minmax(0,1fr);gap:10px}
+  .tl-date{font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg-aurora"></div><div class="bg-grain"></div>
+
+<header id="hdr">
+  <div class="container">
+    <div class="hrow">
+      <div class="brand">
+        <div class="eyebrow">Дашборд выручки «Розница»</div>
+        <h1>Выручка «Розница» <span>— май–ноябрь 2026</span></h1>
+        <div class="src">тыс. руб. · файлы 05 / 06 / 10 / 11 !Выручка РОЗНИЦА · 61 точка · 4 города · 4 кафе + доставка · ФК · ТЦ</div>
+      </div>
+      <div class="hmeta"><span class="live-dot"></span>факт на 22.11.2026</div>
+    </div>
+    <div class="hrow2">
+      <span class="plabel">Период:</span>
+      <div class="tabs" id="periodTabs" role="tablist"></div>
+    </div>
+    <nav class="chips" id="sectionChips">
+      <a href="#sec-daily">Динамика</a><a href="#sec-weekday">Дни недели</a><a href="#sec-top">Топ-10</a><a href="#sec-anti">Анти-Топ</a><a href="#sec-structure">Структура</a><a href="#sec-forecast">Прогноз</a><a href="#sec-cities">Др. города</a><a href="#sec-other">Точки др. городов</a><a href="#sec-cafe">Сеть кафе</a><a href="#sec-cafedetail">Кафе: дни</a><a href="#sec-factory">Фабрика · ТЦ</a><a href="#sec-plan">План по точкам</a><a href="#sec-status">Статус точек</a><a href="#sec-events">События сети</a>
+    </nav>
+  </div>
+  <div class="hline"></div>
+</header>
+
+<main class="container">
+  <div class="srcnote">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>
+    <div><span class="real">Май, июнь, октябрь и ноябрь 2026 — реальные данные из файлов 05 / 06 / 10 / 11:</span> <b>114 дней факта</b>, 58 → 61 точка сети, 4 кафе + доставка, фабрика кухня и ТЦ «Простые вещи». Планы и стратегия берутся построчно из каждого файла. <span class="mdl">Июль–сентябрь — модель</span>, построенная от четырёх реальных месяцев. Октябрь — лучший месяц периода: <b>175 715,6 тыс</b>, 106% плана, рекордный день 23.10 — <b>6 708,6 тыс</b>. В ноябре сеть выросла на три точки: <b>КМК-12</b> (09.07), <b>КМЧ-17</b> (30.09) и <b>КМ-34</b> (20.11); <b>КМК-2</b> закрыта с 06.07.</div>
+  </div>
+
+  <section class="kpis" id="kpiRow"></section>
+
+  <div class="grid">
+    <section class="card span12 pre" id="sec-daily">
+      <div class="card-head"><span class="idx">01</span><h2>Динамика по дням: факт vs план</h2><span class="csub" id="subDaily"></span></div>
+      <div class="card-body"><div class="legend" id="dailyLegend"></div><div class="chart tall" id="chartDaily"></div><div class="chipsrow" id="dailyChips"></div></div>
+    </section>
+
+    <section class="card span5 pre" id="sec-weekday">
+      <div class="card-head"><span class="idx">02</span><h2>Средняя выручка по дням недели</h2><span class="csub" id="subWeekday"></span></div>
+      <div class="card-body"><div class="legend" id="weekdayLegend"></div><div class="chart tall" id="chartWeekday"></div></div>
+    </section>
+
+    <section class="card span7 pre" id="sec-top">
+      <div class="card-head"><span class="idx">03</span><h2>Топ-10 точек (среднедневная)</h2><span class="csub" id="subTop"></span></div>
+      <div class="card-body"><div id="topList"></div></div>
+    </section>
+
+    <section class="card span7 pre" id="sec-anti">
+      <div class="card-head"><span class="idx">04</span><h2>Анти-Топ-10 точек (из активных)</h2><span class="csub" id="subAnti"></span></div>
+      <div class="card-body"><div id="antiList"></div></div>
+    </section>
+
+    <section class="card span5 pre" id="sec-structure">
+      <div class="card-head"><span class="idx">05</span><h2>Структура выручки по подразделениям</h2><span class="csub" id="subStructure"></span></div>
+      <div class="card-body"><div class="donutwrap"><div id="chartDonut"></div><div class="dlegend" id="donutLegend"></div></div></div>
+    </section>
+
+    <section class="card span12 pre" id="sec-forecast">
+      <div class="card-head"><span class="idx">06</span><h2>Прогноз vs План vs Стратегия (на месяц)</h2><span class="csub" id="subForecast"></span></div>
+      <div class="card-body"><div class="legend" id="forecastLegend"></div><div class="chart short" id="chartForecast"></div><div class="chipsrow" id="forecastChips"></div></div>
+    </section>
+
+    <section class="card span12 pre" id="sec-cities">
+      <div class="card-head"><span class="idx">07</span><h2>Выручка в других городах: динамика по дням</h2><span class="csub" id="subCities"></span></div>
+      <div class="card-body">
+        <div class="tcontrols">
+          <div class="miniseg" id="citiesMode">
+            <button data-m="lines" class="on"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l5-6 4 3 6-8"/></svg>Линии</button>
+            <button data-m="stack"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l5-4 4 2 6-6"/><path d="M3 13l5-4 4 2 6-6"/></svg>С накоплением</button>
+          </div>
+          <div class="chipsmini" id="citiesQuick"></div>
+        </div>
+        <div class="legend" id="citiesLegend"></div>
+        <div class="chart" id="chartCities"></div>
+        <div class="chipsrow" id="citiesChips"></div>
+        <div class="compwrap">
+          <div class="comptitle">Структура других городов · доля в выручке<b id="compTotal"></b></div>
+          <div class="compbar" id="citiesComp"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span12 pre" id="sec-other">
+      <div class="card-head"><span class="idx">08</span><h2>Точки других городов: детализация</h2><span class="csub" id="subOther"></span></div>
+      <div class="card-body">
+        <div class="tcontrols">
+          <div class="searchwrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="otherSearch" placeholder="Поиск: КМЧ-7, КМК-12, Яковлева…"></div>
+          <div class="chipsmini" id="otherCityChips"></div>
+          <button class="btn" id="otherExport"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>CSV</button>
+        </div>
+        <div class="table-scroll" id="otherBody" style="max-height:520px"></div>
+      </div>
+    </section>
+
+    <section class="card span12 pre" id="sec-cafe">
+      <div class="card-head"><span class="idx">09</span><h2>Сеть кафе: динамика по дням</h2><span class="csub" id="subCafe"></span></div>
+      <div class="card-body"><div class="legend" id="cafeLegend"></div><div class="chipsrow" id="cafeMonthChips" style="margin:0 0 10px"></div><div class="chart" id="chartCafe"></div><div class="chipsrow" id="cafeChips"></div></div>
+    </section>
+
+    <section class="card span12 pre" id="sec-cafedetail">
+      <div class="card-head"><span class="idx">10</span><h2>Кафе: детализация по дням</h2><span class="csub" id="subCafeDetail"></span></div>
+      <div class="card-body">
+        <div class="tcontrols"><button class="btn" id="cafeDetailExport"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>CSV</button></div>
+        <div class="table-scroll" id="cafeDetailBody"></div>
+      </div>
+    </section>
+
+    <section class="card span12 pre" id="sec-factory">
+      <div class="card-head"><span class="idx">11</span><h2>Фабрика кухня · ТЦ «Простые вещи»</h2><span class="csub" id="subFactory"></span></div>
+      <div class="card-body"><div class="legend" id="factoryLegend"></div><div class="chart" id="chartFactory"></div><div class="chipsrow" id="factoryChips"></div></div>
+    </section>
+
+    <section class="card span12 pre" id="sec-plan">
+      <div class="card-head"><span class="idx">12</span><h2>Выполнение плана по точкам</h2><span class="csub" id="subPlan"></span></div>
+      <div class="card-body">
+        <div class="tcontrols">
+          <div class="searchwrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="planSearch" placeholder="Поиск точки или адреса…"></div>
+          <div class="chipsmini" id="planCityChips"></div>
+          <button class="btn" id="planExport"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>CSV</button>
+        </div>
+        <div class="table-scroll" id="planBody" style="max-height:560px"></div>
+      </div>
+    </section>
+
+    <section class="card span12 pre" id="sec-status">
+      <div class="card-head"><span class="idx">13</span><h2>Статус точек (поля «Активные / Неактивные»)</h2><span class="csub" id="subStatus"></span></div>
+      <div class="card-body">
+        <div class="seg" id="statusTabs">
+          <button data-f="all" class="on">Все <span id="cntAll"></span></button>
+          <button data-f="active">Только активные <span id="cntAct"></span></button>
+          <button data-f="inactive">Только неактивные <span id="cntInact"></span></button>
+          <button data-f="new">Новые и закрытые <span id="cntNew"></span></button>
+        </div>
+        <div class="statusgrid" id="statusGrid"></div>
+      </div>
+    </section>
+
+    <section class="card span12 pre" id="sec-events">
+      <div class="card-head"><span class="idx">14</span><h2>События и изменения сети</h2><span class="csub" id="subEvents"></span></div>
+      <div class="card-body">
+        <div class="tcontrols"><div class="chipsmini" id="eventChips"></div></div>
+        <div class="tl" id="eventList"></div>
+      </div>
+    </section>
+
+    <section class="card span12 pre" id="sec-notes">
+      <div class="card-head"><span class="idx">※</span><h2>Методология и источники</h2></div>
+      <div class="card-body">
+        <ul class="notes">
+          <li><b>Май 2026 — файл 05</b>: 58 КМ × 31 день. Сеть КМ <b>157 272,5</b>, кафе <b>53 188,6</b>, ФК <b>3 244,9</b>, ТЦ <b>5 964,8</b>. План месяца <b>148 057</b>, выполнение 106%.</li>
+          <li><b>Июнь 2026 — файл 06</b>: 58 КМ × 30 дней. Сеть КМ <b>155 903,3</b>, кафе <b>56 707,2</b>, ФК <b>3 208,9</b>, ТЦ <b>6 583,3</b>. План месяца <b>145 932</b>, выполнение 107%.</li>
+          <li><b>Октябрь 2026 — файл 10</b>: 60 КМ × 31 день. Сеть КМ <b>175 715,6</b> — лучший месяц периода, кафе <b>46 709,1</b>, ФК <b>3 301,6</b>, ТЦ <b>10 094,6</b>. План месяца <b>165 487</b>, выполнение <b>106%</b>, прогноз файла 175 716 совпал с фактом.</li>
+          <li><b>Ноябрь 2026 — файл 11</b>: 61 точка × 22 дня. Сеть КМ <b>112 169,7</b>, кафе <b>26 731,5</b>, ФК <b>2 317,2</b>, ТЦ <b>7 870,8</b>. План месяца <b>154 953</b>, прогноз <b>155 854</b>.</li>
+          <li><b>Июль–сентябрь — детерминированная модель</b>: база точки = среднедневная мая–июня, недельный профиль из четырёх реальных месяцев, сезонность и праздники — допущения. Такие месяцы помечены бейджем «модель».</li>
+          <li>План сети по файлам: <b>май 4 776,0</b>, <b>июнь 4 864,4</b>, <b>октябрь 5 338,3</b>, <b>ноябрь 5 165,1 тыс/день</b>; стратегия октября — <b>5 204,6</b>, ноября — <b>4 955,3</b>. План месяца = СДВ плана × число дней.</li>
+          <li><b>Новые точки:</b> КМК-12 «Ахмерова, 7» с 09.07.26 (октябрь 1 125,5 тыс, 36,3/дн), КМЧ-17 «Моск. пр., 21к2» с 30.09.26 (октябрь 2 087,2 тыс, 67,3/дн — 111% плана), КМ-34 «Западная, 30» с 20.11.26 (плана в файле ещё нет).</li>
+          <li><b>КМК-2 «Зорге, 67»</b> закрыта 06.07.26 — в октябре и ноябре 0, план снят.</li>
+          <li><b>КМ-20 «Красн., 43»</b> не работала <b>10–16.11</b> (7 дней): 15 рабочих дней, 1 673,2 тыс, 111,5 тыс/дн. В октябре работала все 31 день (3 980,3 тыс).</li>
+          <li><b>Фудтрак</b> не работал <b>09.11</b> — 21 день из 22. <b>КМЧ-5</b> не работала 05.05 и 10.06 (атака БПЛА). <b>Кафе-4</b> не работало 04.06 (кассовое ПО). <b>ТЦ</b> не работал 09.05.</li>
+          <li>Праздничные провалы сети КМ: <b>1–3 и 9–11 мая</b>, <b>12 июня</b>, <b>4 ноября</b>. Кафе в эти дни на пике. <b>31.10</b> (суббота) — рекорд ТЦ <b>665,9</b> и кафе <b>2 099,2 тыс</b>.</li>
+          <li>Города: <b>Йошкар-Ола</b> — 33 точки (КМ-1…34 + Фудтрак), <b>Чебоксары</b> — 15 (КМЧ-1…13, 16, 17), <b>Новочебоксарск</b> — 2 (КМЧ-14, 15), <b>Казань</b> — 11 (КМК-1…8, 10, 11, 12).</li>
+          <li>Блоки <b>07–08 «другие города»</b> = Чебоксары + Новочебоксарск + Казань (28 точек реестра).</li>
+          <li>Планы ФК / ТЦ: май <b>104,3 / 220,0</b>, июнь <b>122,8 / 233,3</b>, октябрь <b>100,0 / 321,8</b>, ноябрь <b>123,9 / 344,2</b> тыс/день. План кафе: май <b>1 930,7</b>, июнь <b>2 173,8</b>, октябрь <b>1 432,3</b>, ноябрь <b>1 317,2</b> тыс/день — сезонное снижение.</li>
+          <li>В режиме <b>«Сравнение»</b> — 7 месяцев и <b>206 дней</b> данных (114 из них — факт из файлов); кафе, фабрика и ТЦ показывают весь период.</li>
+        </ul>
+        <p class="fine">Среднедневная по точке = сумма ÷ дни фактической работы (открытия, закрытия и простои учтены). Итог сети за день берётся из колонки «Сеть КМ» файла; суммы по точкам могут отличаться от него на ≤ 0,5 тыс из-за округления ячеек до 0,1. Прогноз дашборда = среднедневная сети × число дней месяца; отдельная зелёная карточка показывает прогноз, рассчитанный в самом файле.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>Дашборд выручки <b>«Розница»</b> · май–ноябрь 2026 · тыс. руб. · май, июнь, октябрь, ноябрь — файлы 05/06/10/11 · июл–сен — модель · клик по точке открывает карточку</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div style="min-width:0"><h3 id="drawerTitle"></h3><div class="sub" id="drawerSub"></div></div>
+    <button class="iconbtn" id="drawerClose" style="margin-left:auto" aria-label="Закрыть"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="dmeta" id="drawerMeta"></div>
+    <div class="dkpis" id="drawerKpis"></div>
+    <p class="dsect" id="drawerChartTitle"></p>
+    <div class="chart" id="drawerChart"></div>
+    <p class="dsect">По месяцам · май–ноя 2026</p>
+    <div class="table-scroll" id="drawerTable"></div>
+  </div>
+  <div class="drawer-foot"><button class="btn" id="drawerExport"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>Скачать CSV по точке (все дни)</button></div>
+</aside>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+'use strict';
+/* ================= utils ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const NF0=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+const NF1=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f0=v=>NF0.format(Math.round(v)), f1=v=>NF1.format(v);
+const pc=v=>NF1.format(v)+'%';
+const sg=v=>(v>0?'+':v<0?'−':'')+NF1.format(Math.abs(v));
+function hashStr(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function nice(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const f=v/p;for(const s of [1,1.2,1.5,2,2.5,3,4,5,6,8,10]){if(f<=s)return s*p;}return 10*p;}
+const r1=v=>Math.round(v*10)/10;
+function csv(rows,name){const s='\uFEFF'+rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(';')).join('\r\n');const b=new Blob([s],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500);}
+function tick(el,to,f){const from=el.__v==null?0:el.__v;el.__v=to;if(RM||Math.abs(to-from)<0.05){el.textContent=f(to);return;}cancelAnimationFrame(el.__raf);const t0=performance.now(),dur=700;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=f(from+(to-from)*e);if(k<1)el.__raf=requestAnimationFrame(step);};el.__raf=requestAnimationFrame(step);}
+const tipEl=$('#tooltip');
+function showTip(html,x,y){tipEl.innerHTML=html;tipEl.classList.add('show');const w=tipEl.offsetWidth,h=tipEl.offsetHeight;let L=x+16,T=y+14;if(L+w>innerWidth-8)L=x-w-16;if(L<8)L=8;if(T+h>innerHeight-8)T=y-h-14;if(T<8)T=8;tipEl.style.left=L+'px';tipEl.style.top=T+'px';}
+function hideTip(){tipEl.classList.remove('show');}
+const ttRow=(c,n,v)=>'<div class="tt-row"><span class="dot" style="background:'+c+'"></span><span>'+n+'</span><b>'+v+'</b></div>';
+
+/* ================= months & palette ================= */
+const MONTHS=[
+ {key:'may',tab:'Май 2026 (01–31)',full:'Май',short:'Май',days:31,dataDays:31,m:4,real:true},
+ {key:'jun',tab:'Июнь 2026 (01–30)',full:'Июнь',short:'Июн',days:30,dataDays:30,m:5,real:true},
+ {key:'jul',tab:'Июль 2026 (01–31)',full:'Июль',short:'Июл',days:31,dataDays:31,m:6},
+ {key:'aug',tab:'Август 2026 (01–31)',full:'Август',short:'Авг',days:31,dataDays:31,m:7},
+ {key:'sep',tab:'Сентябрь 2026 (01–30)',full:'Сентябрь',short:'Сен',days:30,dataDays:30,m:8},
+ {key:'oct',tab:'Октябрь 2026 (01–31)',full:'Октябрь',short:'Окт',days:31,dataDays:31,m:9,real:true},
+ {key:'nov',tab:'Ноябрь 2026 (01–22)',full:'Ноябрь',short:'Ноя',days:30,dataDays:22,m:10,real:true}
+];
+const MGEN=['мая','июня','июля','августа','сентября','октября','ноября'];
+const WDN=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], WDF=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const MCOL=['#ff4fa3','#46d68c','#ffb020','#ff7847','#38d6e0','#b48bff','#5b8cff'];
+const CITIES={yosh:{name:'Йошкар-Ола',color:'#f5a524'},cheb:{name:'Чебоксары',color:'#38d6e0'},novo:{name:'Новочебоксарск',color:'#a78bfa'},kazan:{name:'Казань',color:'#46d68c'}};
+const CITY_ORDER=['yosh','cheb','novo','kazan'];
+const OTHER_KEYS=['cheb','novo','kazan'];
+const AMBER='#f5a524',CYAN='#38d6e0',MAGENTA='#ff4fa3',GREEN='#46d68c',RED='#ff5c5c',COPPER='#ff7847',BLUE='#5b8cff',VIOLET='#b48bff';
+
+/* ================= registry (61 points, november column order) ================= */
+const REG=[
+['КМ-1','В. Интерн., 26а','yosh'],['КМ-2','Первом., 115','yosh'],['КМ-3','Первом., 122','yosh'],['КМ-4','Машин., 20а','yosh'],['КМ-5','б. Чавайна, 45','yosh'],['КМ-6','Совет., 175','yosh'],['КМ-7','б. Чавайна, 12','yosh'],['КМ-8','Красн., 50','yosh'],['КМ-9','Баум., 16','yosh'],['КМ-10','Лен. пр., 23','yosh'],['КМ-11','ТРЦ «Ёлка»','yosh'],['КМ-12','Первом., 113','yosh'],['КМ-13','Петрова, 5','yosh'],['КМ-14','Юбил., 2','yosh'],['КМ-15','Лебед., 51','yosh'],['КМ-16','Анциф., 21а','yosh'],['КМ-17','Заруб., 44','yosh'],['КМ-18','Пролет., 53','yosh'],['КМ-19','Строит., 25','yosh'],['КМ-20','Красн., 43','yosh'],['КМ-21','б. Ураева, 2','yosh'],['КМ-22','Терешковой','yosh'],['Фудтрак','Зелёная, 1а','yosh'],['КМ-24','Чернякова','yosh'],['КМ-25','Анникова','yosh'],['КМ-26','Совет., 103','yosh'],['КМ-28','Анциф., 4','yosh'],['КМ-29','Ураева, 14','yosh'],['КМ-30','Первомай., 81','yosh'],['КМ-31','Машиностр., 79','yosh'],['КМ-32','Димитрова, 75','yosh'],['КМ-33','Петрова, 24в','yosh'],['КМ-34','Западная, 30','yosh'],
+['КМЧ-1','К. Маркса, 22','cheb'],['КМЧ-2','Лен. комсом.','cheb'],['КМЧ-3','К. Маркса, 52','cheb'],['КМЧ-4','Яковлева','cheb'],['КМЧ-5','МТВ-центр','cheb'],['КМЧ-6','К. Маркса, 35','cheb'],['КМЧ-7','Моск. пр., 16','cheb'],['КМЧ-8','пр. Ленина, 14','cheb'],['КМЧ-9','б. Солнечный, 4а','cheb'],['КМЧ-10','ТРЦ «Волжский»','cheb'],['КМЧ-11','пр. М. Горького','cheb'],['КМЧ-12','Чеб. пр-т, 27','cheb'],['КМЧ-13','Лукина, 1','cheb'],['КМЧ-14','Совет., 52','novo'],['КМЧ-15','10-й Пятилетки','novo'],['КМЧ-16','б. Президентский, 20','cheb'],['КМЧ-17','Моск. пр., 21к2','cheb'],
+['КМК-1','Ямашева, 54','kazan'],['КМК-2','Зорге, 67','kazan'],['КМК-3','Сибир. тракт','kazan'],['КМК-4','Московская','kazan'],['КМК-5','Университетская','kazan'],['КМК-6','Пушкина, 14','kazan'],['КМК-7','Достоевского, 53','kazan'],['КМК-8','Азата Аббасова, 10','kazan'],['КМК-10','Курынова, 4','kazan'],['КМК-11','Р. Гареева, 92','kazan'],['КМК-12','Ахмерова, 7','kazan']
+];
+function newToOld(i){if(i<32)return i;if(i===32)return -1;if(i<49)return i-1;if(i===49)return -1;if(i<60)return i-2;return -1;}
+const octCol=i=>i<32?i:(i===32?-1:i-1);
+const POINTS=REG.map((r,i)=>({code:r[0],name:r[1],city:r[2],i,old:newToOld(i),oc:octCol(i)}));
+const I_KM34=32,I_KMCH17=49,I_KMK2=51,I_KMK12=60,I_KM20=19,I_FOOD=22,I_KMCH5=37;
+
+/* plans / strategy per point, by month (REG order) */
+const PMAY=[81.9,70.8,85.5,119.4,113.4,137.3,55.3,100.8,93.7,100.3,119.2,57.6,69.5,92.5,83.4,101.2,108.5,55.1,58.9,104.2,110.0,70.9,14.2,110.8,83.7,73.3,56.1,68.9,101.0,98.4,59.5,54.1,0,101.2,112.6,107.8,134.3,49.9,57.6,156.9,108.3,67.6,94.2,81.1,86.1,70.3,68.0,55.0,66.0,0,67.8,55.6,46.5,104.2,70.4,57.9,45.1,90.4,41.1,70.7,0];
+const SMAY=[81.7,70.6,85.3,119.1,113.2,137.1,55.2,100.6,93.5,100.1,119.0,57.5,69.4,92.3,83.3,101.0,108.3,55.0,58.8,104.0,109.8,70.8,14.2,115.1,83.6,68.3,56.0,68.8,100.8,98.3,75.1,54.0,0,101.0,104.0,102.0,134.0,49.8,57.5,156.6,108.1,67.5,94.0,81.0,86.0,59.0,67.9,73.4,65.8,0,67.7,55.5,46.4,104.0,70.3,57.8,45.0,90.3,41.0,70.6,0];
+const PJUN=[80.6,69.8,82.6,113.4,120.4,138.5,53.7,97.7,104.6,98.5,129.5,52.5,67.4,104.0,84.0,100.0,112.0,59.7,58.6,111.5,110.3,72.4,13.8,116.9,80.6,65.8,55.6,69.7,101.8,93.8,53.5,52.7,0,104.4,117.3,104.4,136.0,47.8,57.9,167.4,109.4,68.2,96.3,77.2,89.2,73.6,78.0,57.7,60.9,0,73.7,53.5,52.3,115.4,77.2,62.2,50.2,92.7,46.1,69.2,0];
+const SJUN=[80.3,69.5,75.1,113.0,119.9,138.0,53.5,97.4,104.2,98.1,129.0,52.3,67.1,91.7,83.7,101.0,111.7,59.4,58.4,111.0,110.0,72.1,13.8,116.5,80.3,65.5,55.4,69.4,101.5,93.5,72.1,52.6,0,104.0,108.0,104.0,147.5,47.6,57.7,164.7,104.0,68.0,96.0,77.0,89.0,61.5,68.8,76.5,69.0,0,73.5,53.4,52.1,101.0,76.9,62.0,45.0,92.4,46.0,73.9,0];
+const POCT=[85.0,74.6,82.9,131.8,124.3,149.7,57.0,111.5,105.8,114.8,128.2,62.2,73.0,98.1,85.2,99.7,114.5,64.3,68.2,114.4,116.2,80.5,14.9,113.9,88.9,76.8,57.2,63.1,118.0,99.1,65.3,54.8,0,102.7,134.2,118.1,160.7,45.1,60.5,200.6,131.6,77.1,111.7,86.3,108.1,71.0,75.3,64.2,66.3,60.6,82.6,0,56.3,140.3,83.2,64.4,59.1,108.0,45.7,85.0,45.7];
+const SOCT=[83.8,72.9,81.4,124.0,122.1,138.0,56.0,109.8,104.0,112.7,126.0,60.9,71.8,93.9,83.9,98.0,112.6,63.0,67.0,112.0,114.5,79.2,14.6,112.2,87.6,75.4,56.4,74.0,116.2,97.4,74.5,54.0,0,101.0,123.0,116.0,143.0,57.7,59.3,192.0,129.5,76.0,110.0,85.0,99.0,70.0,74.3,79.7,78.4,59.4,81.5,0,58.3,138.0,81.6,63.4,49.3,104.5,45.0,84.0,44.8];
+const PNOV=[84.1,78.5,73.5,122.4,112.2,142.8,58.4,115.7,109.3,118.5,132.6,55.7,65.9,87.7,80.9,93.8,108.8,58.1,65.6,109.1,117.1,76.0,15.7,115.7,83.1,74.8,52.8,73.8,109.5,97.4,66.3,52.0,0,96.9,133.6,114.2,147.9,43.9,56.0,183.6,142.8,71.4,112.2,80.6,107.1,81.6,91.8,60.2,63.2,65.7,76.5,0,54.4,119.0,80.2,64.2,53.0,95.0,50.0,72.0,40.0];
+const SNOV=[82.4,77.0,72.1,120.0,110.0,134.7,57.3,113.4,107.2,116.1,130.0,54.6,64.6,86.0,79.3,92.0,106.7,57.0,64.3,107.0,114.8,74.5,15.4,113.5,81.5,73.4,51.7,72.4,107.4,95.4,71.9,51.0,0,95.0,119.0,109.0,127.0,54.6,54.9,175.0,114.7,74.0,100.0,79.0,94.0,66.0,80.9,79.7,78.4,0,76.5,56.9,54.4,119.0,80.2,64.2,46.6,89.0,42.0,70.8,0];
+function planOf(p,mi){
+ if(mi===0)return PMAY[p.i];
+ if(mi===1)return PJUN[p.i];
+ if(mi===5)return POCT[p.i];
+ if(mi===6)return PNOV[p.i];
+ if(p.i===I_KM34)return 0;
+ if(p.i===I_KMCH17)return mi>=4?65.7:0;
+ if(p.i===I_KMK12)return 40.0;
+ if(p.i===I_KMK2)return mi===2?PJUN[I_KMK2]:0;
+ return PJUN[p.i];
+}
+function stratOf(p,mi){
+ if(mi===0)return SMAY[p.i];
+ if(mi===1)return SJUN[p.i];
+ if(mi===5)return SOCT[p.i];
+ if(mi===6)return SNOV[p.i]||r1(planOf(p,mi)*.98);
+ if(p.i===I_KM34)return 0;
+ if(p.i===I_KMCH17)return mi>=4?64.4:0;
+ if(p.i===I_KMK12)return 39.2;
+ if(p.i===I_KMK2)return mi===2?SJUN[I_KMK2]:0;
+ return SJUN[p.i];
+}
+const PLAN_NET_REAL={0:4776.0,1:4864.4,5:5338.3,6:5165.1};
+const STRAT_NET_REAL={0:4776.0,1:4836.5,5:5204.6,6:4955.3};
+function planNet(mi){if(PLAN_NET_REAL[mi]!=null)return PLAN_NET_REAL[mi];return r1(POINTS.reduce((s,p)=>s+planOf(p,mi),0));}
+function stratNet(mi){if(STRAT_NET_REAL[mi]!=null)return STRAT_NET_REAL[mi];return r1(POINTS.reduce((s,p)=>s+stratOf(p,mi),0));}
+const FILE_FORECAST={0:157312,1:155945,5:175716,6:155854};
+const FILE_PLAN_MONTH={0:148057,1:145932,5:165487,6:154953};
+const fkPlan=mi=>mi===0?104.3:mi===5?100.0:mi===6?123.9:122.8;
+const tcPlan=mi=>mi===0?220.0:mi===5?321.8:mi===6?344.2:233.3;
+const CAFE_PLAN={0:[272.4,766.6,229.9,619.1,42.8],1:[316.2,851.0,227.3,736.5,42.8],5:[285.0,488.3,205.1,409.0,45.0],6:[253.3,443.7,193.5,380.9,45.7]};
+const cafePlanOf=(ci,mi)=>(CAFE_PLAN[mi]||CAFE_PLAN[1])[ci];
+const cafePlanDay=mi=>(CAFE_PLAN[mi]||CAFE_PLAN[1]).reduce((s,v)=>s+v,0);
+const CAFE_PLAN_NET={0:1930.7,1:2173.8,5:1432.3,6:1317.2};
+const cafePlanNet=mi=>CAFE_PLAN_NET[mi]!=null?CAFE_PLAN_NET[mi]:r1(cafePlanDay(mi));
+
+/* ================= REAL DATA ================= */
+const MAY_ROWS=[
+[74.3,53.5,64.5,101.1,90.4,121.8,44.0,94.2,92.2,58.3,126.6,32.9,58.0,71.6,86.4,83.3,84.1,50.3,48.5,41.5,109.2,60.1,10.9,95.7,83.3,43.4,55.0,64.6,86.8,60.5,52.3,51.9,69.9,111.6,74.6,76.9,41.9,39.8,110.9,61.9,72.5,75.7,65.9,77.0,66.0,79.6,57.9,69.8,60.7,44.9,28.1,87.1,38.1,34.0,35.5,58.8,38.6,52.3],
+[63.3,57.1,67.0,89.4,92.3,120.3,44.7,79.0,81.8,63.2,125.8,32.3,60.3,75.4,87.3,68.2,71.1,27.7,38.2,86.3,93.7,63.2,6.6,95.8,71.7,45.0,41.1,54.5,72.2,53.8,42.9,45.4,77.9,99.5,72.3,73.7,43.2,35.3,117.4,73.6,66.4,78.2,57.1,78.9,51.8,86.2,53.9,57.1,60.3,38.3,39.6,81.4,36.4,34.6,31.6,67.6,23.8,54.4],
+[52.3,60.9,63.7,88.0,87.3,98.0,43.3,68.0,94.9,59.9,131.2,37.9,60.4,76.0,73.5,64.6,73.4,32.1,41.3,69.9,111.7,65.7,9.3,112.5,74.5,42.0,40.5,54.2,69.8,59.2,43.0,48.4,70.3,98.2,63.7,62.8,33.2,32.4,102.6,64.3,58.6,71.5,65.7,95.4,59.6,73.4,55.1,56.2,67.0,47.2,31.5,57.5,39.1,41.3,31.7,65.9,42.7,62.5],
+[76.4,71.1,91.7,148.3,130.1,149.5,74.6,128.5,104.1,135.3,117.9,56.7,69.2,124.3,88.3,109.1,124.5,68.4,64.6,130.9,127.5,76.2,17.9,139.9,83.3,82.1,62.9,69.2,110.3,103.8,56.4,41.5,123.1,150.4,136.3,156.5,57.8,80.2,220.7,155.8,76.0,101.9,93.9,97.8,73.7,81.5,53.4,53.4,93.0,60.0,54.2,181.3,95.8,77.6,68.9,136.8,58.5,80.7],
+[88.1,72.1,95.4,144.5,126.7,159.9,59.3,125.2,112.7,131.1,113.9,62.9,77.0,132.4,80.3,97.8,127.0,68.8,73.3,121.8,120.6,77.1,23.2,131.6,94.6,88.9,51.3,67.1,127.0,109.6,52.3,54.4,110.8,143.1,107.8,151.7,0,55.9,212.8,127.3,82.7,120.7,99.9,110.3,95.4,88.5,56.9,39.0,85.1,61.3,70.2,162.1,98.3,86.2,77.9,133.1,46.7,87.8],
+[90.5,70.2,99.9,147.2,131.9,154.0,65.1,134.8,109.9,137.2,131.5,62.6,80.4,135.2,88.0,116.7,132.9,81.2,74.2,117.9,120.2,77.8,19.6,127.5,93.3,84.1,55.6,55.8,126.4,102.1,52.9,57.4,129.3,141.8,123.0,174.2,36.6,85.3,211.8,177.4,78.3,120.2,96.5,105.6,91.9,83.3,52.9,59.5,83.7,75.4,65.1,172.0,101.9,92.8,56.8,126.1,50.5,77.3],
+[110.7,81.0,95.5,143.8,146.5,161.6,69.9,142.0,115.5,138.0,112.3,63.1,79.8,130.1,93.3,116.2,140.5,85.5,79.5,141.9,130.5,90.2,18.9,127.5,95.1,94.0,64.5,60.9,127.5,116.9,61.2,70.4,136.9,139.9,137.5,173.7,46.2,64.8,242.2,174.3,77.5,123.4,89.9,124.5,91.4,88.6,61.8,62.0,83.6,74.9,53.4,180.1,94.5,89.2,65.1,108.4,61.1,73.2],
+[105.0,73.7,110.8,132.2,136.2,171.0,75.6,127.0,122.5,148.0,161.1,62.2,91.2,120.0,104.4,115.2,139.1,76.2,70.0,126.0,137.6,97.1,18.8,125.9,102.5,71.5,62.5,82.9,136.0,125.4,69.6,62.2,139.4,145.1,128.0,192.5,41.3,72.2,208.6,178.6,84.8,122.3,93.6,105.6,90.1,91.5,65.8,67.6,106.2,52.9,52.6,163.6,96.2,68.0,64.2,119.0,58.9,98.0],
+[73.2,69.0,116.4,125.5,143.4,130.7,49.7,78.4,94.2,105.2,127.9,49.6,82.4,127.9,96.6,88.0,78.4,40.7,50.5,55.8,116.9,73.3,5.0,102.0,75.2,42.5,53.0,67.0,98.9,57.5,52.8,48.8,78.4,106.5,61.2,57.2,32.5,31.8,122.2,58.6,50.7,62.1,65.5,88.6,56.3,81.6,59.3,50.0,57.7,40.0,32.8,45.3,30.7,29.6,30.1,76.7,32.6,65.0],
+[62.0,51.1,54.5,95.7,82.9,105.1,34.5,85.8,90.4,54.6,146.1,33.3,54.6,70.3,77.6,74.3,72.5,34.5,36.9,49.3,100.1,60.2,8.7,93.4,92.2,48.5,42.6,61.6,70.0,54.0,45.0,35.5,74.3,96.7,68.0,76.3,31.3,30.2,96.2,62.4,68.7,71.3,62.6,82.6,48.5,64.4,57.6,52.6,57.9,41.2,39.4,50.5,23.0,27.8,23.7,62.9,31.1,58.2],
+[68.6,55.1,61.2,81.2,86.1,110.7,42.4,91.6,98.2,57.6,129.5,47.0,54.1,63.0,73.3,75.7,87.2,40.2,50.2,69.8,108.3,63.1,9.5,104.5,81.4,56.9,50.3,67.4,79.6,66.7,48.6,45.9,61.0,117.9,79.6,74.9,44.3,39.8,134.9,74.9,59.9,83.4,70.6,95.9,64.6,81.8,56.0,63.5,57.1,54.7,47.1,66.8,59.0,40.1,39.6,95.0,44.1,63.9],
+[91.1,78.8,92.4,145.1,117.1,137.2,63.0,115.9,104.3,142.5,115.4,60.4,73.0,131.8,95.0,108.6,125.9,70.2,71.4,117.2,123.2,72.9,17.4,130.3,96.6,81.9,64.7,55.5,129.3,116.6,61.0,49.9,137.7,146.2,131.0,192.8,39.7,72.1,223.4,161.6,81.6,114.9,104.9,100.0,89.3,78.8,54.0,49.2,107.9,55.8,66.5,165.2,99.0,79.0,74.3,120.3,40.0,87.9],
+[80.1,67.8,86.8,122.2,123.3,141.7,61.2,123.7,106.5,124.9,112.4,60.7,69.5,117.3,85.5,107.4,126.7,76.1,61.4,120.6,120.9,76.6,21.1,119.0,87.7,74.6,59.7,60.4,121.9,116.0,62.1,47.4,129.2,139.9,141.4,180.9,42.5,66.5,192.5,144.0,65.6,133.1,86.4,107.3,74.4,82.6,49.9,49.1,86.2,70.3,61.1,180.6,98.4,77.9,71.8,128.9,47.2,80.8],
+[85.3,83.1,90.3,139.3,127.2,150.6,66.4,125.4,112.9,142.0,102.7,67.9,78.0,121.8,83.2,116.8,131.3,78.3,74.7,132.1,123.0,90.7,20.8,124.7,85.5,78.0,61.0,68.6,121.9,112.9,52.2,54.4,122.5,147.3,132.1,177.7,36.0,82.0,233.2,172.3,70.1,117.1,88.0,124.0,102.6,75.6,57.5,67.9,78.2,70.7,61.5,171.1,104.6,81.4,67.7,127.4,51.9,81.0],
+[91.3,89.4,106.5,135.4,141.3,179.1,70.4,116.1,109.1,138.2,115.1,64.0,74.9,135.8,94.3,107.8,129.1,76.0,78.8,137.2,130.3,77.4,25.3,129.5,107.4,85.7,78.1,59.0,135.9,117.9,60.1,47.7,130.0,159.7,142.9,207.0,41.7,80.5,224.7,185.0,96.1,134.0,78.7,115.1,95.0,85.1,45.7,69.8,97.0,73.2,60.3,154.6,90.5,83.1,70.9,115.3,56.3,77.6],
+[65.2,52.5,57.1,99.5,91.8,127.2,48.8,78.9,104.6,73.2,129.6,47.7,65.0,79.1,72.6,78.1,75.4,45.6,50.8,67.3,107.5,62.8,16.3,119.1,75.4,51.1,41.5,63.5,84.8,68.8,47.6,59.5,100.8,127.9,86.1,88.2,37.0,40.2,134.4,92.9,57.3,82.8,76.8,103.2,65.5,69.9,52.0,65.8,61.4,40.2,40.3,67.9,50.5,40.2,26.5,93.2,31.1,76.4],
+[60.7,57.2,46.3,89.4,75.6,91.1,52.5,83.3,98.2,46.1,137.1,32.8,56.5,65.6,80.2,66.8,63.0,40.9,38.1,60.4,96.8,57.1,9.5,105.8,75.4,38.3,39.2,59.4,74.0,60.8,51.3,37.4,76.7,121.4,71.1,69.7,32.7,37.2,108.4,65.7,74.3,71.5,70.0,91.7,47.2,65.5,55.9,73.7,48.5,33.1,33.3,45.1,34.1,36.1,37.3,79.3,52.6,58.5],
+[82.2,76.7,85.6,130.0,131.9,157.4,64.2,108.3,109.0,121.8,116.2,63.8,64.9,105.9,75.8,104.6,117.6,78.2,69.4,117.0,110.1,80.3,15.9,126.0,87.4,74.7,58.4,73.1,101.5,102.2,54.3,49.1,133.1,145.1,126.6,174.5,34.1,67.1,192.9,154.2,71.6,118.2,86.9,107.5,72.0,93.9,50.1,52.2,93.8,59.5,59.8,170.8,103.6,71.6,57.4,116.0,57.8,81.3],
+[75.8,72.3,92.5,123.4,128.3,163.3,65.4,126.3,103.0,140.1,140.4,61.5,74.9,112.1,75.9,110.4,113.4,75.6,74.2,124.5,117.6,79.1,22.2,115.6,86.7,79.3,58.5,65.3,116.9,109.1,60.1,45.1,134.5,125.7,129.1,195.4,40.4,65.4,196.0,174.2,67.7,120.2,74.7,99.9,85.5,72.3,51.6,59.4,83.8,64.1,76.4,148.2,96.0,71.0,63.6,113.5,74.4,80.7],
+[87.8,66.3,86.3,137.5,122.8,171.8,57.4,128.1,113.1,116.6,130.7,67.6,69.0,122.8,75.6,105.2,117.1,84.2,69.5,130.2,113.8,80.4,17.9,131.4,105.1,81.3,71.6,69.5,127.7,101.0,50.0,53.9,121.3,153.9,144.0,182.8,39.7,66.2,223.0,165.0,72.2,126.7,77.9,115.4,81.6,97.3,42.0,61.5,78.7,46.2,60.9,196.2,106.0,73.3,63.2,110.8,50.6,84.5],
+[94.4,76.9,91.2,157.9,132.1,173.1,77.3,120.1,126.9,130.2,111.7,62.0,88.8,132.2,98.5,126.6,121.3,84.8,68.5,138.2,126.4,86.7,16.2,137.6,98.4,93.3,60.7,73.5,145.6,127.4,65.1,57.5,117.7,146.1,131.2,210.2,37.6,74.9,221.2,187.2,83.9,120.0,67.1,99.3,93.5,79.0,60.5,66.7,91.5,73.9,60.9,176.3,102.9,73.2,73.2,126.3,94.7,91.6],
+[95.5,75.6,89.1,126.0,139.8,172.0,67.0,103.0,112.2,132.8,127.7,65.4,73.9,124.6,89.5,123.7,136.9,76.0,71.5,135.6,131.7,78.5,24.2,134.0,107.5,84.2,59.8,79.1,125.6,118.0,67.9,54.1,140.1,155.0,134.3,222.7,28.7,69.6,244.4,165.0,80.7,135.5,81.5,119.6,89.1,88.8,51.4,56.4,91.5,65.5,70.8,178.9,95.2,71.8,60.4,112.8,50.3,78.0],
+[76.5,59.9,75.5,116.6,87.7,107.4,53.2,84.5,87.2,62.8,143.1,45.0,59.9,66.8,96.6,63.7,70.9,39.7,46.1,83.4,111.4,63.1,10.7,99.7,65.2,46.9,45.5,77.5,81.6,57.2,49.5,59.4,89.3,113.3,95.8,95.2,38.3,41.0,141.9,94.9,68.1,90.8,72.9,101.2,69.5,78.5,47.4,68.9,65.6,53.9,38.0,64.5,55.2,38.8,34.2,87.3,71.9,50.6],
+[67.8,59.5,54.3,143.0,93.6,95.1,43.1,71.7,100.7,57.3,148.3,43.1,46.3,68.3,80.5,76.7,61.1,41.0,44.2,53.1,93.9,58.0,8.0,104.6,89.7,50.5,41.8,68.0,74.4,61.1,45.1,46.7,82.4,110.5,72.4,82.1,34.8,47.5,120.5,77.1,69.6,85.4,66.5,101.6,64.1,74.5,65.1,61.0,55.0,41.1,30.8,50.2,35.0,35.0,32.3,67.6,58.6,72.4],
+[89.1,82.9,93.5,152.3,133.5,176.4,68.0,130.1,116.7,137.0,130.8,74.8,68.8,129.9,93.5,99.3,145.1,94.4,80.9,129.8,122.2,84.7,17.5,136.1,79.9,85.1,66.1,76.8,121.5,108.5,60.6,55.1,126.3,157.2,136.8,218.7,40.4,71.8,243.0,173.8,79.0,138.0,105.6,138.3,78.0,100.4,59.3,59.1,93.9,63.2,64.9,180.1,107.4,68.2,66.5,130.7,77.5,88.8],
+[101.9,80.9,92.1,136.2,129.7,162.3,73.1,127.2,110.5,139.2,124.9,68.2,71.1,132.8,108.4,128.2,140.7,81.9,73.7,118.2,136.8,110.9,18.8,127.0,116.3,88.0,70.2,79.5,130.5,125.1,85.5,58.7,124.8,102.9,144.9,233.6,53.0,70.3,241.1,181.1,99.8,138.1,111.0,128.2,93.5,95.7,67.7,66.1,99.5,61.9,71.6,174.0,104.7,68.6,63.3,111.2,81.7,88.7],
+[86.8,80.3,85.6,125.9,114.2,166.7,74.3,133.8,117.4,132.1,133.4,51.3,80.7,126.5,89.2,103.5,136.7,65.9,75.7,128.7,140.4,86.2,21.4,113.8,102.3,88.8,65.9,66.1,119.9,114.0,70.0,45.1,126.0,149.6,126.4,205.0,41.8,65.4,260.0,158.7,84.1,132.8,86.4,114.9,88.7,91.6,71.4,66.6,56.7,49.3,50.6,73.6,42.2,46.8,39.8,92.7,67.4,61.6],
+[82.3,71.9,88.3,146.0,121.2,174.6,62.7,144.9,121.5,146.1,123.7,72.4,70.7,139.4,96.0,118.6,133.4,79.0,74.3,136.7,130.1,90.9,19.4,135.2,95.3,86.3,63.5,72.1,129.8,128.0,72.8,60.1,112.3,171.3,134.7,219.3,44.0,72.1,231.5,176.0,82.3,130.2,83.1,114.5,87.0,83.9,58.8,60.2,96.7,65.2,67.5,160.4,111.5,72.2,59.4,114.6,67.3,86.6],
+[85.1,82.5,93.6,145.6,130.5,191.6,67.4,137.6,119.4,137.6,142.9,66.9,69.8,130.6,102.2,109.0,147.4,78.1,64.3,172.6,132.6,77.5,20.8,122.4,108.1,89.8,72.6,92.5,138.7,116.3,63.3,51.7,123.4,154.3,139.7,225.7,40.7,68.7,234.2,167.1,81.9,138.8,93.5,115.8,80.2,85.2,76.2,45.4,82.1,56.1,63.1,154.9,97.0,71.4,69.1,127.3,73.5,80.2],
+[61.0,64.6,72.1,101.3,95.3,116.9,58.2,72.0,110.6,67.3,136.9,34.9,66.1,81.9,80.3,93.7,75.6,48.6,49.6,71.2,108.9,60.9,8.0,109.2,77.0,56.6,35.4,70.6,85.3,65.2,54.3,46.3,52.8,94.4,64.7,100.6,33.9,30.3,116.0,91.8,58.1,81.3,60.3,77.6,54.2,72.5,38.0,65.0,66.0,56.8,40.3,66.6,40.9,36.3,36.6,76.8,68.5,56.9],
+[57.8,56.3,48.4,80.1,72.8,109.8,44.4,64.9,97.3,50.8,152.8,36.4,66.2,66.8,71.5,73.8,67.4,32.9,42.2,53.7,101.7,62.7,8.5,117.0,64.1,34.8,44.1,51.3,75.4,66.0,51.8,40.5,59.3,104.0,58.1,69.9,38.8,30.3,118.2,70.0,71.4,72.5,60.5,85.5,56.4,64.0,51.8,56.9,55.2,40.0,37.4,51.6,36.0,33.0,26.0,85.8,62.9,54.6]
+];
+const JUNE_ROWS=[
+[88.7,69.1,94.2,170.7,153.2,168.5,78.4,126.9,148.7,129.7,157.8,63.4,80.7,165.3,94.1,121.1,142.6,83.8,80.3,124.6,144.2,105.1,17.6,141.6,114.4,94.4,74.7,78.7,122.6,119.1,86.3,59.7,135.4,184.5,133.9,208.8,43.7,75.5,242.2,172.4,104.3,129.7,92.7,129.5,101.2,111.6,87.1,80.3,95.9,63.1,65.4,175.8,79.6,74.7,64.5,123.1,68.6,85.6],
+[82.0,85.8,87.6,142.3,119.3,150.4,58.7,124.3,104.0,134.8,122.5,62.1,77.1,121.3,88.8,98.8,133.2,75.5,75.8,121.4,129.8,78.3,18.5,108.5,86.3,77.7,55.1,76.6,122.0,94.6,60.6,51.3,120.3,137.2,135.9,206.0,44.3,64.7,237.8,158.9,68.0,132.8,92.8,92.9,81.3,93.0,54.2,54.2,75.3,46.5,48.8,140.9,79.3,70.6,62.0,111.5,51.0,77.0],
+[69.5,72.0,93.4,134.5,122.3,159.6,51.4,116.7,111.6,153.0,116.3,66.0,73.1,126.8,90.3,100.2,128.8,85.0,68.5,139.4,129.4,68.1,14.8,126.0,99.6,87.4,63.9,58.7,141.4,114.6,67.1,55.0,125.5,162.2,131.5,195.6,41.0,66.2,232.1,170.1,92.9,130.3,87.5,112.6,78.5,91.9,58.9,67.6,91.2,60.9,60.1,155.3,93.7,76.0,57.2,115.8,58.1,74.6],
+[86.5,78.7,100.8,143.1,128.5,174.1,65.8,116.5,115.8,133.0,120.8,60.7,68.3,127.4,85.3,110.4,143.7,71.2,70.0,138.0,136.1,80.2,16.6,113.2,90.3,81.1,59.2,69.1,117.4,117.9,72.2,55.4,122.0,150.1,142.2,197.5,38.6,80.1,234.3,193.6,78.5,135.1,89.4,119.0,79.9,77.4,58.8,69.8,87.6,74.4,68.4,161.6,93.6,77.0,77.7,131.3,61.4,81.6],
+[82.9,83.4,109.4,145.4,124.0,174.7,84.6,141.4,123.2,153.6,124.9,73.2,82.3,151.5,117.4,104.0,138.4,87.4,76.3,127.3,123.5,87.6,16.8,124.6,103.7,96.4,55.2,79.0,132.5,123.6,69.8,62.1,115.0,162.1,136.2,223.4,52.5,74.4,262.7,168.9,83.3,134.8,97.3,123.1,82.5,95.0,71.5,71.3,100.9,56.5,59.7,156.0,89.7,82.3,76.3,126.7,58.7,86.8],
+[62.4,58.9,68.8,101.6,87.1,107.2,45.4,81.9,90.5,65.2,122.9,38.2,64.5,107.2,91.1,83.1,70.3,44.1,53.2,75.8,100.0,55.2,11.2,102.6,69.6,41.7,47.1,61.8,103.5,64.0,51.9,45.9,80.4,117.0,69.7,120.6,45.0,40.4,155.0,92.2,77.5,85.0,72.0,102.7,68.8,83.0,52.1,68.5,69.9,42.1,40.1,68.8,42.8,34.4,36.8,85.8,34.2,60.8],
+[58.1,54.4,53.2,95.0,89.6,86.1,40.3,71.8,99.8,57.4,129.5,32.9,57.3,65.4,76.3,76.3,71.6,40.3,47.5,56.3,111.4,61.9,6.3,109.1,76.4,49.0,47.3,50.2,85.7,49.9,50.4,50.6,79.0,99.4,53.6,99.9,34.7,32.8,118.0,54.3,68.1,80.1,60.5,78.2,59.3,82.7,49.6,49.7,53.5,49.7,29.2,36.5,38.7,34.7,30.8,76.9,53.8,55.0],
+[76.4,63.5,88.9,132.5,131.2,176.7,51.8,121.6,120.6,133.4,135.4,55.5,71.0,145.6,94.4,103.9,112.2,68.5,75.0,133.5,126.3,79.8,14.3,133.6,95.1,91.5,57.6,58.7,125.2,100.1,65.5,55.3,128.7,141.5,138.5,184.6,46.5,62.6,245.5,166.5,80.2,133.0,90.6,100.3,73.6,86.0,56.0,59.2,83.3,56.7,66.8,175.3,89.7,74.9,51.2,106.2,46.0,76.1],
+[87.1,68.7,88.0,154.7,143.8,168.7,57.5,117.2,120.4,112.3,128.6,57.7,74.3,122.2,88.4,96.1,130.2,68.9,74.7,140.9,121.8,87.0,16.9,118.2,97.7,85.2,61.7,72.7,120.0,112.1,68.9,52.7,123.9,153.1,140.0,182.3,46.4,71.7,222.1,160.7,69.0,131.2,83.7,125.2,94.3,89.7,59.0,69.4,81.4,57.9,58.2,147.5,94.3,60.8,75.2,126.3,57.4,78.6],
+[69.4,66.6,110.6,154.5,128.7,150.3,73.0,121.9,118.8,117.1,120.3,72.4,77.0,139.4,106.1,120.6,137.0,75.0,73.7,119.8,138.8,72.8,19.6,123.3,97.5,88.4,65.9,70.3,137.4,126.5,66.6,60.0,131.1,168.0,115.6,188.9,0,82.8,226.4,162.2,95.6,139.2,84.3,117.6,85.8,93.2,52.8,65.7,77.1,58.5,64.3,144.7,84.7,75.1,71.9,136.6,48.0,85.6],
+[82.2,86.3,98.7,142.4,130.4,192.5,72.4,123.6,119.2,132.7,126.4,66.4,77.2,152.2,96.6,111.1,152.2,72.1,73.1,124.1,136.8,85.7,22.0,115.1,88.8,101.4,70.5,72.6,121.3,116.2,52.3,56.9,121.2,160.3,136.4,231.5,43.3,77.1,236.4,183.9,83.9,138.3,95.9,107.5,84.3,104.8,57.7,68.3,97.3,65.0,55.6,141.6,91.8,79.0,68.2,105.5,55.4,75.7],
+[74.4,63.2,61.8,100.6,125.7,120.6,47.5,93.1,104.6,60.6,133.1,43.0,64.9,72.7,94.4,73.5,81.1,43.6,53.1,72.3,116.9,73.8,11.8,127.2,79.5,49.5,42.8,62.8,97.6,61.7,45.3,38.6,100.7,132.7,58.8,125.4,38.9,29.5,132.7,80.9,71.2,88.1,70.7,102.4,60.1,91.3,50.4,75.9,63.4,43.1,43.7,44.7,43.1,23.2,25.6,95.7,38.2,54.8],
+[56.5,48.5,54.9,92.0,74.0,121.9,47.5,78.5,86.6,65.8,129.6,36.0,59.9,63.5,82.3,76.2,69.3,44.7,38.8,65.5,83.1,62.6,6.7,97.7,79.0,36.3,55.6,60.7,71.4,54.0,43.8,36.9,87.9,98.6,71.2,81.3,36.0,30.5,132.9,95.0,62.4,86.6,63.1,77.4,53.9,86.1,34.7,71.9,57.4,55.0,41.3,49.6,35.1,36.1,39.1,87.4,40.6,62.2],
+[56.1,50.4,41.8,75.8,79.9,105.4,46.5,69.0,84.7,80.3,140.8,34.3,51.5,45.9,81.6,76.4,73.5,39.0,37.3,64.5,108.6,55.8,9.2,92.8,72.5,41.1,51.6,47.7,79.9,60.8,50.3,52.0,67.6,114.3,60.6,89.5,33.9,30.9,104.6,68.3,66.6,79.8,57.9,91.0,49.5,77.0,45.0,69.7,47.6,32.8,34.9,48.4,27.3,24.4,28.0,75.2,35.4,60.5],
+[74.8,68.6,84.7,143.6,123.5,170.6,64.0,105.3,105.4,133.6,117.7,57.3,79.7,145.4,96.3,99.9,137.6,78.1,71.5,146.9,120.3,78.9,17.2,129.5,87.1,83.6,53.0,68.9,135.0,107.2,66.5,51.9,123.0,143.5,132.1,208.3,43.1,80.7,208.2,168.8,83.8,132.3,83.4,117.5,92.4,88.1,49.8,74.6,103.7,61.8,55.5,171.3,95.8,65.5,78.2,115.1,55.0,69.8],
+[86.8,75.3,90.0,150.7,145.3,162.9,61.3,112.5,114.4,126.5,116.1,70.9,66.1,137.9,94.4,113.6,143.5,77.6,74.9,125.9,130.3,80.4,18.9,112.0,84.4,89.4,61.5,65.7,125.3,113.9,63.6,56.4,141.9,175.4,137.7,202.0,40.4,67.3,241.5,148.2,81.8,128.0,76.1,120.6,83.4,96.8,57.9,64.7,90.8,62.5,59.0,157.1,82.3,67.6,63.7,123.8,59.4,86.4],
+[87.0,75.7,94.6,141.3,109.1,170.7,66.0,122.3,102.6,127.1,126.3,61.4,83.3,120.8,85.2,107.2,142.0,72.7,68.2,115.4,129.8,71.9,19.4,119.0,101.7,84.6,60.6,64.3,130.2,111.6,59.9,60.3,123.1,140.9,133.6,182.8,42.8,67.6,221.2,141.7,76.2,126.2,91.0,103.4,75.2,90.1,50.9,75.0,83.3,58.6,56.6,146.2,74.6,72.5,73.9,117.6,49.9,94.9],
+[78.2,70.4,93.3,140.1,123.3,152.0,68.1,139.4,117.6,134.3,122.6,66.6,83.1,134.3,75.5,98.4,144.5,71.1,67.7,136.1,124.7,77.1,22.3,123.1,87.2,82.5,64.1,68.1,135.7,107.9,56.8,57.8,132.3,165.3,136.8,222.3,46.9,65.4,225.4,193.3,82.1,125.8,91.9,122.3,77.3,97.2,59.1,65.9,82.2,54.2,54.9,156.6,79.5,78.2,74.2,110.6,66.9,85.9],
+[85.3,86.2,93.0,138.8,136.9,166.7,71.4,113.5,113.5,120.0,129.8,64.3,75.8,133.4,104.9,101.9,142.4,77.6,68.9,123.0,122.5,78.2,16.4,123.5,94.1,84.1,59.4,82.4,131.1,109.1,71.6,56.2,139.0,158.7,131.7,224.5,48.3,65.6,241.6,181.4,80.6,133.8,80.5,128.0,82.4,103.6,53.2,69.6,87.6,73.9,59.3,159.7,86.4,79.5,66.5,109.0,56.7,73.4],
+[71.2,54.2,57.2,96.0,72.7,116.7,49.0,79.1,85.2,72.5,140.6,32.3,58.5,60.6,83.1,80.7,87.8,41.7,50.2,74.5,106.5,58.1,7.2,99.6,68.4,45.4,43.5,58.6,80.7,59.1,45.9,52.1,65.5,112.9,67.0,79.7,36.5,42.0,133.2,87.0,58.8,84.1,67.9,77.0,53.9,83.0,42.3,67.9,70.5,45.0,35.0,47.9,38.1,37.1,34.8,78.8,32.3,66.6],
+[65.6,47.7,55.4,87.4,74.6,105.0,52.5,76.3,81.0,62.7,135.4,34.3,59.2,56.5,77.4,86.4,69.0,38.7,40.7,62.1,103.9,71.3,8.5,109.8,75.5,40.4,46.1,49.1,77.7,64.9,43.5,44.0,76.8,90.8,64.4,72.2,41.2,30.0,105.5,66.9,70.3,69.6,62.2,92.0,59.8,69.6,46.2,71.0,60.6,42.3,33.0,43.9,32.9,29.5,28.6,75.3,42.7,53.7],
+[69.3,70.2,94.0,137.3,119.9,149.0,50.0,109.4,115.7,115.5,124.5,60.9,69.0,111.9,84.6,86.6,118.0,78.5,67.3,120.2,107.1,58.8,15.5,118.2,90.3,85.8,58.3,54.8,110.1,114.1,53.3,38.4,110.6,141.8,146.1,193.6,37.9,75.9,210.5,162.9,67.1,132.9,82.0,113.5,73.9,89.3,60.4,54.7,87.2,62.7,47.4,168.4,68.5,80.7,73.5,109.3,58.5,78.3],
+[80.9,72.9,88.7,136.8,124.5,155.8,61.6,112.8,88.3,121.9,107.7,53.2,70.4,129.4,76.5,101.5,110.2,77.1,77.1,133.9,124.2,81.0,19.0,113.7,77.7,83.0,52.9,60.1,127.2,97.5,59.4,57.8,142.6,156.2,137.5,203.1,32.7,65.9,234.7,169.2,85.3,141.4,91.9,123.0,91.6,85.1,49.5,70.2,87.8,58.3,61.9,135.6,61.1,68.3,61.4,121.6,54.5,81.2],
+[70.5,67.7,78.9,149.0,137.6,165.7,66.3,125.2,107.0,127.1,124.4,66.9,75.1,131.6,91.5,94.4,123.3,78.7,67.2,146.9,119.2,70.5,22.6,124.4,76.5,85.5,57.8,58.6,131.2,111.2,73.9,53.1,145.2,141.4,127.8,138.0,34.9,65.2,181.7,107.9,75.2,118.8,71.8,108.0,85.3,110.4,53.2,60.7,83.6,66.7,53.9,170.1,91.2,67.5,76.4,109.0,50.3,64.9],
+[90.6,67.8,95.4,128.7,125.6,171.6,64.7,114.6,118.3,135.6,123.8,70.0,68.0,117.9,108.6,123.3,148.3,75.5,77.5,146.6,135.3,85.3,22.4,133.9,75.1,86.4,59.2,69.0,120.4,118.0,57.3,47.1,128.0,146.6,155.9,188.2,44.4,68.6,231.0,190.9,78.4,140.8,89.6,123.5,83.1,84.5,56.9,64.8,89.2,63.7,56.3,162.4,85.0,68.8,78.1,125.4,56.5,70.4],
+[71.1,76.5,107.9,149.3,129.8,175.5,63.5,128.3,114.1,133.0,141.4,63.1,82.0,117.8,88.3,96.9,140.7,75.1,76.5,154.6,131.5,85.5,18.5,128.3,95.6,85.5,60.7,69.8,136.1,120.1,75.9,56.1,127.9,153.4,140.7,225.0,43.6,80.7,224.2,176.8,74.7,132.5,93.9,122.7,80.0,103.8,53.9,76.4,91.0,62.2,47.6,151.0,84.1,68.0,67.1,116.6,52.2,75.4],
+[72.0,57.3,68.6,93.3,81.6,120.5,56.5,83.8,92.2,63.9,141.0,38.5,61.7,86.2,77.8,74.8,73.8,38.7,38.4,74.3,100.3,68.1,6.0,101.7,80.5,57.0,45.8,58.7,81.5,61.8,57.2,47.9,80.8,119.5,73.2,100.6,40.3,32.2,142.6,94.1,64.8,69.4,66.6,99.2,62.3,94.3,42.7,69.6,58.3,48.6,37.4,56.2,27.6,28.1,27.2,77.0,41.3,53.4],
+[63.3,48.7,39.6,53.6,45.6,73.6,42.6,65.7,86.5,33.0,127.3,24.8,45.7,34.3,59.6,56.4,51.3,31.0,48.1,67.8,81.4,55.2,6.4,88.5,52.4,36.2,36.7,55.8,60.8,43.8,51.7,40.1,49.6,91.9,52.4,69.1,36.8,18.3,77.5,54.2,54.3,71.1,54.2,72.1,52.1,64.7,35.4,77.4,57.4,32.5,33.7,46.9,35.6,25.2,21.1,80.7,35.8,40.5],
+[78.4,83.4,90.8,112.7,114.5,157.0,60.8,102.1,99.6,122.1,121.2,72.7,65.6,126.7,84.2,96.6,125.3,82.4,62.4,134.9,112.2,71.2,16.3,126.1,95.5,67.3,52.5,59.7,124.8,94.6,61.6,44.0,121.3,146.2,132.6,172.0,46.9,64.8,233.0,163.8,77.3,121.9,93.0,102.0,75.4,92.3,50.3,62.1,106.6,54.9,59.0,152.5,80.2,70.0,76.9,117.9,45.4,80.5],
+[81.3,71.2,90.1,140.7,131.0,151.5,54.6,112.2,107.6,118.9,124.4,57.1,75.9,135.9,89.0,99.3,126.2,71.2,72.1,153.2,119.2,79.3,15.4,115.2,72.2,80.1,62.6,69.4,122.4,110.0,54.0,47.6,152.3,133.6,132.0,197.3,45.0,66.8,216.3,159.4,77.5,127.1,97.0,120.7,76.8,94.2,52.4,70.4,87.8,54.8,52.2,154.3,75.3,65.7,64.6,109.9,63.3,76.0]
+];
+/* October: 31 days × 60 (REG order minus KM-34; null = КМК-2 закрыта) */
+const OCT_ROWS=[
+[89.5,73.2,100.4,148.3,140.0,174.0,68.3,150.5,124.7,147.0,121.3,72.5,81.2,131.2,95.3,108.2,143.2,72.1,81.2,141.3,131.5,109.9,20.5,126.5,88.5,89.1,64.3,59.0,138.3,140.1,75.6,59.2,112.0,153.6,154.3,225.8,48.6,82.9,233.4,196.6,67.3,149.5,109.0,109.4,93.7,117.2,55.7,58.2,96.2,82.8,null,70.2,213.7,118.1,76.1,64.1,130.9,57.3,90.5,38.5],
+[90.1,70.3,96.0,129.5,119.6,175.8,65.8,137.6,137.1,152.6,133.0,69.8,78.6,127.5,97.5,111.6,138.6,80.9,73.6,175.1,127.1,121.2,19.7,133.2,116.4,92.2,55.7,79.7,140.0,136.1,80.2,56.3,129.3,170.1,148.5,231.2,50.6,71.5,237.2,191.2,74.4,143.5,103.5,130.2,93.3,114.0,74.5,69.6,93.3,82.2,null,62.3,211.5,119.4,69.5,68.6,115.4,61.7,90.8,41.3],
+[70.5,72.9,49.3,117.7,87.1,130.7,53.8,101.0,119.7,88.8,172.2,54.3,62.8,70.1,74.3,86.3,89.4,34.4,46.0,93.2,104.0,65.4,13.9,100.3,67.0,61.5,44.6,64.5,103.0,89.9,58.0,37.2,64.9,134.0,79.6,92.0,45.0,26.6,140.2,102.1,73.3,82.3,84.3,97.4,71.1,89.2,58.1,74.1,53.0,64.1,null,44.3,85.0,50.8,27.4,34.6,101.6,37.6,68.2,25.0],
+[54.4,67.0,55.0,100.8,79.2,147.2,53.1,72.6,102.6,69.2,152.3,36.4,46.6,61.2,78.8,73.1,69.9,35.5,48.7,71.5,101.0,69.9,7.7,112.3,86.3,44.6,44.7,49.1,73.5,67.3,56.7,34.5,77.4,112.2,68.6,74.3,41.3,35.9,103.2,64.1,68.8,72.6,69.5,98.4,73.0,115.3,57.7,65.2,37.8,54.1,null,33.8,63.4,35.8,31.6,40.0,79.7,46.9,75.6,24.8],
+[79.5,69.7,94.6,125.1,140.4,163.9,65.2,125.0,107.2,154.6,134.6,67.5,73.8,126.3,85.0,112.7,134.6,68.4,86.9,149.6,118.6,93.5,16.6,123.2,100.2,88.8,63.2,63.1,121.4,118.6,74.7,53.7,114.6,161.6,135.0,196.4,49.1,81.1,216.8,173.9,75.5,135.9,109.5,120.1,86.4,98.4,61.6,66.7,67.2,96.2,null,68.7,192.7,111.0,82.2,77.8,130.9,58.0,88.7,37.2],
+[86.9,75.6,97.1,125.1,111.2,151.7,58.8,128.0,108.0,127.7,112.2,73.6,71.6,110.6,88.7,113.6,105.7,74.9,72.3,142.9,119.5,81.2,14.8,108.9,89.5,82.3,57.2,53.6,120.0,124.6,63.5,47.6,116.2,182.1,143.0,177.0,45.9,80.4,208.1,164.9,74.2,129.2,92.4,96.0,81.1,115.4,40.6,59.6,69.8,90.6,null,74.7,213.1,108.9,73.0,69.5,108.0,57.7,82.6,35.6],
+[69.1,63.6,108.3,147.4,141.8,163.1,57.9,127.0,102.0,158.5,122.0,69.3,70.9,116.0,92.5,90.0,138.9,84.1,83.5,141.0,113.2,88.5,20.7,119.7,89.7,91.9,60.3,56.2,136.2,133.3,70.8,48.7,119.4,158.9,135.4,180.7,49.5,71.6,240.9,189.9,64.2,148.3,98.1,116.7,79.2,109.9,62.1,67.3,67.7,90.0,null,57.7,217.3,123.4,84.7,68.4,110.8,50.7,97.5,26.9],
+[88.6,69.5,103.5,134.0,134.4,180.8,64.1,116.4,115.5,149.1,115.6,72.0,79.7,122.5,83.9,98.7,136.6,78.2,68.8,150.6,115.3,85.7,21.2,136.6,73.5,90.8,67.3,62.9,127.3,141.5,67.3,64.2,116.2,149.8,147.3,206.4,46.3,87.4,242.8,196.7,80.4,143.0,100.9,130.7,95.7,101.0,67.1,72.7,86.7,98.5,null,67.8,216.1,113.1,79.2,65.6,136.7,59.4,93.2,37.4],
+[93.9,86.4,96.5,149.7,131.3,193.1,65.2,137.0,123.5,147.8,126.6,76.5,77.8,135.3,98.9,116.6,137.1,84.9,63.6,165.0,131.7,96.3,17.4,138.9,103.0,100.2,71.0,71.4,144.3,144.8,73.4,55.5,123.9,148.6,135.1,225.1,45.3,85.4,233.7,189.4,85.0,135.7,101.3,127.9,94.3,107.8,62.3,62.4,66.8,97.7,null,82.0,215.7,113.0,86.0,70.0,123.8,60.5,112.0,42.7],
+[68.3,60.4,64.9,118.7,86.0,108.8,48.1,89.4,117.6,64.8,161.0,49.7,61.1,69.7,88.1,87.1,85.1,52.0,46.8,79.8,97.3,77.2,9.5,101.3,74.6,64.6,46.3,64.0,89.1,79.4,51.7,51.5,79.7,130.8,92.7,83.4,45.5,39.8,133.7,96.8,62.5,76.0,79.4,93.8,66.7,98.8,57.7,94.4,44.0,78.4,null,49.8,80.5,54.2,44.5,27.2,94.8,49.8,59.3,29.4],
+[57.7,56.5,62.6,123.9,84.3,106.0,44.7,90.0,113.7,50.4,153.0,38.4,58.6,64.9,81.9,71.9,78.7,37.8,54.4,65.6,106.9,70.4,10.4,106.7,70.2,53.3,45.6,51.4,69.1,63.9,48.6,44.5,65.7,98.7,61.5,74.0,43.1,35.5,110.6,88.0,65.0,89.3,72.8,100.4,60.7,95.1,53.0,59.6,35.3,53.4,null,42.1,63.5,31.5,31.9,36.6,84.4,38.7,53.3,24.7],
+[91.2,59.4,92.3,144.7,124.9,177.8,66.0,126.3,98.7,121.1,92.4,60.2,70.7,116.4,93.0,106.0,121.2,73.6,75.7,136.4,127.3,72.7,20.9,127.8,97.1,86.0,72.7,52.7,124.9,127.1,63.5,49.2,109.6,156.4,137.2,180.1,46.0,82.8,222.0,177.6,71.2,131.0,99.7,99.9,88.3,104.1,55.8,54.2,77.3,86.1,null,64.8,206.6,119.7,80.8,76.4,135.8,61.5,100.9,36.9],
+[92.5,69.6,93.9,161.2,136.5,172.4,62.4,120.7,109.4,134.0,99.3,81.0,72.4,135.0,79.5,106.4,129.9,79.0,78.1,148.9,121.8,80.9,19.8,128.5,99.0,91.6,66.3,63.7,135.5,152.9,76.6,53.9,123.1,141.2,129.9,210.2,41.2,87.8,229.6,182.6,84.8,143.5,95.6,122.3,98.0,109.0,61.1,61.0,77.9,84.2,null,72.1,207.9,122.9,78.8,75.4,129.7,67.1,83.7,40.1],
+[80.9,60.4,105.7,150.8,144.3,175.7,63.9,142.4,132.5,144.3,98.1,74.6,73.7,116.3,87.3,115.3,123.7,84.6,77.6,155.7,131.5,90.5,17.5,123.8,108.7,84.0,61.6,67.7,133.2,147.0,71.3,47.8,116.8,154.5,133.9,197.3,46.6,89.8,224.3,188.5,82.3,136.1,106.6,116.1,94.7,107.8,51.9,61.5,72.8,104.2,null,66.6,235.5,113.0,87.0,65.5,130.4,57.3,93.8,38.6],
+[90.4,79.7,106.5,163.4,140.2,189.8,68.7,128.8,115.5,136.0,121.6,74.9,79.2,127.1,80.6,106.2,135.9,76.3,90.0,146.9,122.5,103.1,21.2,138.8,101.8,94.5,74.2,63.5,128.7,154.3,68.2,71.2,116.5,165.0,142.3,233.7,34.9,85.4,228.0,203.8,88.1,139.8,92.4,124.2,101.6,122.3,55.4,52.3,83.6,97.7,null,75.3,221.1,125.3,75.3,62.6,140.2,66.0,100.1,43.0],
+[88.1,80.8,106.8,179.4,128.8,183.1,65.4,135.2,128.7,141.7,118.2,74.7,90.1,135.8,105.4,114.2,165.7,83.8,75.9,155.9,121.9,90.3,19.4,142.3,109.7,89.3,71.0,73.1,148.0,158.3,83.5,64.7,124.0,191.3,145.1,212.1,48.5,79.2,244.5,206.4,82.3,146.1,115.9,131.7,88.0,128.5,66.9,70.6,80.4,89.1,null,64.9,212.9,120.0,89.2,84.4,127.0,51.1,95.2,38.0],
+[72.4,55.7,66.1,125.5,122.7,121.4,55.7,101.6,116.3,76.1,151.6,53.6,61.3,89.1,87.5,101.9,86.8,45.5,53.7,89.0,114.1,79.2,12.5,130.0,82.7,60.6,53.8,60.0,98.9,83.8,58.7,52.0,97.7,135.5,83.5,113.1,50.2,49.6,134.3,112.7,65.0,93.4,84.8,104.9,76.3,105.5,56.4,64.8,52.6,80.5,null,56.3,88.9,60.4,50.0,34.5,83.3,46.2,75.8,30.2],
+[58.9,58.9,56.2,95.5,78.6,116.3,46.0,89.1,116.5,56.1,144.5,31.1,43.7,68.9,81.0,80.2,74.3,36.3,47.7,70.9,101.3,67.2,5.1,121.7,97.5,48.5,49.9,52.4,85.9,77.3,62.4,60.5,70.4,123.4,66.6,67.6,41.6,31.8,115.3,86.7,73.2,83.1,84.8,82.5,61.0,102.0,53.6,73.2,41.2,61.3,null,39.4,71.8,36.8,27.5,37.3,84.1,37.2,65.1,31.2],
+[78.7,61.7,90.7,132.2,126.7,174.3,60.2,133.9,110.2,138.6,112.3,58.8,65.7,109.7,78.9,102.3,110.0,76.5,68.1,135.9,119.1,81.3,15.3,109.6,89.2,84.2,60.7,56.1,123.5,137.4,60.6,46.4,104.1,151.1,146.9,182.4,49.8,80.5,218.6,176.3,76.2,133.5,90.5,127.5,90.9,116.9,53.3,51.7,72.9,89.0,null,69.6,216.8,104.0,71.4,66.8,111.9,52.5,82.4,23.3],
+[96.4,72.5,96.0,141.1,134.5,187.1,62.0,143.7,110.0,136.7,111.3,71.5,83.8,119.0,89.3,117.4,139.6,74.3,72.2,156.3,111.3,82.2,19.8,110.5,79.2,88.0,65.7,53.2,132.1,154.2,82.5,55.6,118.4,160.4,133.8,187.7,50.8,81.7,220.5,179.2,76.1,147.5,105.2,123.8,95.2,98.6,47.2,49.7,79.0,92.6,null,82.2,219.7,108.2,81.3,84.1,139.5,66.0,99.1,49.9],
+[89.1,66.6,93.8,146.4,124.2,183.3,73.9,147.9,127.5,144.6,111.3,67.6,74.6,116.3,90.1,115.9,131.8,75.9,81.9,149.4,110.2,89.2,15.0,115.2,92.5,80.4,62.6,61.3,128.9,153.5,63.4,54.8,114.6,144.0,146.1,199.4,46.1,92.3,249.7,207.2,67.6,140.1,93.0,122.1,100.6,108.8,55.5,54.4,74.9,99.3,null,64.6,206.6,116.9,83.4,70.1,118.6,61.1,81.3,40.5],
+[77.5,70.6,91.5,150.1,148.8,172.2,72.0,129.2,114.8,139.3,103.8,76.9,79.3,125.3,75.0,117.8,131.3,78.2,70.9,155.3,116.8,86.2,19.8,121.0,98.5,86.0,68.9,64.9,142.1,153.5,75.4,60.8,122.9,166.6,132.9,206.8,46.5,82.6,243.0,195.6,82.9,119.7,98.1,122.9,106.9,107.9,51.4,63.1,78.2,90.5,null,70.7,208.5,123.1,93.6,87.8,133.8,67.7,95.8,50.5],
+[75.5,74.6,93.4,153.3,140.3,194.9,64.7,130.3,113.2,146.0,137.2,73.0,79.4,138.8,95.8,122.9,170.5,74.1,89.3,144.9,142.8,94.5,19.2,124.0,115.8,95.7,59.0,70.7,148.3,179.1,78.5,62.8,121.2,179.4,141.6,221.8,51.6,90.7,264.3,202.8,84.6,145.3,111.7,133.5,103.7,130.1,79.1,74.6,83.7,97.6,null,76.0,219.1,114.8,82.7,74.9,126.6,61.2,96.9,36.7],
+[83.7,63.4,71.1,120.0,96.6,129.2,54.1,93.2,116.8,92.2,153.7,55.0,75.8,90.5,94.2,79.6,93.9,36.9,51.4,80.2,120.5,70.3,13.7,123.2,88.4,72.9,54.3,56.5,84.8,93.3,66.5,48.7,81.6,153.1,81.9,113.3,47.5,41.2,144.3,100.6,68.3,95.9,80.9,110.8,72.4,103.1,57.5,80.7,44.2,66.6,null,45.9,107.1,55.2,48.3,44.2,99.5,60.7,76.7,32.2],
+[61.9,64.5,66.4,105.5,82.7,112.5,48.8,82.2,105.6,65.0,154.6,42.8,53.7,63.1,83.5,81.2,61.6,32.7,43.2,67.4,111.8,66.8,9.5,111.7,80.4,48.2,53.5,47.9,75.3,71.2,60.3,38.9,77.7,103.4,65.2,83.4,45.7,38.0,112.0,81.9,62.8,89.2,59.3,95.2,54.8,110.8,62.8,69.0,30.6,64.5,null,38.6,69.8,31.8,24.1,33.7,81.7,35.8,69.1,31.2],
+[87.2,76.8,100.2,139.6,125.8,151.5,63.4,126.7,125.2,135.1,110.4,72.9,71.5,111.5,75.9,101.2,117.8,73.0,69.4,150.1,111.1,78.9,15.7,120.8,89.9,86.3,60.7,61.7,120.9,137.4,72.5,54.3,113.2,147.1,117.8,172.2,56.4,80.8,213.9,174.3,72.0,124.8,92.5,92.8,79.6,115.1,53.2,59.7,71.8,93.9,null,66.7,194.1,106.3,81.0,69.3,111.2,69.2,96.3,46.9],
+[87.8,61.6,85.7,123.9,133.1,163.3,58.1,131.9,111.8,144.7,110.2,67.7,82.9,124.6,77.6,107.4,113.2,70.9,75.5,150.2,119.3,77.4,16.4,124.6,106.4,87.4,60.3,54.9,126.6,140.9,71.7,46.8,122.4,137.3,134.5,185.0,47.2,77.8,234.6,168.8,90.4,124.8,86.6,118.1,98.1,105.7,60.7,48.7,71.6,78.3,null,76.0,220.4,121.6,76.0,69.2,118.7,57.5,86.1,35.2],
+[90.2,65.3,100.4,155.0,127.0,165.8,60.3,126.0,120.7,146.3,116.3,64.8,70.8,118.9,81.4,116.3,135.0,82.5,73.1,138.7,126.4,92.7,18.9,129.7,90.8,84.8,69.4,67.6,118.0,139.7,64.9,40.7,121.2,184.5,129.2,197.7,44.5,76.4,263.3,191.0,77.8,128.8,91.0,105.4,86.5,116.0,59.0,64.7,76.9,102.1,null,66.0,231.1,106.7,97.6,74.5,132.0,57.9,89.9,41.6],
+[87.6,63.6,105.5,170.5,128.7,178.9,60.4,134.5,125.0,141.0,128.1,72.0,72.5,124.8,90.3,112.6,152.0,79.4,86.3,142.4,122.9,87.9,19.7,119.0,107.8,95.3,72.0,57.5,132.4,153.9,71.9,55.8,124.2,151.8,137.6,211.8,46.1,94.0,245.7,196.9,71.3,142.2,94.2,127.9,93.1,122.7,58.4,68.6,81.7,75.4,null,68.5,223.5,121.3,85.0,61.9,123.4,53.8,87.2,46.4],
+[80.7,83.1,100.4,173.0,140.7,170.3,71.5,124.4,114.7,144.4,123.4,70.5,77.7,120.4,91.2,109.4,135.7,72.9,86.7,146.0,136.3,82.4,17.8,113.9,109.1,86.0,63.8,57.8,133.5,175.8,72.5,53.1,120.7,139.9,146.8,200.9,47.1,78.1,230.1,172.8,83.4,129.7,100.2,126.8,95.4,107.3,62.0,79.0,73.7,94.6,null,71.1,215.9,115.4,82.1,71.0,105.4,50.3,106.2,39.2],
+[82.3,65.9,65.0,123.3,98.0,124.4,48.8,100.3,109.8,87.9,153.5,49.4,54.0,77.2,89.0,86.7,88.5,43.5,47.5,84.1,119.0,79.3,11.1,114.0,80.6,70.3,58.2,58.1,78.2,83.4,65.6,48.7,82.1,133.7,93.5,87.3,51.8,48.4,141.5,102.5,67.5,99.0,81.7,111.8,75.5,120.2,65.5,75.9,44.4,75.7,null,52.3,91.1,50.3,50.4,35.5,85.2,47.1,77.4,30.3]
+];
+/* November: 22 days × 61 (null = не работала / не открыта) */
+const NOV_ROWS=[
+[59.4,61.3,61.4,87.3,75.6,98.6,44.4,74.3,115.5,70.1,131.7,38.3,57.6,66.3,68.9,67.8,67.3,35.3,43.4,73.3,103.5,62.4,10.7,118.5,81.7,53.1,47.4,61.5,73.4,69.3,45.1,46.1,null,61.1,144.2,58.9,76.6,49.3,24.8,108.0,67.9,65.2,85.3,61.0,87.0,65.5,98.6,46.9,63.6,31.4,54.1,null,32.4,59.8,36.7,35.4,41.4,76.6,47.2,62.4,31.0],
+[79.8,64.3,86.7,120.4,117.0,153.0,62.7,122.2,118.5,133.5,97.0,60.4,57.9,110.0,82.5,106.5,117.8,72.9,68.4,135.1,117.5,72.9,15.7,111.0,85.3,79.7,65.3,59.2,113.5,131.8,62.5,48.7,null,94.5,152.8,124.2,167.7,48.6,74.0,210.6,156.2,77.6,124.9,96.8,84.5,82.4,97.3,54.2,61.0,54.6,93.8,null,61.2,215.7,112.5,70.5,70.0,100.6,57.8,84.1,44.5,95.0],
+[77.5,73.1,88.3,139.0,116.5,171.6,63.2,126.0,107.8,145.0,127.4,71.4,75.7,107.5,81.7,111.3,123.3,71.9,78.6,146.0,100.6,79.8,17.0,125.8,98.5,78.3,55.0,58.8,115.2,129.5,73.7,46.2,null,119.4,149.9,124.2,173.2,46.6,76.8,201.4,164.1,59.4,124.0,82.8,104.2,82.3,118.4,65.9,64.9,54.9,80.1,null,61.0,202.3,111.6,68.4,70.1,105.3,59.9,79.1,31.3,97.7],
+[67.7,63.2,67.4,109.4,87.5,127.1,60.1,94.7,118.1,83.4,174.4,43.8,54.8,73.2,85.4,92.0,77.5,49.6,51.6,101.1,113.9,67.1,9.2,110.6,104.2,49.5,44.7,60.1,83.1,74.1,61.8,49.4,null,71.0,131.6,74.0,78.5,50.0,38.4,124.1,90.7,63.4,98.7,70.7,78.4,77.3,95.4,61.3,73.0,44.0,66.0,null,37.5,81.0,36.3,30.8,33.3,86.7,48.7,68.2,24.8,73.6],
+[67.8,63.8,86.1,138.7,117.3,156.4,52.8,127.7,117.0,148.2,106.3,63.9,67.6,106.4,88.9,102.4,119.6,71.9,65.0,143.7,100.8,78.9,20.4,102.4,90.1,78.2,57.8,69.9,126.2,119.7,63.0,38.8,null,99.0,147.4,125.0,172.9,42.1,72.0,204.7,169.2,77.6,118.7,91.6,91.8,92.8,94.9,50.3,64.0,57.5,80.0,null,61.6,203.6,98.5,75.1,59.7,92.7,57.2,83.3,35.2,94.5],
+[86.2,79.2,89.1,146.2,112.2,157.7,60.3,124.9,114.6,130.0,117.6,64.5,70.0,131.2,86.9,105.1,119.1,70.7,74.2,127.8,135.7,80.9,19.6,118.0,94.6,78.5,68.6,53.5,139.3,151.0,65.9,53.1,null,103.9,124.4,129.3,190.3,49.2,81.6,216.1,169.7,75.3,123.7,101.4,116.6,93.1,114.3,58.9,65.5,58.3,62.8,null,29.9,94.3,39.8,49.5,28.0,81.4,53.7,65.0,28.5,93.7],
+[63.3,68.2,70.1,137.1,83.1,114.5,46.9,89.7,132.9,79.2,152.8,47.8,56.7,78.5,86.3,79.4,85.5,43.5,52.5,88.4,95.8,60.6,14.6,96.6,75.4,60.9,40.6,59.7,97.2,89.3,66.7,43.2,null,69.7,137.6,73.2,82.8,46.8,41.7,140.4,104.4,70.4,83.7,83.6,102.7,70.8,102.8,57.2,78.4,38.8,53.8,null,43.6,83.5,51.3,45.6,36.6,75.7,35.0,58.4,32.9,73.9],
+[59.1,64.5,50.6,110.2,71.9,99.4,43.1,71.7,105.9,57.3,158.0,30.3,44.6,60.5,62.5,74.7,64.0,30.6,40.3,64.3,93.3,56.9,6.8,98.3,68.2,40.5,39.0,53.5,54.6,48.5,53.5,44.1,null,54.9,93.9,55.2,61.4,42.3,28.5,105.4,72.0,46.9,65.0,49.0,79.6,56.6,74.2,48.9,74.8,28.9,54.6,null,32.4,55.3,26.1,27.2,35.5,60.1,39.1,53.3,26.3,58.8],
+[72.5,63.6,79.0,112.4,109.9,169.0,52.3,107.7,118.5,128.4,95.3,67.5,65.0,110.4,79.0,107.7,120.7,70.4,56.4,119.1,102.6,71.8,null,104.8,82.1,78.2,51.4,64.6,110.9,121.3,53.9,49.7,null,102.4,149.6,121.4,153.2,45.0,67.6,208.3,152.3,66.4,118.3,98.5,84.1,88.6,102.6,53.0,64.0,51.4,77.2,null,55.1,201.5,100.8,81.3,55.6,90.4,57.8,84.2,34.2,92.4],
+[87.9,69.3,92.1,137.8,129.1,166.6,56.8,138.3,110.8,143.2,108.3,67.9,78.4,121.1,83.4,113.2,128.7,80.8,74.1,null,123.3,92.0,48.9,120.0,93.9,90.3,62.4,71.0,111.8,147.3,68.7,47.8,null,115.1,141.3,133.5,184.0,52.5,77.3,217.9,170.2,75.0,137.1,106.1,115.7,90.4,109.5,51.5,60.4,64.7,78.1,null,64.9,188.6,110.1,78.4,59.4,107.5,49.7,76.0,34.9,100.3],
+[94.1,73.5,95.3,147.9,121.6,175.7,57.4,140.1,114.0,141.7,119.7,63.3,73.9,120.6,88.4,113.8,174.1,67.6,67.4,null,122.7,86.8,55.5,131.5,85.0,79.3,60.1,59.2,116.3,177.4,50.3,53.2,null,98.8,139.7,123.3,187.8,47.3,69.6,224.6,167.4,73.9,122.6,97.4,109.2,89.9,123.2,56.8,56.9,69.4,96.2,null,74.3,204.7,109.2,86.3,66.4,116.8,55.3,79.1,51.8,102.2],
+[81.9,76.9,101.8,131.4,123.1,164.1,53.4,132.2,123.8,156.5,125.7,67.6,78.9,123.4,92.0,97.8,130.4,76.0,82.5,null,111.7,74.5,66.8,109.5,86.6,90.1,65.7,68.5,125.7,137.4,71.1,51.7,null,108.3,159.1,143.1,180.4,45.6,76.0,214.8,168.9,74.7,114.5,104.6,99.4,73.8,107.7,59.1,67.3,71.0,78.2,null,64.6,218.1,115.3,68.9,75.2,100.7,54.1,85.7,34.1,100.7],
+[88.6,78.8,88.3,142.9,123.3,173.6,70.9,136.0,139.7,141.5,121.5,76.6,75.4,129.1,108.2,113.0,136.1,75.4,82.1,null,130.3,95.9,61.0,121.6,110.7,92.2,69.0,67.0,128.4,149.7,61.7,58.8,null,105.6,146.7,136.8,183.5,53.5,88.3,211.4,180.9,72.6,123.5,92.2,111.4,102.4,112.0,62.1,64.5,64.1,85.9,null,51.1,208.0,92.5,77.5,60.0,107.4,53.6,87.3,38.6,103.8],
+[69.9,65.5,45.4,105.2,89.1,83.0,54.0,93.2,122.0,68.5,177.6,47.4,52.0,50.7,65.1,88.7,77.8,37.1,33.9,null,104.0,65.2,31.8,94.5,59.0,56.6,49.9,52.1,78.2,68.9,52.8,39.9,null,64.4,114.3,74.4,86.0,42.4,29.0,112.9,108.9,51.2,70.7,83.5,102.7,74.1,104.3,68.4,80.7,31.2,62.3,null,45.0,81.6,46.2,31.5,21.7,74.1,39.7,54.9,18.0,68.2],
+[63.5,61.7,61.6,127.9,72.2,75.3,51.9,82.4,115.5,52.6,171.4,37.2,57.4,67.4,85.5,85.9,67.8,39.3,45.3,null,94.2,66.8,31.1,115.5,64.2,45.1,40.5,59.1,71.8,72.4,58.9,45.2,null,71.2,105.5,69.8,71.4,35.9,33.7,114.1,79.2,73.1,78.5,66.8,90.9,67.7,82.4,62.3,88.7,37.6,76.3,null,47.6,61.9,30.2,30.3,32.1,73.9,42.9,53.8,33.0,67.2],
+[83.1,66.9,88.4,137.9,123.0,168.3,55.1,119.0,118.7,144.2,119.7,61.5,63.2,111.5,81.7,95.0,117.4,77.5,79.9,null,114.6,83.0,54.8,109.8,85.9,70.7,59.7,65.0,121.5,143.1,70.0,49.2,null,106.1,147.6,128.2,179.4,48.4,71.2,202.7,153.0,59.8,118.9,100.9,103.8,99.2,95.0,61.8,60.1,63.8,40.5,null,65.1,206.9,116.0,74.6,68.6,110.8,47.4,96.2,42.4,96.7],
+[90.7,65.4,111.6,113.6,114.1,160.9,53.4,116.6,108.7,133.6,123.2,64.4,73.1,110.3,78.8,111.9,127.0,77.1,74.4,131.3,125.6,74.0,14.7,132.8,87.4,91.2,58.2,60.3,123.8,133.4,60.1,49.3,null,105.4,132.3,139.5,171.7,54.2,85.1,220.1,180.1,82.6,122.9,103.3,100.3,93.3,90.9,51.0,53.7,58.8,84.8,null,68.2,218.4,101.0,83.9,68.8,101.8,58.8,94.7,28.1,98.4],
+[83.8,80.2,84.5,133.0,110.5,165.6,58.6,136.7,111.4,126.4,123.9,63.5,67.9,116.6,80.9,97.9,137.8,75.7,68.9,127.6,111.8,89.0,17.7,111.1,85.1,88.5,54.9,57.5,125.3,119.4,65.0,50.6,null,114.7,138.6,126.2,166.8,45.4,72.0,206.9,169.9,64.3,136.9,91.4,104.9,78.3,99.2,57.4,53.9,74.6,94.2,null,60.0,231.0,113.6,69.0,69.1,117.4,52.2,85.4,40.9,97.7],
+[79.1,62.1,87.8,120.3,105.6,153.6,56.5,128.4,105.5,136.2,115.1,58.4,59.0,107.7,81.2,111.6,128.2,68.5,75.6,126.3,108.0,75.9,16.9,113.8,82.6,76.2,65.8,65.6,114.9,132.6,62.9,50.1,null,121.9,143.6,127.6,169.1,38.8,65.0,225.7,146.9,81.5,120.8,90.9,92.6,85.8,99.9,48.2,54.4,74.0,79.2,null,72.9,226.0,104.0,81.5,54.1,107.2,42.5,79.5,33.9,94.9],
+[87.0,74.1,96.6,110.4,131.7,161.0,59.2,131.1,119.8,123.7,133.2,57.5,58.6,102.6,88.8,99.6,140.2,74.8,73.1,125.5,124.2,88.1,18.1,117.0,76.5,80.6,63.2,62.9,112.8,130.4,60.5,57.3,114.1,107.5,172.9,131.4,187.2,41.4,82.4,198.4,174.8,69.4,135.0,89.3,117.9,88.4,102.7,51.0,66.5,65.2,89.8,null,67.8,229.0,103.6,85.2,71.5,115.4,46.4,90.3,30.4,99.4],
+[70.8,70.7,66.1,106.8,80.8,148.5,51.7,86.6,122.1,79.9,154.6,47.2,58.9,75.1,79.0,76.9,78.6,36.6,43.0,92.6,97.3,65.6,9.6,98.4,76.0,56.7,43.3,60.9,100.3,61.4,66.2,46.8,98.8,71.0,141.5,84.6,87.0,48.9,38.7,137.2,92.8,55.7,88.8,79.6,86.6,71.3,103.2,69.7,81.6,29.9,66.2,null,45.4,100.0,43.9,33.9,35.6,83.9,37.9,68.1,17.7,73.5],
+[62.3,54.9,46.1,89.1,73.1,111.1,50.1,74.7,108.9,52.3,158.5,31.6,46.2,55.8,59.1,70.5,58.0,30.0,38.4,71.0,87.1,53.0,5.9,98.5,58.8,49.1,44.3,58.8,56.4,55.5,49.8,46.5,88.5,53.5,104.4,58.5,70.4,52.5,29.6,105.2,75.7,64.2,71.5,76.6,103.5,60.7,80.8,63.6,68.9,36.7,53.9,null,32.5,67.2,31.4,34.1,23.2,78.9,41.5,57.9,34.2,62.1]
+];
+const MAY_NET=[3881.2,3707.0,3656.9,5653.7,5579.6,5803.0,6022.6,6066.0,4079.2,3537.3,3995.4,5728.7,5531.7,5804.4,6013.9,4116.4,3637.4,5465.1,5572.5,5704.1,6061.7,5940.4,4161.2,3883.6,6107.8,6225.5,5592.7,6049.8,6106.5,3973.0,3614.3];
+const JUN_NET=[6429.3,5562.2,5791.7,5928.2,6227.7,4119.5,3666.0,5714.1,5774.6,5875.0,6037.3,4176.5,3753.1,3577.7,5804.9,5864.7,5662.0,5876.4,5950.4,3833.7,3633.6,5444.1,5606.2,5539.0,5912.8,5974.4,3968.7,3048.0,5518.0,5633.5];
+const OCT_NET=[6371.5,6467.0,4389.6,3943.7,6093.4,5788.5,6063.3,6254.2,6487.9,4357.1,3904.3,5932.7,6213.1,6266.0,6475.3,6662.2,4706.2,4029.7,5819.5,6226.7,6197.9,6323.4,6708.6,4738.2,3976.6,5867.3,5966.0,6211.9,6366.6,6284.1,4622.9];
+const NOV_NET=[3843.2,5602.5,5762.5,4343.4,5576.0,5530.8,4358.3,3468.2,5360.9,5815.1,5925.4,5841.6,6020.9,3953.1,3897.6,5607.7,5804.2,5761.4,5599.0,5964.8,4408.3,3724.8];
+const REAL_NET={0:MAY_NET,1:JUN_NET,5:OCT_NET,6:NOV_NET};
+const MAY_CAFE=[[300.4,860.8,194.9,747.5,53.8],[337.5,961.8,225.9,847.7,35.4],[201.1,802.3,188.1,793.9,23.9],[217.5,521.9,143.2,467.0,39.1],[265.2,600.9,160.6,546.2,30.4],[282.9,591.8,194.8,518.2,39.3],[302.6,605.0,199.4,434.8,46.7],[270.4,560.5,231.3,501.0,51.4],[392.9,933.5,266.2,731.1,47.8],[373.7,850.0,179.2,818.1,40.5],[225.6,502.7,172.1,419.5,54.5],[236.8,456.9,182.2,394.3,39.4],[227.2,405.4,154.5,360.7,59.0],[315.2,518.8,208.4,410.3,40.6],[318.3,557.6,217.4,538.2,33.6],[316.8,819.8,295.9,735.4,48.8],[230.2,745.9,202.5,816.6,34.1],[236.5,447.7,179.5,511.4,49.4],[295.2,516.3,213.6,328.4,47.7],[277.5,466.8,227.3,490.2,57.3],[257.0,534.6,244.8,533.8,53.9],[284.3,624.5,214.4,648.8,40.2],[274.8,830.8,265.7,922.9,43.3],[259.9,650.5,252.8,829.7,47.4],[239.7,427.4,160.7,393.1,53.5],[302.2,399.7,186.5,401.7,52.3],[256.1,476.9,172.7,381.3,54.1],[282.4,544.3,199.7,496.4,53.7],[275.9,502.9,206.7,498.2,57.7],[253.8,637.2,174.3,645.0,45.1],[247.8,688.1,188.5,694.1,54.9]];
+const JUNE_CAFE=[[257.4,586.4,210.8,569.5,45.1],[224.6,536.6,202.3,395.1,34.8],[245.1,617.8,202.7,596.0,47.7],[291.4,753.7,194.5,0,51.2],[289.5,614.9,216.7,600.1,47.9],[284.5,874.0,217.7,873.2,47.0],[162.9,734.0,206.5,787.9,45.8],[197.5,527.4,174.8,634.3,29.1],[225.7,642.6,209.2,702.8,56.5],[252.6,675.6,218.4,643.0,49.4],[298.8,750.8,211.6,676.2,56.2],[330.9,1147.6,261.7,1242.7,51.9],[407.7,1006.0,227.6,1154.2,48.9],[335.9,789.4,188.8,803.0,48.1],[283.1,585.0,208.5,550.3,54.8],[294.8,672.0,207.7,611.8,59.8],[286.4,677.4,222.8,557.5,67.4],[289.6,654.0,210.1,555.8,60.5],[315.5,674.6,197.1,689.6,61.7],[346.0,991.3,196.5,955.9,44.2],[272.5,744.0,184.4,726.9,61.3],[266.3,582.9,175.3,528.1,53.6],[292.5,719.3,181.3,485.0,52.5],[298.9,681.1,199.4,667.2,52.4],[280.3,590.2,208.6,524.9,51.5],[301.6,751.1,213.4,675.9,64.8],[321.0,926.9,224.2,1034.1,48.2],[174.1,459.3,125.9,345.3,68.4],[274.9,432.7,174.1,570.5,45.8],[261.3,503.4,199.3,665.7,41.5]];
+const OCT_CAFE=[[301.9,464.1,198.8,377.4,57.3],[237.9,411.1,204.3,325.5,48.1],[274.4,597.7,319.3,508.1,44.2],[244.0,585.6,220.1,467.9,41.9],[220.6,399.1,191.9,301.1,35.6],[328.8,454.3,191.2,301.0,51.3],[274.5,436.0,180.1,397.6,53.7],[271.8,484.8,191.5,451.9,55.9],[285.4,631.0,196.5,494.9,56.5],[298.8,608.4,289.4,595.5,62.1],[276.2,628.0,201.6,505.3,31.9],[245.4,403.3,138.3,302.1,55.7],[273.0,469.7,183.5,390.9,39.8],[272.5,474.6,174.4,342.1,52.3],[278.0,492.7,195.7,393.7,50.3],[338.2,525.5,165.3,507.8,48.0],[310.8,827.3,257.8,615.2,36.8],[283.0,541.4,198.5,551.1,45.9],[238.7,333.0,165.2,262.1,49.2],[283.4,396.1,187.0,217.7,41.0],[263.3,462.8,174.2,262.7,44.2],[252.0,438.4,178.9,321.3,50.4],[319.7,477.1,178.4,416.1,49.2],[348.3,725.2,251.8,668.7,49.3],[345.5,723.3,245.8,681.1,49.1],[315.6,378.4,147.9,426.7,51.9],[401.8,408.1,186.5,508.3,41.0],[301.9,516.5,184.8,423.3,43.4],[291.9,644.7,183.7,438.3,47.3],[306.8,642.8,201.4,460.7,62.0],[423.9,731.7,234.2,661.9,47.4]];
+const NOV_CAFE=[[298.2,605.1,206.9,583.4,56.4],[249.7,453.5,128.4,351.4,62.9],[248.1,470.4,181.8,361.7,58.4],[232.6,460.8,258.3,363.8,50.2],[202.4,389.6,182.0,272.8,49.2],[252.1,470.4,183.0,353.3,60.2],[268.4,587.6,238.0,448.7,47.0],[187.3,443.1,218.0,331.8,49.6],[193.5,289.2,140.8,235.6,65.6],[226.3,344.8,157.1,237.0,62.8],[244.8,304.0,165.4,266.9,51.3],[235.1,333.1,192.0,247.7,54.4],[275.3,419.9,198.4,278.3,60.2],[233.1,425.2,241.5,340.4,51.0],[213.7,513.3,235.1,453.9,61.7],[198.0,360.4,152.6,251.1,49.4],[246.5,370.7,177.7,219.9,51.1],[217.5,406.1,167.6,251.5,45.8],[253.0,309.0,175.8,251.8,56.6],[197.4,316.2,161.4,230.6,37.6],[270.1,456.0,241.1,363.9,43.0],[243.0,463.7,188.0,306.4,36.1]];
+const REAL_CAFE={0:MAY_CAFE,1:JUNE_CAFE,5:OCT_CAFE,6:NOV_CAFE};
+const CAFE_NET_REAL={0:[2157.4,2408.4,2009.3,1388.7,1603.2,1626.9,1588.5,1614.7,2371.5,2261.4,1374.5,1309.5,1207.0,1493.2,1665.0,2216.7,2029.3,1424.5,1401.3,1519.1,1624.2,1812.3,2337.4,2040.3,1274.5,1342.4,1341.1,1576.5,1541.3,1755.3,1873.4],
+1:[1669.2,1393.4,1709.3,1290.7,1769.1,2296.4,1937.2,1563.0,1836.8,1839.0,1993.6,3034.9,2844.4,2165.3,1681.6,1846.0,1811.5,1770.0,1938.4,2533.9,1989.0,1606.1,1730.6,1899.0,1655.5,2006.8,2554.3,1173.0,1497.9,1671.2],
+5:[1399.5,1227.0,1743.6,1559.5,1148.5,1326.5,1341.9,1455.9,1664.3,1854.3,1642.9,1144.7,1356.9,1315.8,1410.3,1584.8,2047.8,1619.8,1048.2,1125.2,1207.2,1241.0,1440.5,2043.3,2044.7,1320.6,1545.7,1469.9,1605.9,1673.6,2099.2],
+6:[1750.0,1245.8,1320.4,1365.7,1096.0,1319.0,1589.8,1229.9,924.8,1028.0,1032.3,1062.2,1232.0,1291.2,1477.7,1011.6,1065.8,1088.5,1046.1,943.1,1374.2,1237.3]};
+const MAY_FK_DEL=[78.6,67.4,59.2,90.4,67.2,91.6,73.3,100.8,119.8,114.5,79.0,88.7,79.4,67.6,67.9,73.9,64.7,104.7,73.1,91.0,63.2,96.2,97.4,62.5,95.4,79.5,88.0,81.1,88.2,77.9,53.7];
+const MAY_FK_OPT=[26.8,4.6,6.3,26.4,13.1,4.3,12.7,0.0,63.3,9.7,50.7,14.5,6.6,24.8,12.2,25.3,8.0,73.9,19.7,5.7,20.4,14.2,11.4,8.1,16.3,6.8,8.2,47.7,45.4,65.0,56.9];
+const MAY_TC=[176.3,256.3,245.6,188.7,168.5,153.9,231.5,224.2,0,242.7,286.3,115.8,108.8,217.9,254.7,204.8,224.7,113.7,144.1,168.3,165.8,179.7,165.3,222.9,145.0,269.5,123.1,185.1,223.9,261.8,296.1];
+const JUN_FK_DEL=[98.8,59.3,77.2,82.0,108.1,80.4,66.2,75.9,76.2,75.3,91.1,74.3,41.7,64.8,73.4,93.3,75.3,92.9,89.3,82.2,57.4,90.2,72.9,81.1,95.0,96.7,126.0,102.0,96.1,81.8];
+const JUN_FK_OPT=[46.8,11.7,14.6,48.7,14.1,33.0,6.8,22.4,7.7,14.1,58.8,15.3,44.7,8.6,55.3,6.3,14.0,29.4,9.1,39.1,6.5,19.3,44.2,7.2,35.7,15.3,47.6,6.8,33.1,15.6];
+const JUN_TC=[179.1,203.6,190.8,216.0,201.9,259.6,298.8,117.2,205.7,228.5,253.3,277.8,235.0,257.7,139.8,319.2,158.7,198.5,209.6,324.9,275.5,155.9,174.0,139.9,182.9,254.1,240.3,287.9,184.3,212.9];
+const OCT_FK_DEL=[90.0,96.3,95.2,105.0,78.9,80.4,84.6,76.2,100.2,104.8,66.5,90.5,76.2,71.6,81.5,105.3,87.6,73.2,94.6,75.0,80.7,156.2,102.3,88.1,74.2,87.7,90.3,89.4,99.8,106.7,106.9];
+const OCT_FK_OPT=[27.8,10.6,29.1,10.7,6.5,14.7,1.0,25.9,12.6,9.0,19.7,14.2,10.4,1.4,27.7,13.4,17.1,7.7,13.5,6.7,0.0,23.0,10.9,9.5,7.7,19.6,53.6,4.9,42.8,12.4,21.3];
+const OCT_TC=[241.3,218.1,408.2,586.9,192.2,243.3,222.2,248.7,304.9,624.2,427.8,214.0,221.2,246.3,313.3,225.6,472.0,410.4,198.7,341.4,304.1,232.5,296.8,426.3,398.8,201.1,269.7,288.0,319.5,331.2,665.9];
+const NOV_FK_DEL=[76.4,71.4,78.1,85.6,98.7,94.4,108.1,85.9,82.2,97.4,122.2,89.8,98.3,183.9,67.7,71.8,85.9,95.9,82.9,142.5,108.5,81.2];
+const NOV_FK_OPT=[7.4,14.2,7.4,0.0,18.5,11.8,19.8,8.1,6.6,8.5,0.0,12.9,7.9,0.0,0.0,12.1,8.3,0.0,28.5,8.6,20.2,7.7];
+const NOV_TC=[431.5,176.1,311.4,401.4,234.6,319.1,416.9,548.0,203.7,406.8,265.0,366.9,272.0,456.7,509.6,197.4,280.1,307.9,346.1,339.8,590.7,489.2];
+const REAL_FKD={0:MAY_FK_DEL,1:JUN_FK_DEL,5:OCT_FK_DEL,6:NOV_FK_DEL};
+const REAL_FKO={0:MAY_FK_OPT,1:JUN_FK_OPT,5:OCT_FK_OPT,6:NOV_FK_OPT};
+const REAL_TC={0:MAY_TC,1:JUN_TC,5:OCT_TC,6:NOV_TC};
+
+const EVENTS_NET={
+ 0:{1:{n:'Праздник Весны и Труда'},2:{n:'Майские праздники · спад'},3:{n:'Майские праздники · спад'},5:{n:'КМЧ-5 не работала 05.05'},9:{n:'День Победы · ТЦ закрыт'},10:{n:'После праздников · спад'},11:{n:'После праздников · спад'}},
+ 1:{10:{n:'КМЧ-5 закрыта · атака БПЛА'},12:{n:'День России · спад трафика'}},
+ 2:{8:{n:'День семьи, любви и верности',k:1.1},9:{n:'Открыта КМК-12 «Ахмерова, 7»'}},
+ 4:{1:{n:'День знаний',k:1.18},30:{n:'Открыта КМЧ-17 «Моск. пр., 21к2»'}},
+ 5:{23:{n:'Рекордный день сети · 6 708,6 тыс'},31:{n:'Рекорд ТЦ 665,9 и кафе 2 099,2 тыс'}},
+ 6:{4:{n:'День народного единства · спад'},9:{n:'Фудтрак не работал'},10:{n:'КМ-20 не работала 10–16.11'},20:{n:'Открыта КМ-34 «Западная, 30»'}}
+};
+const EVENTS_CAFE={1:{4:{n:'Кафе-4 не работало · переход на кассовое ПО'}}};
+const SEASON_NET=[1,1,.99,1.02,1.06,1,1];
+const SEASON_CAFE=[1,1,1.02,1.00,.90,1,1];
+const SEASON_TC=[1,1,1.07,1.16,1.30,1,1];
+const SEASON_FK=[1,1,1.00,1.01,1.02,1,1];
+
+/* ================= build series ================= */
+const dow=(mi,d)=>(new Date(2026,MONTHS[mi].m,d).getDay()+6)%7;
+const CAFES=[
+ {code:'Кафе-1',name:'Ленина, 21',city:'yosh',color:MAGENTA},
+ {code:'Кафе-2',name:'б. Чавайна, 31',city:'yosh',color:'#ffb020'},
+ {code:'Кафе-3',name:'Первом., 115',city:'yosh',color:CYAN},
+ {code:'Кафе-4',name:'Брюгге, 2',city:'yosh',color:VIOLET},
+ {code:'Доставка К1',name:'из Кафе-1 · Ленина, 21',city:'yosh',color:GREEN}
+];
+function stats(arr){let s=0,op=0;arr.forEach(v=>{if(v!=null&&v>0){op++;s+=v;}});return {sum:r1(s),op,avg:op?s/op:0};}
+function buildProf(entries){
+ const s=Array(7).fill(0),n=Array(7).fill(0);
+ entries.forEach(e=>e.vals.forEach((v,d)=>{if(v==null||v===0||(e.excl&&e.excl.has(d+1)))return;const w=(new Date(2026,e.m,d+1).getDay()+6)%7;s[w]+=v;n[w]++;}));
+ const av=s.map((x,i)=>n[i]?x/n[i]:0),mean=av.reduce((a,b)=>a+b,0)/7||1;
+ return av.map(a=>a/mean);
+}
+const NET_PROF=buildProf([{vals:MAY_NET,m:4,excl:new Set([1,2,3,9,10,11])},{vals:JUN_NET,m:5,excl:new Set([12])},{vals:OCT_NET,m:9},{vals:NOV_NET,m:10,excl:new Set([4])}]);
+const CAFE_PROF=buildProf([{vals:CAFE_NET_REAL[0],m:4,excl:new Set([1,9])},{vals:CAFE_NET_REAL[1],m:5,excl:new Set([4])},{vals:CAFE_NET_REAL[5],m:9},{vals:CAFE_NET_REAL[6],m:10}]);
+function genModel(base,mi,seed,prof,season){
+ const M=MONTHS[mi],rng=mulberry32(hashStr(seed+'|'+M.key)),arr=new Array(M.days).fill(null);
+ for(let d=1;d<=M.dataDays;d++){
+  let v=base*season[mi]*prof[dow(mi,d)]*(0.9+rng()*0.2);
+  const r=rng();if(r<0.04)v*=1.2;else if(r>0.965)v*=0.8;
+  const ev=EVENTS_NET[mi]&&EVENTS_NET[mi][d];if(ev&&ev.k)v*=ev.k;
+  arr[d-1]=r1(v);
+ }
+ return arr;
+}
+POINTS.forEach(p=>{
+ p.daily=[];
+ p.daily[0]=p.old>=0?MAY_ROWS.map(r=>r[p.old]):new Array(31).fill(0);
+ p.daily[1]=p.old>=0?JUNE_ROWS.map(r=>r[p.old]):new Array(30).fill(0);
+ p.daily[5]=p.oc>=0?OCT_ROWS.map(r=>{const v=r[p.oc];return v==null?0:v;}):new Array(31).fill(0);
+ p.daily[6]=NOV_ROWS.map(r=>r[p.i]);
+ const s0=stats(p.daily[0]),s1=stats(p.daily[1]),s5=stats(p.daily[5]),s6=stats(p.daily[6]);
+ let base=(s0.op+s1.op)>0?(s0.sum+s1.sum)/(s0.op+s1.op):(s6.op?s6.avg:0);
+ if(p.i===I_KMCH17)base=52.8;
+ if(p.i===I_KMK12)base=33.0;
+ if(p.i===I_KM34)base=100.4;
+ for(let mi=2;mi<=4;mi++){
+  const M=MONTHS[mi];
+  if(p.i===I_KM34){p.daily[mi]=new Array(M.days).fill(0);continue;}
+  if(p.i===I_KMK2){
+   const arr=new Array(M.days).fill(0);
+   if(mi===2){const rng=mulberry32(hashStr('KMK2|jul'));for(let d=1;d<=6;d++)arr[d-1]=r1(base*NET_PROF[dow(mi,d)]*Math.max(.5,1.06-.07*d)*(.9+rng()*.2));}
+   p.daily[mi]=arr;continue;
+  }
+  if(p.i===I_KMCH17&&mi<4){p.daily[mi]=new Array(M.days).fill(0);continue;}
+  const arr=genModel(base,mi,p.code,NET_PROF,SEASON_NET);
+  if(p.i===I_KMK12&&mi===2){for(let d=1;d<=8;d++)arr[d-1]=0;for(let d=9;d<=20;d++)arr[d-1]=r1(arr[d-1]*(0.55+0.0375*(d-8)));}
+  if(p.i===I_KMCH17&&mi===4){for(let d=1;d<30;d++)arr[d-1]=0;arr[29]=r1(arr[29]*1.45);}
+  p.daily[mi]=arr;
+ }
+});
+CAFES.forEach((c,ci)=>{
+ c.daily=[];
+ [0,1,5,6].forEach(mi=>c.daily[mi]=REAL_CAFE[mi].map(r=>r[ci]));
+ const s0=stats(c.daily[0]),s1=stats(c.daily[1]);
+ const base=(s0.sum+s1.sum)/(s0.op+s1.op);
+ for(let mi=2;mi<=4;mi++)c.daily[mi]=genModel(base,mi,c.code,CAFE_PROF,SEASON_CAFE);
+});
+const FK={del:[],opt:[],tot:[]},TC={daily:[]};
+[0,1,5,6].forEach(mi=>{
+ FK.del[mi]=REAL_FKD[mi].slice();FK.opt[mi]=REAL_FKO[mi].slice();
+ FK.tot[mi]=FK.del[mi].map((v,i)=>r1(v+FK.opt[mi][i]));
+ TC.daily[mi]=REAL_TC[mi].slice();
+});
+const sumArr=a=>a.reduce((s,v)=>s+(v||0),0);
+const fkDelBase=(sumArr(MAY_FK_DEL)+sumArr(JUN_FK_DEL))/61;
+const fkOptBase=(sumArr(MAY_FK_OPT)+sumArr(JUN_FK_OPT))/61;
+const tcBase=(sumArr(MAY_TC)+sumArr(JUN_TC))/60;
+const mild=NET_PROF.map(p=>0.55+0.45*p);
+for(let mi=2;mi<=4;mi++){
+ FK.del[mi]=genModel(fkDelBase,mi,'FKdel',mild,SEASON_FK);
+ FK.opt[mi]=genModel(fkOptBase,mi,'FKopt',mild,SEASON_FK);
+ FK.tot[mi]=FK.del[mi].map((v,i)=>v==null?null:r1(v+(FK.opt[mi][i]||0)));
+ TC.daily[mi]=genModel(tcBase,mi,'TC',CAFE_PROF,SEASON_TC);
+}
+const CITY_COUNT={};CITY_ORDER.forEach(k=>CITY_COUNT[k]=POINTS.filter(p=>p.city===k).length);
+const NEW_IDX=[I_KM34,I_KMCH17,I_KMK12,I_KMK2];
+
+/* ================= aggregates ================= */
+function buildMonth(mi){
+ const M=MONTHS[mi];
+ const pts=POINTS.map((p,pi)=>{
+  const arr=p.daily[mi];let sum=0,op=0,best=null,worst=null;
+  arr.forEach((v,d)=>{if(v==null)return;if(v>0){op++;sum+=v;if(!best||v>best.v)best={d:d+1,v};if(!worst||v<worst.v)worst={d:d+1,v};}});
+  const pl=planOf(p,mi),planSum=pl*op;
+  return {pi,sum:r1(sum),op,avg:op?sum/op:0,planSum,pct:planSum?sum/planSum*100:null,best,worst,active:op>0,pl};
+ });
+ const sumAt=(list,d)=>{let s=0;list.forEach(p=>{const v=p.daily[mi][d];if(v!=null)s+=v;});return r1(s);};
+ const netDaily=Array.from({length:M.days},(_,d)=>d<M.dataDays?(M.real?REAL_NET[mi][d]:sumAt(POINTS,d)):null);
+ const cityDaily={};CITY_ORDER.forEach(k=>{const list=POINTS.filter(p=>p.city===k);cityDaily[k]=Array.from({length:M.days},(_,d)=>d<M.dataDays?sumAt(list,d):null);});
+ const otherDaily=Array.from({length:M.days},(_,d)=>d<M.dataDays?r1(OTHER_KEYS.reduce((s,k)=>s+cityDaily[k][d],0)):null);
+ const cafeDaily=CAFES.map(c=>c.daily[mi]);
+ const cafeTotal=Array.from({length:M.days},(_,d)=>d<M.dataDays?(M.real?CAFE_NET_REAL[mi][d]:r1(CAFES.reduce((s,c)=>s+(c.daily[mi][d]||0),0))):null);
+ const netSum=r1(netDaily.reduce((s,v)=>s+(v||0),0));
+ const cafeSum=r1(cafeTotal.reduce((s,v)=>s+(v||0),0));
+ const citySum={};CITY_ORDER.forEach(k=>citySum[k]=r1(cityDaily[k].reduce((s,v)=>s+(v||0),0)));
+ const otherSum=r1(OTHER_KEYS.reduce((s,k)=>s+citySum[k],0));
+ const avgNet=netSum/M.dataDays,cafeAvg=cafeSum/M.dataDays;
+ const planMonth=r1(planNet(mi)*M.days),planToDate=r1(planNet(mi)*M.dataDays),strategy=r1(stratNet(mi)*M.days);
+ const forecast=M.dataDays<M.days?r1(avgNet*M.days):netSum;
+ const weekday=Array.from({length:7},(_,w)=>{let s=0,n=0;netDaily.forEach((v,d)=>{if(v!=null&&dow(mi,d+1)===w){s+=v;n++;}});return n?s/n:0;});
+ const wdCount=Array.from({length:7},(_,w)=>netDaily.filter((v,d)=>v!=null&&dow(mi,d+1)===w).length);
+ const act=pts.filter(p=>p.active);
+ const top=[...act].sort((a,b)=>b.avg-a.avg).slice(0,10);
+ const anti=[...act].sort((a,b)=>a.avg-b.avg).slice(0,10);
+ const structure=[
+  {name:'Йошкар-Ола · КМ',color:CITIES.yosh.color,value:citySum.yosh/M.dataDays},
+  {name:'Чебоксары · КМЧ',color:CITIES.cheb.color,value:citySum.cheb/M.dataDays},
+  {name:'Новочебоксарск',color:CITIES.novo.color,value:citySum.novo/M.dataDays},
+  {name:'Казань · КМК',color:CITIES.kazan.color,value:citySum.kazan/M.dataDays},
+  {name:'Сеть кафе',color:MAGENTA,value:cafeAvg}
+ ];
+ let bestNet={d:1,v:0},minNet={d:1,v:Infinity};
+ netDaily.forEach((v,d)=>{if(v==null)return;if(v>bestNet.v)bestNet={d:d+1,v};if(v<minNet.v)minNet={d:d+1,v};});
+ let bestOther={d:1,v:0};otherDaily.forEach((v,d)=>{if(v!=null&&v>bestOther.v)bestOther={d:d+1,v};});
+ const fkSum=r1(FK.tot[mi].reduce((s,v)=>s+(v||0),0)),fkDel=r1(FK.del[mi].reduce((s,v)=>s+(v||0),0)),fkOpt=r1(FK.opt[mi].reduce((s,v)=>s+(v||0),0)),tcSum=r1(TC.daily[mi].reduce((s,v)=>s+(v||0),0));
+ return {mi,M,pts,netDaily,cityDaily,citySum,otherDaily,otherSum,cafeDaily,cafeTotal,netSum,cafeSum,avgNet,cafeAvg,
+  planMonth,planToDate,strategy,stratDay:stratNet(mi),forecast,
+  pctPlan:netSum/planToDate*100,pctForecast:forecast/planMonth*100,pctStrat:forecast/strategy*100,
+  weekday,wdCount,top,anti,structure,active:act.length,bestNet,minNet,bestOther,fkSum,fkDel,fkOpt,tcSum,
+  cafePlanMonth:r1(cafePlanNet(mi)*M.days)};
+}
+const MA=MONTHS.map((m,i)=>buildMonth(i));
+function buildPeriod(){
+ const days=MA.reduce((s,a)=>s+a.M.dataDays,0);
+ const pts=POINTS.map((p,pi)=>{
+  const monthly=MA.map(a=>a.pts[pi]);
+  const sum=r1(monthly.reduce((s,m)=>s+m.sum,0)),op=monthly.reduce((s,m)=>s+m.op,0);
+  const planSum=monthly.reduce((s,m)=>s+m.planSum,0);
+  return {pi,sum,op,avg:op?sum/op:0,planSum,pct:planSum?sum/planSum*100:null,monthly,active:op>0};
+ });
+ const netSum=r1(MA.reduce((s,a)=>s+a.netSum,0)),cafeSum=r1(MA.reduce((s,a)=>s+a.cafeSum,0));
+ const planTotal=r1(MA.reduce((s,a)=>s+a.planMonth,0)),planToDateTotal=r1(MA.reduce((s,a)=>s+a.planToDate,0));
+ const stratTotal=r1(MA.reduce((s,a)=>s+a.strategy,0)),forecastTotal=r1(MA.reduce((s,a)=>s+a.forecast,0));
+ const act=pts.filter(p=>p.active);
+ const top=[...act].sort((a,b)=>b.avg-a.avg).slice(0,10);
+ const anti=[...act].sort((a,b)=>a.avg-b.avg).slice(0,10);
+ const citySum={};CITY_ORDER.forEach(k=>citySum[k]=r1(MA.reduce((s,a)=>s+a.citySum[k],0)));
+ const otherSum=r1(OTHER_KEYS.reduce((s,k)=>s+citySum[k],0));
+ const structure=[
+  {name:'Йошкар-Ола · КМ',color:CITIES.yosh.color,value:citySum.yosh/days},
+  {name:'Чебоксары · КМЧ',color:CITIES.cheb.color,value:citySum.cheb/days},
+  {name:'Новочебоксарск',color:CITIES.novo.color,value:citySum.novo/days},
+  {name:'Казань · КМК',color:CITIES.kazan.color,value:citySum.kazan/days},
+  {name:'Сеть кафе',color:MAGENTA,value:cafeSum/days}
+ ];
+ const T={cities:{},cafes:[],cafeTotal:[],other:[],fkTot:[],fkDel:[],fkOpt:[],tc:[],fkPlan:[],tcPlan:[]};
+ CITY_ORDER.forEach(k=>T.cities[k]=MA.flatMap(a=>a.cityDaily[k].slice(0,a.M.dataDays)));
+ T.other=MA.flatMap(a=>a.otherDaily.slice(0,a.M.dataDays));
+ CAFES.forEach((c,ci)=>T.cafes[ci]=MA.flatMap(a=>a.cafeDaily[ci].slice(0,a.M.dataDays)));
+ T.cafeTotal=MA.flatMap(a=>a.cafeTotal.slice(0,a.M.dataDays));
+ T.fkTot=MA.flatMap(a=>FK.tot[a.mi].slice(0,a.M.dataDays));
+ T.fkDel=MA.flatMap(a=>FK.del[a.mi].slice(0,a.M.dataDays));
+ T.fkOpt=MA.flatMap(a=>FK.opt[a.mi].slice(0,a.M.dataDays));
+ T.tc=MA.flatMap(a=>TC.daily[a.mi].slice(0,a.M.dataDays));
+ T.fkPlan=MA.flatMap(a=>Array(a.M.dataDays).fill(fkPlan(a.mi)));
+ T.tcPlan=MA.flatMap(a=>Array(a.M.dataDays).fill(tcPlan(a.mi)));
+ const guides=[];let off=0;MA.forEach(a=>{guides.push({i:off,label:'1 '+a.M.short.toLowerCase(),real:!!a.M.real});off+=a.M.dataDays;});
+ let bestMi=0;MA.forEach((a,i)=>{if(a.pctPlan>MA[bestMi].pctPlan)bestMi=i;});
+ let bestOther={i:0,v:0};T.other.forEach((v,i)=>{if(v!=null&&v>bestOther.v)bestOther={i,v};});
+ const fkSum=r1(MA.reduce((s,a)=>s+a.fkSum,0)),tcSum=r1(MA.reduce((s,a)=>s+a.tcSum,0));
+ const cafePlanTotal=r1(MA.reduce((s,a)=>s+a.cafePlanMonth,0));
+ return {days,pts,netSum,cafeSum,avgNet:netSum/days,cafeAvg:cafeSum/days,planTotal,planToDateTotal,stratTotal,forecastTotal,
+  pctPlan:netSum/planToDateTotal*100,pctForecast:forecastTotal/planTotal*100,top,anti,structure,citySum,otherSum,timeline:T,guides,bestMi,bestOther,active:MA[6].active,fkSum,tcSum,cafePlanTotal};
+}
+const PA=buildPeriod();
+function dayLabelGlobal(i){let d=i,m2=0;for(let k=0;k<MA.length;k++){if(d<MA[k].M.dataDays){m2=k;break;}d-=MA[k].M.dataDays;}return {mi:m2,d:d+1};}
+
+/* ================= events journal ================= */
+const JOURNAL=[
+ {date:'01–03.05',mi:0,type:'holiday',title:'Майские праздники — минимумы сети',text:'Сеть КМ 3 881 / 3 707 / 3 657 тыс — худшие дни мая. Кафе наоборот на пике: 2 157 / 2 408 / 2 009 тыс.',real:true},
+ {date:'05.05',mi:0,type:'close',title:'КМЧ-5 «МТВ-центр» не работала',text:'Один день простоя, 30 рабочих дней из 31. Среднедневная мая — 39,5 тыс.',real:true},
+ {date:'09.05',mi:0,type:'holiday',title:'День Победы — ТЦ «Простые вещи» закрыт',text:'Выручка ТЦ = 0. Сеть КМ 4 079,2 тыс, кафе 2 371,5 тыс — праздничный трафик ушёл в кафе.',real:true},
+ {date:'04.06',mi:1,type:'close',title:'Кафе-4 «Брюгге, 2» не работало',text:'Переход на новое кассовое ПО. 29 рабочих дней, июньская среднедневная 683,5 тыс.',real:true},
+ {date:'10.06',mi:1,type:'close',title:'КМЧ-5 закрыта — атака БПЛА',text:'Точка не работала сутки. 29 рабочих дней в июне, среднедневная 41,6 тыс.',real:true},
+ {date:'12.06',mi:1,type:'holiday',title:'День России — провал сети, рекорд кафе',text:'Сеть КМ 4 176,5 тыс (−31% к обычной пятнице). Кафе 3 034,9 тыс — максимум июня, Кафе-4 дало 1 242,7 тыс.',real:true},
+ {date:'06.07',mi:2,type:'close',title:'КМК-2 «Зорге, 67» закрыта',text:'Последний рабочий день 06.07.26. В модели июля точка работает 1–6, дальше 0; в октябре и ноябре план уже снят.',real:false},
+ {date:'09.07',mi:2,type:'open',title:'Открыта КМК-12 «Ахмерова, 7»',text:'Казань, 11-я точка города. План 40,0 тыс/день. Октябрьский факт — 1 125,5 тыс за 31 день (36,3 тыс/дн, 80% плана).',real:false},
+ {date:'30.09',mi:4,type:'open',title:'Открыта КМЧ-17 «Моск. пр., 21к2»',text:'Чебоксары, 15-я точка. План 65,7 тыс/день. Октябрь — 2 087,2 тыс (67,3 тыс/дн, 111% плана), ноябрь — 52,8 тыс/дн.',real:false},
+ {date:'23.10',mi:5,type:'record',title:'Рекордный день сети — 6 708,6 тыс',text:'Пятница 23 октября — максимум за май–ноябрь. КМЧ-7 дала 264,3 тыс, КМК-4 — 219,1 тыс. План дня перевыполнен на 26%.',real:true},
+ {date:'31.10',mi:5,type:'record',title:'Октябрь закрыт на 106% плана',text:'175 715,6 тыс — лучший месяц периода. ТЦ в субботу 31.10 дал 665,9 тыс (рекорд), кафе — 2 099,2 тыс. Прогноз файла 175 716 совпал с фактом.',real:true},
+ {date:'04.11',mi:6,type:'holiday',title:'День народного единства',text:'Сеть КМ 4 343,4 тыс — минимум будней ноября. ТЦ 401,4 тыс и кафе 1 365,7 тыс держат праздничный трафик.',real:true},
+ {date:'09.11',mi:6,type:'close',title:'Фудтрак не работал',text:'Один день простоя — 21 рабочий день из 22. Факт 546,7 тыс, 26,0 тыс/дн (166% плана).',real:true},
+ {date:'10–16.11',mi:6,type:'close',title:'КМ-20 «Красн., 43» — простой 7 дней',text:'Точка не работала с 10 по 16 ноября. 15 рабочих дней, 1 673,2 тыс, 111,5 тыс/дн — 102% плана. В октябре работала все 31 день.',real:true},
+ {date:'20.11',mi:6,type:'open',title:'Открыта КМ-34 «Западная, 30»',text:'Йошкар-Ола, 33-я точка сети. Первые три дня: 114,1 / 98,8 / 88,5 тыс — 301,3 тыс. Плана в файле пока нет.',real:true}
+];
+const EV_COLOR={open:CYAN,close:RED,holiday:MAGENTA,record:GREEN};
+const EV_LABEL={open:'открытие',close:'простой',holiday:'праздник',record:'рекорд'};
+
+/* ================= state ================= */
+const S={period:'5',status:'all',citiesMode:'lines',evFilter:'all',
+ plan:{q:'',city:'all',sort:['pct',-1]},other:{q:'',city:'all',sort:['sum',-1]},
+ hide:{daily:new Set(),weekday:new Set(),cities:new Set(),cafe:new Set(),forecast:new Set(),factory:new Set()},
+ drawer:null};
+const curMi=()=>S.period==='cmp'?-1:+S.period;
+const agg=()=>curMi()>=0?MA[curMi()]:PA;
+const srcTag=mi=>mi<0?'май/июн/окт/ноя: файл · июл–сен: модель':(MONTHS[mi].real?'данные файла':'модель');
+const pctColor=p=>p>=100?GREEN:p>=90?AMBER:p>=80?COPPER:RED;
+const statusPill=a=>a?'<span class="pill p-on">Активна</span>':'<span class="pill p-off">Неактивна</span>';
+const newPill='<span class="pill p-new">Новая</span>';
+const cityChip=k=>'<span class="citychip" style="--c:'+CITIES[k].color+'">'+CITIES[k].name+'</span>';
+function pointNote(p,mi){
+ if(p.i===I_KM34)return mi===6?'Открыта 20.11.26 · 3 дня · 301,3 тыс':'Открытие 20.11.26 · в этом периоде 0';
+ if(p.i===I_KMCH17)return mi<4?'Открытие 30.09.26 · в этом периоде 0':(mi===5?'Открыта 30.09.26 · октябрь 67,3/дн · 111% плана':'Открыта 30.09.26 · ноябрь 52,8/дн');
+ if(p.i===I_KMK12)return mi<2?'Открытие 09.07.26 · в этом периоде 0':'Открыта 09.07.26 · Казань, 11-я точка';
+ if(p.i===I_KMK2)return mi<=1?'Закрытие 06.07.26 · здесь ещё работала':'Закрыта с 06.07.26 · факт 0';
+ if(p.i===I_KM20&&mi===6)return 'Простой 10–16.11 · 15 дн из 22';
+ if(p.i===I_FOOD&&mi===6)return 'Не работал 09.11 · 21 день из 22';
+ if(p.i===I_KMCH5&&mi===0)return '05.05 не работала · 30 дн';
+ if(p.i===I_KMCH5&&mi===1)return '10.06 закрыта · атака БПЛА · 29 дн';
+ return '';
+}
+const isNewIn=(p,mi)=>(p.i===I_KM34&&mi===6)||(p.i===I_KMCH17&&mi>=4)||(p.i===I_KMK12&&mi>=2);
+
+/* ================= charts ================= */
+function smooth(pts){
+ if(pts.length<3)return 'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+ let d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+ for(let i=0;i<pts.length-1;i++){
+  const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+  const c1x=p1[0]+(p2[0]-p0[0])/6*.8,c1y=p1[1]+(p2[1]-p0[1])/6*.8;
+  const c2x=p2[0]-(p3[0]-p1[0])/6*.8,c2y=p2[1]-(p3[1]-p1[1])/6*.8;
+  d+='C'+c1x.toFixed(1)+' '+c1y.toFixed(1)+' '+c2x.toFixed(1)+' '+c2y.toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+ }
+ return d;
+}
+function segments(vals){const out=[];let cur=[];vals.forEach((v,i)=>{if(v==null){if(cur.length)out.push(cur);cur=[];}else cur.push([i,v]);});if(cur.length)out.push(cur);return out;}
+function lineChart(el,cfg,animate){
+ const W=Math.max(el.clientWidth,300),H=el.clientHeight||300,P={l:56,r:14,t:16,b:26};
+ const vis=cfg.series.filter(s=>!s.hidden);
+ const n=cfg.n||Math.max(...cfg.series.map(s=>s.values.length),1);
+ let mx=0;vis.forEach(s=>s.values.forEach(v=>{if(v!=null&&v>mx)mx=v;}));
+ const yM=nice(mx*1.08||1),iw=W-P.l-P.r,ih=H-P.t-P.b;
+ const X=i=>P.l+(n<=1?iw/2:i*iw/(n-1)),Y=v=>P.t+ih-(v/yM)*ih;
+ let defs='',grid='',paths='';
+ for(let k=0;k<=4;k++){const y=Y(yM*k/4);grid+='<line x1="'+P.l+'" y1="'+y.toFixed(1)+'" x2="'+(W-P.r)+'" y2="'+y.toFixed(1)+'" class="gl'+(k===0?' gl0':'')+'"/><text x="'+(P.l-8)+'" y="'+(y+4).toFixed(1)+'" class="yl" text-anchor="end">'+f0(yM*k/4)+'</text>';}
+ const every=cfg.tickEvery||Math.max(1,Math.ceil(n/12));
+ for(let i=0;i<n;i+=every){const lb=cfg.xLabels[i];if(lb)grid+='<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" class="xl" text-anchor="middle">'+lb+'</text>';}
+ (cfg.guides||[]).forEach(g=>{grid+='<line x1="'+X(g.i).toFixed(1)+'" y1="'+P.t+'" x2="'+X(g.i).toFixed(1)+'" y2="'+(P.t+ih)+'" class="gd"/><text x="'+X(g.i).toFixed(1)+'" y="'+(P.t-4)+'" class="gt" text-anchor="middle">'+g.label+'</text>';});
+ vis.forEach(s=>{
+  const gid=el.id+'-'+s.id;
+  if(s.area)defs+='<linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+s.color+'" stop-opacity="'+(s.areaOp||.34)+'"/><stop offset="1" stop-color="'+s.color+'" stop-opacity=".04"/></linearGradient>';
+  segments(s.values).forEach(seg=>{
+   const pts=seg.map(iv=>[X(iv[0]),Y(iv[1])]);const d=smooth(pts);
+   if(s.area&&pts.length>1)paths+='<path class="ar" d="'+d+'L'+pts[pts.length-1][0].toFixed(1)+' '+(P.t+ih)+'L'+pts[0][0].toFixed(1)+' '+(P.t+ih)+'Z" fill="url(#'+gid+')"/>';
+   paths+='<path class="ln'+(s.dash?' ln-d':'')+'" d="'+d+'" stroke="'+s.color+'" stroke-width="'+(s.width||2)+'"'+(s.dash?' stroke-dasharray="'+s.dash+'"':'')+' opacity="'+(s.dim?0.85:1)+'"/>';
+  });
+ });
+ const hv='<g class="hv" style="opacity:0"><line class="hl" y1="'+P.t+'" y2="'+(P.t+ih)+'"/>'+vis.map(s=>'<circle r="4" fill="'+s.color+'" stroke="#14100a" stroke-width="2"/>').join('')+'</g>';
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs>'+defs+'</defs>'+grid+paths+hv+'<rect class="ov" x="'+P.l+'" y="'+P.t+'" width="'+iw+'" height="'+ih+'" fill="transparent"/></svg>';
+ const svg=el.firstChild;
+ if(animate&&!RM){
+  svg.querySelectorAll('.ln:not(.ln-d)').forEach(p=>{try{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)';p.style.strokeDashoffset=0;setTimeout(()=>{p.style.strokeDasharray='';p.style.transition='';},1000);}catch(e){}});
+  svg.querySelectorAll('.ln-d').forEach(p=>{p.style.opacity=0;p.getBoundingClientRect();p.style.transition='opacity .8s ease .3s';p.style.opacity=1;});
+ }
+ svg.querySelectorAll('.ar').forEach(a=>requestAnimationFrame(()=>a.classList.add('in')));
+ const ov=svg.querySelector('.ov'),hvg=svg.querySelector('.hv'),hl=hvg.querySelector('.hl'),circles=[...hvg.querySelectorAll('circle')];
+ function move(cx,cy){
+  const r=svg.getBoundingClientRect(),px=(cx-r.left)*(W/r.width);
+  const i=clamp(Math.round((px-P.l)/(iw/Math.max(1,n-1))),0,n-1),x=X(i);
+  hl.setAttribute('x1',x);hl.setAttribute('x2',x);
+  circles.forEach((c,k)=>{const v=vis[k].values[i];if(v==null){c.style.opacity=0;}else{c.style.opacity=1;c.setAttribute('cx',x);c.setAttribute('cy',Y(v));}});
+  hvg.style.opacity=1;showTip(cfg.tip(i),cx,cy);
+ }
+ ov.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
+ ov.addEventListener('mouseleave',()=>{hvg.style.opacity=0;hideTip();});
+ ov.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+ ov.addEventListener('touchend',()=>{hvg.style.opacity=0;hideTip();});
+}
+function barChart(el,cfg,animate){
+ const W=Math.max(el.clientWidth,300),H=el.clientHeight||280,P={l:56,r:14,t:22,b:42};
+ const groups=cfg.groups,m=Math.max(...groups.map(g=>g.bars.length),1);
+ let mx=0;groups.forEach(g=>g.bars.forEach(b=>{if(b.v>mx)mx=b.v;}));
+ const yM=nice(mx*1.12||1),iw=W-P.l-P.r,ih=H-P.t-P.b,gw=iw/groups.length;
+ const bw=Math.min(cfg.maxBw||46,gw*0.72/m),gap=bw*0.22,tw=m*bw+(m-1)*gap;
+ let grid='',bars='';
+ for(let k=0;k<=4;k++){const y=P.t+ih-(k/4)*ih;grid+='<line x1="'+P.l+'" y1="'+y.toFixed(1)+'" x2="'+(W-P.r)+'" y2="'+y.toFixed(1)+'" class="gl'+(k===0?' gl0':'')+'"/><text x="'+(P.l-8)+'" y="'+(y+4).toFixed(1)+'" class="yl" text-anchor="end">'+f0(yM*k/4)+'</text>';}
+ const defs='<pattern id="'+el.id+'-h" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(245,165,36,.22)"/><line x1="0" y1="0" x2="0" y2="6" stroke="#f5a524" stroke-width="2"/></pattern>';
+ groups.forEach((gr,gi)=>{
+  const x0=P.l+gi*gw+(gw-tw)/2;
+  bars+='<rect class="gbg" x="'+(P.l+gi*gw+2)+'" y="'+P.t+'" width="'+(gw-4)+'" height="'+ih+'" rx="8"/>';
+  gr.bars.forEach((b,bi)=>{
+   const h=Math.max(2,b.v/yM*ih),x=x0+bi*(bw+gap),y=P.t+ih-h;
+   const fill=b.hatch?'url(#'+el.id+'-h)':b.color;
+   bars+='<rect class="bar" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" fill="'+fill+'"'+(b.hatch?' stroke="#f5a524" stroke-width="1"':'')+' style="transform:scaleY('+(animate&&!RM?0.001:1)+');transition-delay:'+(gi*55+bi*35)+'ms"/>';
+   if(cfg.labels)bars+='<text class="bv" x="'+(x+bw/2).toFixed(1)+'" y="'+(y-6).toFixed(1)+'" text-anchor="middle">'+f0(b.v)+'</text>';
+  });
+  bars+='<text class="bg-l" x="'+(P.l+gi*gw+gw/2).toFixed(1)+'" y="'+(H-24)+'" text-anchor="middle">'+gr.label+'</text>';
+  if(gr.sub)bars+='<text class="bg-s" x="'+(P.l+gi*gw+gw/2).toFixed(1)+'" y="'+(H-9)+'" text-anchor="middle">'+gr.sub+'</text>';
+  bars+='<rect class="ov" data-g="'+gi+'" x="'+(P.l+gi*gw)+'" y="'+P.t+'" width="'+gw+'" height="'+ih+'" fill="transparent"/>';
+ });
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs>'+defs+'</defs>'+grid+bars+'</svg>';
+ const svg=el.firstChild;
+ if(animate&&!RM)requestAnimationFrame(()=>requestAnimationFrame(()=>svg.querySelectorAll('.bar').forEach(b=>b.style.transform='scaleY(1)')));
+ const gbgs=[...svg.querySelectorAll('.gbg')];
+ svg.querySelectorAll('.ov').forEach(ov=>{
+  const gi=+ov.dataset.g;
+  ov.addEventListener('mousemove',e=>{gbgs.forEach((g,k)=>g.style.opacity=k===gi?1:0);showTip(cfg.tip(gi),e.clientX,e.clientY);});
+  ov.addEventListener('mouseleave',()=>{gbgs.forEach(g=>g.style.opacity=0);hideTip();});
+ });
+}
+function arcPath(cx,cy,r,a0,a1){const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);return 'M '+x0.toFixed(2)+' '+y0.toFixed(2)+' A '+r+' '+r+' 0 '+((a1-a0)>Math.PI?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2);}
+function donut(el,cfg,animate){
+ const size=Math.min(el.clientWidth||236,el.clientHeight||236),cx=size/2,cy=size/2,r=size/2-16,sw=Math.max(20,size*0.105);
+ const total=cfg.segments.reduce((s,x)=>s+x.value,0)||1;
+ let a=-Math.PI/2,paths='';const gapA=0.035;
+ cfg.segments.forEach((s,i)=>{
+  const frac=s.value/total,a0=a+gapA/2,a1=a+frac*2*Math.PI-gapA/2;a+=frac*2*Math.PI;
+  paths+='<path class="dseg" data-i="'+i+'" d="'+arcPath(cx,cy,r,a0,Math.max(a1,a0+0.02))+'" stroke="'+s.color+'" stroke-width="'+sw+'"/>';
+ });
+ el.innerHTML='<svg viewBox="0 0 '+size+' '+size+'">'+paths+'<text class="dc-val" x="'+cx+'" y="'+(cy-2)+'">'+f0(total)+'</text><text class="dc-lab" x="'+cx+'" y="'+(cy+16)+'">'+cfg.centerLabel+'</text></svg>';
+ const svg=el.firstChild;
+ svg.querySelectorAll('.dseg').forEach((p,i)=>{
+  if(animate&&!RM){try{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset .8s cubic-bezier(.4,0,.2,1) '+(i*100)+'ms';p.style.strokeDashoffset=0;setTimeout(()=>{p.style.strokeDasharray='';p.style.transition='stroke-width .2s';},1300+i*100);}catch(e){}}
+  const s=cfg.segments[i];
+  p.addEventListener('mousemove',e=>{p.style.strokeWidth=sw+6;showTip('<div class="tt-title"><span class="dot" style="background:'+s.color+'"></span>'+s.name+'</div>'+ttRow(s.color,'среднедн.',f1(s.value)+' тыс')+ttRow(s.color,'доля',pc(s.value/total*100)),e.clientX,e.clientY);});
+  p.addEventListener('mouseleave',()=>{p.style.strokeWidth=sw;hideTip();});
+ });
+}
+function spark(vals,color,w,h){
+ w=w||110;h=h||30;const nn=vals.filter(v=>v!=null);if(nn.length<2)return '<span class="dim">—</span>';
+ const mx=Math.max(...nn),mn=Math.min(...nn),rg=(mx-mn)||1;
+ const pts=vals.map((v,i)=>v==null?null:[i*(w/(vals.length-1)),h-3-((v-mn)/rg)*(h-6)]).filter(Boolean);
+ const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+ const last=pts[pts.length-1];
+ return '<svg class="spark" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="2.2" fill="'+color+'"/></svg>';
+}
+function legend(el,ns,items,onChange){
+ el.innerHTML=items.map(it=>'<button class="lg-chip'+(S.hide[ns].has(it.id)?' off':'')+'" data-sid="'+it.id+'"><span class="dot" style="background:'+it.color+'"></span>'+it.name+(it.sub?' <small>'+it.sub+'</small>':'')+'</button>').join('');
+ el.onclick=e=>{const b=e.target.closest('.lg-chip');if(!b)return;const id=b.dataset.sid;if(S.hide[ns].has(id))S.hide[ns].delete(id);else S.hide[ns].add(id);b.classList.toggle('off');onChange();};
+}
+
+/* ================= KPI ================= */
+const KICONS=[
+ '<circle cx="8" cy="8" r="5"/><path d="M13 5.5A5 5 0 1 1 9.5 13"/>',
+ '<circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="4.5"/><circle cx="10" cy="10" r="1"/>',
+ '<path d="M3 14a8 8 0 0 1 14 0"/><path d="M10 14 13 8"/>',
+ '<path d="M3 15l4.5-5 3.5 3 6-7"/><path d="M13 6h4v4"/>',
+ '<rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/>',
+ '<path d="M4 8h9v6a3.5 3.5 0 0 1-3.5 3.5h-2A3.5 3.5 0 0 1 4 14z"/><path d="M13 9.5h1.5a2.5 2.5 0 0 1 0 5H13M6.5 3c-1 1.4 1 2 0 3.4M10 3c-1 1.4 1 2 0 3.4"/>',
+ '<path d="M3 8 5 3.5h10L17 8"/><path d="M3 8a2.4 2.4 0 0 0 4.7 0A2.4 2.4 0 0 0 12.4 8 2.4 2.4 0 0 0 17 8"/><path d="M4.5 10.5v6h11v-6M8 16.5v-4h4v4"/>'
+];
+function buildKpiShells(){
+ $('#kpiRow').innerHTML=KICONS.map((ic,i)=>'<div class="kpi"><div class="kpi-top"><span class="kpi-ic"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg></span><span class="kpi-label" id="kl'+i+'"></span></div><div class="kpi-val" id="kv'+i+'"></div>'+(i===2?'<div class="kpi-bar"><div id="kb2"></div></div>':'')+'<div class="kpi-sub" id="ks'+i+'"></div>'+(i===0?'<span class="kdelta neu" id="kd0"></span>':'')+'</div>').join('');
+}
+function setK(i,label,val,fmt,sub){$('#kl'+i).textContent=label;tick($('#kv'+i),val,fmt);$('#ks'+i).innerHTML=sub;}
+function renderKPIs(){
+ const mi=curMi();
+ if(mi>=0){
+  const a=MA[mi],M=a.M;
+  setK(0,'Факт сети КМ · '+M.short,a.netSum,f0,'среднедн. '+f1(a.avgNet)+' тыс/день · на 1 КМ '+f1(a.avgNet/a.active));
+  const kd=$('#kd0');
+  if(mi>0){const d=(a.avgNet/MA[mi-1].avgNet-1)*100;kd.className='kdelta '+(d>=0?'pos':'neg');kd.textContent=sg(d)+'% к '+MA[mi-1].M.short.toLowerCase();}
+  else{kd.className='kdelta pos';kd.textContent='файл 05 · 31 день факта';}
+  setK(1,'План на месяц',a.planMonth,f0,'СДВ плана '+f1(planNet(mi))+' × '+M.days+' дн');
+  setK(2,'Выполнение плана',a.pctPlan,pc,M.dataDays<M.days?'к плану на 22.11 · '+f0(a.planToDate)+' тыс':'факт ÷ план месяца');
+  const bar=$('#kb2');bar.style.width=clamp(a.pctPlan,0,100)+'%';bar.style.background='linear-gradient(90deg,'+pctColor(a.pctPlan)+','+pctColor(a.pctPlan)+'cc)';
+  setK(3,M.dataDays<M.days?'Прогноз на месяц':'Факт (месяц закрыт)',a.forecast,f0,M.dataDays<M.days?'среднедн. × '+M.days+' дн · к плану '+pc(a.pctForecast):'к стратегии '+pc(a.pctStrat));
+  setK(4,'Среднедневная',a.avgNet,f1,'лучший день '+a.bestNet.d+' '+MGEN[mi]+' · '+f0(a.bestNet.v));
+  setK(5,'Сеть кафе',a.cafeSum,f0,'среднедн. '+f1(a.cafeAvg)+' · план '+f0(a.cafePlanMonth));
+  setK(6,'Активные точки',a.active,v=>f0(v)+' / '+POINTS.length,'неактивных: '+(POINTS.length-a.active)+' · новых в периоде: '+POINTS.filter(p=>isNewIn(p,mi)).length);
+ }else{
+  setK(0,'Факт за май–ноя',PA.netSum,f0,PA.days+' дней данных · 7 месяцев');
+  const kd=$('#kd0');kd.className='kdelta neu';kd.textContent='сеть КМ · без кафе';
+  setK(1,'План суммарный',PA.planTotal,f0,'план каждого месяца × его дни');
+  setK(2,'Выполнение плана',PA.pctPlan,pc,'ноябрь учтён по факту 01–22');
+  const bar=$('#kb2');bar.style.width=clamp(PA.pctPlan,0,100)+'%';bar.style.background='linear-gradient(90deg,'+pctColor(PA.pctPlan)+','+pctColor(PA.pctPlan)+'cc)';
+  setK(3,'Итог с прогнозом',PA.forecastTotal,f0,'ноябрь экстраполирован · к плану '+pc(PA.pctForecast));
+  const bm=MA[PA.bestMi];
+  setK(4,'Лучший месяц',bm.pctPlan,pc,bm.M.full+' · факт '+f0(bm.netSum)+' тыс');
+  setK(5,'Сеть кафе · итог',PA.cafeSum,f0,'среднедн. '+f1(PA.cafeAvg)+' · 4 кафе + доставка');
+  setK(6,'Активные сейчас',PA.active,v=>f0(v)+' / '+POINTS.length,'на 22.11.2026 · КМК-2 закрыта');
+ }
+}
+
+/* ================= 01 daily ================= */
+function renderDaily(animate=true){
+ const mi=curMi(),el=$('#chartDaily');
+ if(mi>=0){
+  const a=MA[mi],M=a.M;
+  $('#subDaily').textContent=M.full+' 2026 · 01–'+String(M.dataDays).padStart(2,'0')+' · тыс. руб · '+srcTag(mi);
+  legend($('#dailyLegend'),'daily',[{id:'fact',name:'Факт',color:AMBER},{id:'plan',name:'План',color:CYAN,sub:f1(planNet(mi))+'/дн'},{id:'strat',name:'Стратегия/день',color:MAGENTA,sub:f1(a.stratDay)}],()=>renderDaily(false));
+  const evs=EVENTS_NET[mi]||{};
+  const guides=Object.keys(evs).map(d=>({i:+d-1,label:'◆'}));
+  lineChart(el,{n:M.days,xLabels:Array.from({length:M.days},(_,i)=>String(i+1)),guides,
+   series:[
+    {id:'fact',name:'Факт',color:AMBER,values:a.netDaily,width:2.5,area:true,hidden:S.hide.daily.has('fact')},
+    {id:'plan',name:'План',color:CYAN,values:Array(M.days).fill(planNet(mi)),width:1.6,dash:'6 5',hidden:S.hide.daily.has('plan')},
+    {id:'strat',name:'Стратегия',color:MAGENTA,values:Array(M.days).fill(a.stratDay),width:1.4,dash:'2 5',dim:true,hidden:S.hide.daily.has('strat')}
+   ],
+   tip:i=>{
+    const v=a.netDaily[i],ev=evs[i+1];
+    let h='<div class="tt-title">'+(i+1)+' '+MGEN[mi]+' · '+WDN[dow(mi,i+1)]+(ev?' <span class="tt-badge">событие</span>':'')+'</div>';
+    h+=ttRow(AMBER,'Факт',v==null?'нет данных':f1(v));
+    h+=ttRow(CYAN,'План',f1(planNet(mi)));
+    h+=ttRow(MAGENTA,'Стратегия/дн',f1(a.stratDay));
+    if(v!=null)h+=ttRow(pctColor(v/planNet(mi)*100),'к плану',sg((v/planNet(mi)-1)*100)+'%');
+    if(ev)h+='<div class="tt-note">'+ev.n+'</div>';
+    return h;
+   }},animate);
+  const evList=Object.keys(evs).map(d=>'<div class="fchip"><small>'+d+' '+MGEN[mi]+'</small><b style="font-size:12px;font-family:var(--f-ui);color:'+COPPER+'">'+evs[d].n+'</b></div>').join('');
+  $('#dailyChips').innerHTML=
+   '<div class="fchip"><small>Лучший день</small><b style="color:'+GREEN+'">'+a.bestNet.d+' '+MGEN[mi]+' · '+f0(a.bestNet.v)+'</b></div>'+
+   '<div class="fchip"><small>Худший день</small><b style="color:'+RED+'">'+a.minNet.d+' '+MGEN[mi]+' · '+f0(a.minNet.v)+'</b></div>'+
+   '<div class="fchip"><small>Дней выше плана</small><b style="color:'+AMBER+'">'+a.netDaily.filter(v=>v!=null&&v>=planNet(mi)).length+' из '+M.dataDays+'</b></div>'+evList;
+ }else{
+  $('#subDaily').textContent='по дням месяца · 7 серий · тыс. руб · '+srcTag(-1);
+  legend($('#dailyLegend'),'daily',MA.map((a,i)=>({id:'m'+i,name:a.M.full,color:MCOL[i],sub:f0(a.netSum)})),()=>renderDaily(false));
+  lineChart(el,{n:31,xLabels:Array.from({length:31},(_,i)=>String(i+1)),
+   series:MA.map((a,i)=>({id:'m'+i,name:a.M.full,color:MCOL[i],values:a.netDaily,width:2,hidden:S.hide.daily.has('m'+i)})),
+   tip:i=>{let h='<div class="tt-title">День '+(i+1)+'</div>';MA.forEach((a,k)=>{if(!S.hide.daily.has('m'+k)){const v=a.netDaily[i];h+=ttRow(MCOL[k],a.M.short+(a.M.real?' · файл':' · модель'),v==null?'—':f1(v));}});return h;}
+  },animate);
+  $('#dailyChips').innerHTML=MA.map((a,i)=>'<div class="fchip'+(a.M.real?' file':'')+'"><small style="color:'+MCOL[i]+'">'+a.M.full+' · '+(a.M.real?'файл':'модель')+'</small><b>'+f0(a.netSum)+' <span style="font-size:11px;color:'+pctColor(a.pctPlan)+'">'+pc(a.pctPlan)+'</span></b></div>').join('');
+ }
+}
+
+/* ================= 02 weekday ================= */
+function renderWeekday(animate=true){
+ const mi=curMi(),el=$('#chartWeekday');
+ if(mi>=0){
+  const a=MA[mi];
+  $('#subWeekday').textContent=a.M.full+' · тыс. руб/день · '+srcTag(mi);
+  $('#weekdayLegend').innerHTML='';
+  barChart(el,{maxBw:52,labels:true,groups:WDN.map((w,i)=>({label:w,bars:[{v:a.weekday[i],color:i>=5?COPPER:AMBER}]})),
+   tip:gi=>'<div class="tt-title">'+WDF[gi]+'</div>'+ttRow(gi>=5?COPPER:AMBER,'средняя',f1(a.weekday[gi])+' тыс')+ttRow('#8a7b62','дней в выборке',String(a.wdCount[gi]))+(gi>=5?'<div class="tt-note">выходные — спад трафика сети КМ</div>':'')},animate);
+ }else{
+  $('#subWeekday').textContent='май–ноя · по месяцам · '+srcTag(-1);
+  legend($('#weekdayLegend'),'weekday',MA.map((a,i)=>({id:'m'+i,name:a.M.short,color:MCOL[i]})),()=>renderWeekday(false));
+  const visM=MA.map((a,i)=>i).filter(i=>!S.hide.weekday.has('m'+i));
+  barChart(el,{groups:WDN.map((w,wi)=>({label:w,bars:visM.map(i=>({v:MA[i].weekday[wi],color:MCOL[i]}))})),
+   tip:gi=>{let h='<div class="tt-title">'+WDF[gi]+'</div>';visM.forEach(i=>h+=ttRow(MCOL[i],MA[i].M.short,f1(MA[i].weekday[gi])));return h;}},animate);
+ }
+}
+
+/* ================= 03/04 lists ================= */
+function renderList(elId,rows,kind){
+ const mi=curMi(),max=Math.max(...rows.map(r=>r.avg),1);
+ $('#'+elId).innerHTML=rows.map((r,i)=>{
+  const p=POINTS[r.pi],cc=CITIES[p.city].color,pl=planOf(p,mi>=0?mi:6);
+  const grad=kind==='top'?'linear-gradient(90deg,#ffb020,#ff7847)':'linear-gradient(90deg,#ff5c5c,#ff7847)';
+  const rankCls=kind==='top'?(i<3?'hot':''):(i<3?'cold':'');
+  const pctTxt=r.pct==null?'без плана':pc(r.pct);
+  return '<div class="trow" data-i="'+r.pi+'" style="--d:'+(i*45)+'ms"><div class="rank '+rankCls+'">'+(i+1)+'</div><div><div class="tname"><span class="dot" style="background:'+cc+'"></span><b>'+p.code+'</b><span>'+p.name+'</span></div><div class="ttrack"><div class="tfill" style="--w:'+(r.avg/max*100).toFixed(1)+'%;background:'+grad+'"></div></div></div><div class="tval"><b>'+f1(r.avg)+'</b><span>план '+f1(pl)+' · '+pctTxt+'</span></div></div>';
+ }).join('');
+}
+function renderTop(){const mi=curMi();$('#subTop').textContent=(mi>=0?MA[mi].M.full+' · среднедневная':'за май–ноя · '+PA.days+' дн')+' · тыс. руб';renderList('topList',agg().top,'top');}
+function renderAnti(){const mi=curMi();$('#subAnti').textContent=(mi>=0?MA[mi].M.full:'за период')+' · только активные · тыс. руб';renderList('antiList',agg().anti,'anti');}
+
+/* ================= 05 structure ================= */
+function renderStructure(animate=true){
+ const mi=curMi(),a=agg();
+ $('#subStructure').textContent=(mi>=0?MA[mi].M.full+' · среднедневная':'май–ноя · среднедневная')+' · тыс. руб';
+ donut($('#chartDonut'),{segments:a.structure,centerLabel:'тыс. руб / день'},animate);
+ const total=a.structure.reduce((s,x)=>s+x.value,0);
+ $('#donutLegend').innerHTML=a.structure.map((s,i)=>'<div class="dl-row" data-i="'+i+'"><span class="dot" style="background:'+s.color+'"></span><span class="nm">'+s.name+'</span><span class="vl">'+f1(s.value)+'</span><span class="sh">'+pc(s.value/total*100)+'</span></div>').join('');
+ $$('#donutLegend .dl-row').forEach(row=>{
+  const path=$('#chartDonut').querySelectorAll('.dseg')[+row.dataset.i];
+  row.addEventListener('mouseenter',()=>{row.classList.add('hot');if(path)path.style.strokeWidth=32;});
+  row.addEventListener('mouseleave',()=>{row.classList.remove('hot');if(path)path.style.strokeWidth='';});
+ });
+}
+
+/* ================= 06 forecast ================= */
+function renderForecast(animate=true){
+ const mi=curMi(),el=$('#chartForecast');
+ if(mi>=0){
+  const a=MA[mi],M=a.M,open=M.dataDays<M.days;
+  $('#subForecast').textContent=M.full+' 2026 · тыс. руб · план = '+f1(planNet(mi))+' × '+M.days+' · '+srcTag(mi);
+  const items=[{id:'fact',name:open?'Факт 01–22':'Факт',color:AMBER}];
+  if(open)items.push({id:'fc',name:'Прогноз 30 дн',color:AMBER,sub:'штрих'});
+  items.push({id:'plan',name:'План',color:CYAN},{id:'strat',name:'Стратегия',color:MAGENTA});
+  legend($('#forecastLegend'),'forecast',items,()=>renderForecast(false));
+  const bars=[];
+  if(!S.hide.forecast.has('fact'))bars.push({v:open?a.netSum:a.forecast,color:AMBER});
+  if(open&&!S.hide.forecast.has('fc'))bars.push({v:a.forecast,color:AMBER,hatch:true});
+  if(!S.hide.forecast.has('plan'))bars.push({v:a.planMonth,color:CYAN});
+  if(!S.hide.forecast.has('strat'))bars.push({v:a.strategy,color:MAGENTA});
+  barChart(el,{maxBw:96,labels:true,groups:[{label:M.full+' 2026',sub:pc(a.pctPlan)+' плана',bars:bars.length?bars:[{v:1,color:'#33281a'}]}],
+   tip:()=>{let h='<div class="tt-title">'+M.full+' 2026</div>';
+    if(open)h+=ttRow(AMBER,'Факт 01–22',f0(a.netSum));
+    h+=ttRow(AMBER,open?'Прогноз':'Факт',f0(a.forecast));
+    h+=ttRow(CYAN,'План',f0(a.planMonth));
+    h+=ttRow(MAGENTA,'Стратегия',f0(a.strategy));
+    h+='<div class="tt-note">прогноз ÷ план: '+pc(a.pctForecast)+'</div>';return h;}},animate);
+  const gap=a.forecast-a.planMonth;
+  $('#forecastChips').innerHTML=
+   '<div class="fchip"><small>К плану на дату</small><b style="color:'+pctColor(a.pctPlan)+'">'+pc(a.pctPlan)+'</b></div>'+
+   '<div class="fchip"><small>'+(open?'Прогноз':'Факт')+' ÷ план</small><b style="color:'+pctColor(a.pctForecast)+'">'+pc(a.pctForecast)+'</b></div>'+
+   '<div class="fchip"><small>'+(open?'Прогноз':'Факт')+' ÷ стратегия</small><b style="color:'+pctColor(a.pctStrat)+'">'+pc(a.pctStrat)+'</b></div>'+
+   '<div class="fchip"><small>Откл. от плана месяца</small><b class="'+(gap>=0?'pos':'neg')+'">'+sg(gap)+' тыс</b></div>'+
+   (FILE_FORECAST[mi]!=null?'<div class="fchip file"><small>Прогноз из файла</small><b style="color:'+GREEN+'">'+f0(FILE_FORECAST[mi])+' тыс</b></div><div class="fchip file"><small>План месяца из файла</small><b style="color:'+GREEN+'">'+f0(FILE_PLAN_MONTH[mi])+' тыс</b></div>':'');
+ }else{
+  $('#subForecast').textContent='7 месяцев · факт / прогноз ноября · тыс. руб';
+  legend($('#forecastLegend'),'forecast',[{id:'fact',name:'Факт / прогноз',color:AMBER},{id:'plan',name:'План',color:CYAN},{id:'strat',name:'Стратегия',color:MAGENTA}],()=>renderForecast(false));
+  const groups=MA.map(a=>{
+   const bars=[];
+   if(!S.hide.forecast.has('fact'))bars.push({v:a.forecast,color:AMBER,hatch:a.M.dataDays<a.M.days});
+   if(!S.hide.forecast.has('plan'))bars.push({v:a.planMonth,color:CYAN});
+   if(!S.hide.forecast.has('strat'))bars.push({v:a.strategy,color:MAGENTA});
+   return {label:a.M.short,sub:pc(a.pctPlan),bars:bars.length?bars:[{v:1,color:'#33281a'}]};
+  });
+  barChart(el,{groups,tip:gi=>{const a=MA[gi];let h='<div class="tt-title">'+a.M.full+' 2026 · '+(a.M.real?'файл':'модель')+'</div>';
+   h+=ttRow(AMBER,a.M.dataDays<a.M.days?'Прогноз':'Факт',f0(a.forecast));
+   h+=ttRow(CYAN,'План',f0(a.planMonth));h+=ttRow(MAGENTA,'Стратегия',f0(a.strategy));
+   h+='<div class="tt-note">выполнение: '+pc(a.pctPlan)+'</div>';return h;}},animate);
+  $('#forecastChips').innerHTML=
+   '<div class="fchip"><small>Итог к плану (на дату)</small><b style="color:'+pctColor(PA.pctPlan)+'">'+pc(PA.pctPlan)+'</b></div>'+
+   '<div class="fchip"><small>Итог с прогнозом ÷ план</small><b style="color:'+pctColor(PA.pctForecast)+'">'+pc(PA.pctForecast)+'</b></div>'+
+   '<div class="fchip"><small>Лучший месяц</small><b style="color:'+MCOL[PA.bestMi]+'">'+MA[PA.bestMi].M.full+'</b></div>'+
+   '<div class="fchip"><small>Стратегия суммарно</small><b style="color:'+MAGENTA+'">'+f0(PA.stratTotal)+' тыс</b></div>';
+ }
+}
+
+/* ================= 07 other cities ================= */
+function citiesData(){
+ const mi=curMi();const vals={},sums={};
+ OTHER_KEYS.forEach(k=>{vals[k]=mi>=0?MA[mi].cityDaily[k]:PA.timeline.cities[k];sums[k]=mi>=0?MA[mi].citySum[k]:PA.citySum[k];});
+ vals.other=mi>=0?MA[mi].otherDaily:PA.timeline.other;
+ sums.other=mi>=0?MA[mi].otherSum:PA.otherSum;
+ return {mi,vals,sums,n:mi>=0?MA[mi].M.days:PA.days,days:mi>=0?MA[mi].M.dataDays:PA.days};
+}
+function renderCities(animate=true){
+ const el=$('#chartCities'),{mi,vals,sums,n,days}=citiesData();
+ const stack=S.citiesMode==='stack';
+ $$('#citiesMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.citiesMode));
+ $('#subCities').textContent='Чебоксары · Новочебоксарск · Казань · '+(mi>=0?MA[mi].M.full+' · 01–'+String(MA[mi].M.dataDays).padStart(2,'0'):'1 мая – 22 ноя · '+PA.days+' дней')+' · тыс. руб';
+ $('#citiesQuick').innerHTML=[['all','Все города'],['cheb','Только Чебоксары'],['novo','Только Новочеб.'],['kazan','Только Казань']]
+  .map(p=>{
+   const active=p[0]==='all'?OTHER_KEYS.every(k=>!S.hide.cities.has(k)):OTHER_KEYS.every(k=>k===p[0]?!S.hide.cities.has(k):S.hide.cities.has(k));
+   const col=p[0]==='all'?COPPER:CITIES[p[0]].color;
+   return '<button class="cm'+(active?' on':'')+'" data-q="'+p[0]+'"><span class="dot" style="background:'+col+'"></span>'+p[1]+'</button>';
+  }).join('');
+ const cityItems=OTHER_KEYS.map(k=>({id:k,name:CITIES[k].name,color:CITIES[k].color,sub:f0(sums[k])}));
+ legend($('#citiesLegend'),'cities',stack?cityItems:[{id:'other',name:'Итого другие города',color:COPPER,sub:f0(sums.other)}].concat(cityItems),()=>renderCities(false));
+ let series;
+ if(stack){
+  const visK=OTHER_KEYS.filter(k=>!S.hide.cities.has(k));
+  const cum={};visK.forEach(k=>cum[k]=new Array(n).fill(null));
+  for(let i=0;i<n;i++){
+   let ok=true;for(const k of visK){if(vals[k][i]==null){ok=false;break;}}
+   if(!ok)continue;
+   let acc=0;visK.forEach(k=>{acc+=vals[k][i];cum[k][i]=r1(acc);});
+  }
+  series=[...visK].reverse().map(k=>({id:k,name:CITIES[k].name,color:CITIES[k].color,values:cum[k],width:1.8,area:true,areaOp:.55}));
+  if(!series.length)series=[{id:'empty',name:'—',color:'#33281a',values:new Array(n).fill(0),width:1}];
+ }else{
+  series=[{id:'other',name:'Итого',color:COPPER,values:vals.other,width:2.6,area:true,hidden:S.hide.cities.has('other')}]
+   .concat(OTHER_KEYS.map(k=>({id:k,name:CITIES[k].name,color:CITIES[k].color,values:vals[k],width:2,hidden:S.hide.cities.has(k)})));
+ }
+ const tip=i=>{
+  const g=mi>=0?{mi,d:i+1}:dayLabelGlobal(i);
+  let h='<div class="tt-title">'+g.d+' '+MGEN[g.mi]+(mi>=0?' · '+WDN[dow(mi,i+1)]:'')+'</div>';
+  const visK=OTHER_KEYS.filter(k=>!S.hide.cities.has(k));
+  let tot=0,lead=null;
+  visK.forEach(k=>{const v=vals[k][i];if(v!=null){tot+=v;if(!lead||v>lead.v)lead={k,v};}});
+  if(!stack&&!S.hide.cities.has('other'))h+=ttRow(COPPER,'Итого',vals.other[i]==null?'—':f1(vals.other[i]));
+  visK.forEach(k=>{h+=ttRow(CITIES[k].color,CITIES[k].name,vals[k][i]==null?'—':f1(vals[k][i]));});
+  h+=lead&&tot>0?'<div class="tt-note">лидер дня: '+CITIES[lead.k].name+' · '+pc(lead.v/tot*100)+(stack?' · верхняя граница '+f1(tot):'')+'</div>':'<div class="tt-note">все города скрыты — включите легенду</div>';
+  return h;
+ };
+ if(mi>=0)lineChart(el,{n,xLabels:Array.from({length:n},(_,i)=>String(i+1)),series,tip},animate);
+ else lineChart(el,{n:PA.days,xLabels:Array(PA.days).fill(''),tickEvery:1,guides:PA.guides,series,tip},animate);
+ const bestTxt=mi>=0?(MA[mi].bestOther.d+' '+MGEN[mi]+' · '+f0(MA[mi].bestOther.v)):(()=>{const g=dayLabelGlobal(PA.bestOther.i);return g.d+' '+MGEN[g.mi]+' · '+f0(PA.bestOther.v);})();
+ $('#citiesChips').innerHTML=
+  OTHER_KEYS.map(k=>'<div class="fchip"><small>'+CITIES[k].name+' · '+CITY_COUNT[k]+' точек</small><b style="color:'+CITIES[k].color+'">'+f0(sums[k])+' тыс</b></div>').join('')+
+  '<div class="fchip"><small>Итого другие города</small><b style="color:'+COPPER+'">'+f0(sums.other)+' тыс</b></div>'+
+  '<div class="fchip"><small>Среднедневная</small><b>'+f1(sums.other/days)+' тыс/дн</b></div>'+
+  '<div class="fchip"><small>Лучший день</small><b style="color:'+GREEN+'">'+bestTxt+'</b></div>';
+ const otherPts=OTHER_KEYS.reduce((s,k)=>s+CITY_COUNT[k],0);
+ $('#compTotal').textContent=f0(sums.other)+' тыс · '+otherPts+' точек';
+ const comp=$('#citiesComp');
+ comp.innerHTML=OTHER_KEYS.map(k=>{
+  const share=sums.other?sums[k]/sums.other*100:0;
+  return '<div class="compseg" data-k="'+k+'" style="width:'+share.toFixed(2)+'%;background:linear-gradient(180deg,'+CITIES[k].color+','+CITIES[k].color+'cc)"><span>'+(share>9?CITIES[k].name+' · ':'')+pc(share)+'</span></div>';
+ }).join('');
+ [...comp.children].forEach(seg=>{
+  const k=seg.dataset.k;
+  seg.addEventListener('mousemove',e=>showTip('<div class="tt-title"><span class="dot" style="background:'+CITIES[k].color+'"></span>'+CITIES[k].name+'</div>'+
+   ttRow(CITIES[k].color,'выручка',f0(sums[k])+' тыс')+ttRow(CITIES[k].color,'доля',pc(sums.other?sums[k]/sums.other*100:0))+
+   ttRow('#8a7b62','точек',String(CITY_COUNT[k]))+ttRow('#8a7b62','среднедн.',f1(sums[k]/days)+' тыс'),e.clientX,e.clientY));
+  seg.addEventListener('mouseleave',hideTip);
+ });
+}
+
+/* ================= 08 other cities table ================= */
+const OTHER_IDX=POINTS.map((p,i)=>OTHER_KEYS.includes(p.city)?i:-1).filter(i=>i>=0);
+function getOtherRows(){
+ const mi=curMi(),q=S.other.q.trim().toLowerCase();
+ let rows=OTHER_IDX.map(i=>({i,p:POINTS[i],st:mi>=0?MA[mi].pts[i]:PA.pts[i]}));
+ if(S.other.city!=='all')rows=rows.filter(r=>r.p.city===S.other.city);
+ if(q)rows=rows.filter(r=>(r.p.code+' '+r.p.name+' '+CITIES[r.p.city].name).toLowerCase().includes(q));
+ const [key,dir]=S.other.sort;
+ const val=r=>{switch(key){
+  case 'code':return r.p.code;case 'city':return CITIES[r.p.city].name;case 'status':return r.st.active?1:0;
+  case 'sum':return r.st.sum;case 'avg':return r.st.avg;case 'plan':return planOf(r.p,mi>=0?mi:6);
+  case 'pct':return r.st.pct==null?-1:r.st.pct;case 'best':return r.st.best?r.st.best.v:0;
+  default:if(key[0]==='m'&&mi<0){const k=+key[1];return r.st.monthly[k].sum;}return r.st.sum;}};
+ rows.sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='string'?x.localeCompare(y,'ru'):x-y)*dir;});
+ return rows;
+}
+function th(key,label,num){const [k,d]=S.other.sort;return '<th data-k="'+key+'"'+(num?' class="num"':'')+'>'+label+(k===key?' <span class="arr">'+(d<0?'▼':'▲')+'</span>':'')+'</th>';}
+function renderOther(){
+ const mi=curMi();
+ $('#subOther').textContent='Чебоксары (КМЧ) · Новочебоксарск · Казань (КМК) · '+(mi>=0?MA[mi].M.full:'май–ноя');
+ $('#otherCityChips').innerHTML=[['all','Все · '+OTHER_IDX.length]].concat(OTHER_KEYS.map(k=>[k,CITIES[k].name+' · '+CITY_COUNT[k]]))
+  .map(c=>'<button class="cm'+(S.other.city===c[0]?' on':'')+'" data-c="'+c[0]+'">'+(c[0]==='all'?'':'<span class="dot" style="background:'+CITIES[c[0]].color+'"></span>')+c[1]+'</button>').join('');
+ renderOtherBody();
+}
+function pctCell(pct,active){
+ if(pct==null)return '<span class="pctv dim">без плана</span>';
+ return '<div class="pcellbar"><div class="pbar"><div class="pfill" style="width:'+clamp(pct,0,100)+'%;background:'+pctColor(pct)+'"></div></div><span class="pctv" style="color:'+pctColor(pct)+'">'+(active?pc(pct):'—')+'</span></div>';
+}
+function renderOtherBody(){
+ const mi=curMi(),rows=getOtherRows();
+ let head,body,foot='',cols;
+ if(mi>=0){
+  cols=9;
+  head='<tr>'+th('code','Точка')+th('city','Город')+th('status','Статус')+th('sum','Σ факт',1)+th('avg','Среднедн.',1)+th('plan','План/день',1)+th('pct','Выполнение')+th('best','Лучший день',1)+'<th>Тренд</th></tr>';
+  body=rows.map(r=>{
+   const cc=CITIES[r.p.city].color,pl=planOf(r.p,mi);
+   return '<tr data-i="'+r.i+'"><td><div class="pcell"><span class="dot" style="background:'+cc+'"></span><div><b>'+r.p.code+'</b><span>'+r.p.name+'</span></div></div></td><td>'+cityChip(r.p.city)+'</td><td>'+(isNewIn(r.p,mi)?newPill:statusPill(r.st.active))+'</td><td class="num">'+f1(r.st.sum)+'</td><td class="num">'+f1(r.st.avg)+'</td><td class="num">'+(pl?f1(pl):'—')+'</td><td>'+pctCell(r.st.pct,r.st.active)+'</td><td class="num">'+(r.st.best?r.st.best.d+' '+MGEN[mi]+' · '+f1(r.st.best.v):'—')+'</td><td>'+spark(POINTS[r.i].daily[mi],cc)+'</td></tr>';
+  }).join('');
+  if(rows.length){
+   const tS=r1(rows.reduce((s,r)=>s+r.st.sum,0)),tA=r1(rows.reduce((s,r)=>s+r.st.avg,0)),tP=r1(rows.reduce((s,r)=>s+planOf(r.p,mi),0)),tPS=rows.reduce((s,r)=>s+r.st.planSum,0);
+   const pct=tPS?tS/tPS*100:null;
+   foot='<tfoot><tr><td colspan="2">Итого · '+rows.length+' точек</td><td class="dim">'+rows.filter(r=>r.st.active).length+' акт.</td><td class="num">'+f1(tS)+'</td><td class="num">'+f1(tA)+'</td><td class="num">'+f1(tP)+'</td><td>'+pctCell(pct,true)+'</td><td colspan="2" class="dim">план '+f0(tPS)+' тыс</td></tr></tfoot>';
+  }
+ }else{
+  cols=12;
+  head='<tr>'+th('code','Точка')+th('city','Город')+MA.map((a,k)=>th('m'+k,a.M.short,1)).join('')+th('sum','Σ итог',1)+'<th>Тренд</th><th class="num">Δ ноя/май</th></tr>';
+  body=rows.map(r=>{
+   const cc=CITIES[r.p.city].color;
+   const mcells=r.st.monthly.map(m=>'<td class="num'+(m.op?'':' dim')+'">'+(m.op?f0(m.sum):'0')+'</td>').join('');
+   const j=r.st.monthly[0].avg,nv=r.st.monthly[6].avg;
+   let delta='<span class="dim">—</span>';
+   if(r.p.i===I_KMK2)delta='<span class="pill p-off">закрыта</span>';
+   else if(j>0&&nv>0){const d=(nv/j-1)*100;delta='<span class="'+(d>=0?'pos':'neg')+'">'+sg(d)+'%</span>';}
+   else if(nv>0)delta=newPill;
+   return '<tr data-i="'+r.i+'"><td><div class="pcell"><span class="dot" style="background:'+cc+'"></span><div><b>'+r.p.code+'</b><span>'+r.p.name+'</span></div></div></td><td>'+cityChip(r.p.city)+'</td>'+mcells+'<td class="num"><b>'+f0(r.st.sum)+'</b></td><td>'+spark(r.st.monthly.map(m=>m.sum),cc,90,26)+'</td><td class="num">'+delta+'</td></tr>';
+  }).join('');
+  if(rows.length){
+   const ms=MA.map((a,k)=>r1(rows.reduce((s,r)=>s+r.st.monthly[k].sum,0)));
+   const tot=r1(ms.reduce((s,v)=>s+v,0));
+   foot='<tfoot><tr><td colspan="2">Итого · '+rows.length+' точек</td>'+ms.map(v=>'<td class="num">'+f0(v)+'</td>').join('')+'<td class="num">'+f0(tot)+'</td><td colspan="2" class="dim">среднедн. '+f1(tot/PA.days)+' тыс</td></tr></tfoot>';
+  }
+ }
+ $('#otherBody').innerHTML='<table><thead>'+head+'</thead><tbody>'+(body||'<tr><td colspan="'+cols+'" class="dim" style="text-align:center;padding:22px">Ничего не найдено</td></tr>')+'</tbody>'+foot+'</table>';
+}
+
+/* ================= 09 cafe ================= */
+function renderCafeDyn(animate=true){
+ const mi=curMi(),el=$('#chartCafe');
+ legend($('#cafeLegend'),'cafe',[{id:'total',name:'Сеть кафе · итого',color:MAGENTA}].concat(CAFES.map((c,i)=>({id:'c'+i,name:c.code,color:c.color,sub:c.name}))),()=>renderCafeDyn(false));
+ if(mi>=0){
+  const a=MA[mi],M=a.M;
+  $('#subCafe').textContent=M.full+' · 01–'+String(M.dataDays).padStart(2,'0')+' · тыс. руб · '+srcTag(mi);
+  $('#cafeMonthChips').innerHTML='';
+  const evs=EVENTS_CAFE[mi]||{};
+  lineChart(el,{n:M.days,xLabels:Array.from({length:M.days},(_,i)=>String(i+1)),guides:Object.keys(evs).map(d=>({i:+d-1,label:'◆'})),
+   series:[{id:'total',name:'Итого',color:MAGENTA,values:a.cafeTotal,width:2.6,area:true,hidden:S.hide.cafe.has('total')}]
+    .concat(CAFES.map((c,i)=>({id:'c'+i,name:c.code,color:c.color,values:a.cafeDaily[i],width:1.5,dim:true,hidden:S.hide.cafe.has('c'+i)}))),
+   tip:i=>{let h='<div class="tt-title">'+(i+1)+' '+MGEN[mi]+' · '+WDN[dow(mi,i+1)]+'</div>';
+    if(!S.hide.cafe.has('total'))h+=ttRow(MAGENTA,'Итого',a.cafeTotal[i]==null?'—':f1(a.cafeTotal[i]));
+    CAFES.forEach((c,k)=>{if(!S.hide.cafe.has('c'+k))h+=ttRow(c.color,c.code,f1(a.cafeDaily[k][i]||0));});
+    const ev=evs[i+1];if(ev)h+='<div class="tt-note">'+ev.n+'</div>';return h;}},animate);
+  const pct=a.cafeSum/a.cafePlanMonth*100;
+  $('#cafeChips').innerHTML=
+   '<div class="fchip"><small>Σ сеть кафе</small><b style="color:'+MAGENTA+'">'+f0(a.cafeSum)+' тыс</b></div>'+
+   '<div class="fchip"><small>План · '+f1(cafePlanNet(mi))+'/дн</small><b style="color:'+CYAN+'">'+f0(a.cafePlanMonth)+' тыс</b></div>'+
+   '<div class="fchip"><small>Выполнение плана</small><b style="color:'+pctColor(pct)+'">'+pc(pct)+'</b></div>'+
+   '<div class="fchip"><small>Среднедневная</small><b>'+f1(a.cafeAvg)+' тыс/дн</b></div>'+
+   '<div class="fchip"><small>Доля кафе в выручке</small><b style="color:'+VIOLET+'">'+pc(a.cafeSum/(a.cafeSum+a.netSum)*100)+'</b></div>';
+ }else{
+  $('#subCafe').textContent='все 7 месяцев · 1 мая – 22 ноя · тыс. руб';
+  $('#cafeMonthChips').innerHTML=MA.map((a,i)=>'<div class="fchip'+(a.M.real?' file':'')+'" style="min-width:120px"><small style="color:'+MCOL[i]+'">'+a.M.full+'</small><b>'+f0(a.cafeSum)+'</b></div>').join('');
+  lineChart(el,{n:PA.days,xLabels:Array(PA.days).fill(''),tickEvery:1,guides:PA.guides,
+   series:[{id:'total',name:'Итого',color:MAGENTA,values:PA.timeline.cafeTotal,width:2.2,area:true,hidden:S.hide.cafe.has('total')}]
+    .concat(CAFES.map((c,i)=>({id:'c'+i,name:c.code,color:c.color,values:PA.timeline.cafes[i],width:1.4,dim:true,hidden:S.hide.cafe.has('c'+i)}))),
+   tip:i=>{const g=dayLabelGlobal(i);
+    let h='<div class="tt-title">'+g.d+' '+MGEN[g.mi]+'</div>';
+    if(!S.hide.cafe.has('total'))h+=ttRow(MAGENTA,'Итого',f1(PA.timeline.cafeTotal[i]));
+    CAFES.forEach((c,k)=>{if(!S.hide.cafe.has('c'+k))h+=ttRow(c.color,c.code,f1(PA.timeline.cafes[k][i]));});return h;}},animate);
+  const pct=PA.cafeSum/PA.cafePlanTotal*100;
+  $('#cafeChips').innerHTML=
+   '<div class="fchip"><small>Σ сеть кафе · период</small><b style="color:'+MAGENTA+'">'+f0(PA.cafeSum)+' тыс</b></div>'+
+   '<div class="fchip"><small>План суммарный</small><b style="color:'+CYAN+'">'+f0(PA.cafePlanTotal)+' тыс</b></div>'+
+   '<div class="fchip"><small>Выполнение</small><b style="color:'+pctColor(pct)+'">'+pc(pct)+'</b></div>'+
+   '<div class="fchip"><small>Среднедневная</small><b>'+f1(PA.cafeAvg)+' тыс/дн</b></div>';
+ }
+}
+
+/* ================= 10 cafe detail ================= */
+function renderCafeDetail(){
+ const mi=curMi();
+ if(mi>=0){
+  const a=MA[mi],M=a.M;
+  $('#subCafeDetail').textContent=M.full+' · по дням · тыс. руб · '+srcTag(mi);
+  let rows='';
+  for(let d=0;d<M.dataDays;d++){
+   const w=dow(mi,d+1),tot=a.cafeTotal[d],delta=(tot/a.cafeAvg-1)*100;
+   rows+='<tr class="'+(w>=5?'wkend':'')+'" style="cursor:default"><td class="daycell">'+String(d+1).padStart(2,'0')+'.'+String(M.m+1).padStart(2,'0')+'</td><td><span class="wdchip'+(w>=5?' we':'')+'">'+WDN[w]+'</span></td>'+CAFES.map((c,k)=>'<td class="num'+((a.cafeDaily[k][d]||0)===0?' dim':'')+'">'+f1(a.cafeDaily[k][d]||0)+'</td>').join('')+'<td class="num"><b>'+f1(tot)+'</b></td><td class="num '+(delta>=0?'pos':'neg')+'">'+sg(delta)+'%</td></tr>';
+  }
+  const sums=CAFES.map((c,k)=>r1(a.cafeDaily[k].reduce((s,v)=>s+(v||0),0)));
+  $('#cafeDetailBody').innerHTML='<table><thead><tr><th>Дата</th><th>День</th>'+CAFES.map(c=>'<th class="num">'+c.code+'</th>').join('')+'<th class="num">Итого</th><th class="num">Δ к сред.</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td colspan="2">Σ за месяц</td>'+sums.map(s=>'<td class="num">'+f1(s)+'</td>').join('')+'<td class="num">'+f1(a.cafeSum)+'</td><td class="num">ср. '+f1(a.cafeAvg)+'</td></tr></tfoot></table>';
+ }else{
+  $('#subCafeDetail').textContent='режим «Сравнение» · все 7 месяцев · тыс. руб';
+  const rows=CAFES.map((c,k)=>{
+   const ms=MA.map(a=>r1(c.daily[a.mi].reduce((s,v)=>s+(v||0),0)));
+   const tot=r1(ms.reduce((s,v)=>s+v,0));
+   return '<tr data-ci="'+k+'"><td><div class="pcell"><span class="dot" style="background:'+c.color+'"></span><div><b>'+c.code+'</b><span>'+c.name+'</span></div></div></td>'+ms.map(v=>'<td class="num">'+f0(v)+'</td>').join('')+'<td class="num"><b>'+f0(tot)+'</b></td><td class="num">'+f1(tot/PA.days)+'</td><td><div class="pcellbar"><div class="pbar"><div class="pfill" style="width:'+(tot/PA.cafeSum*100).toFixed(1)+'%;background:'+c.color+'"></div></div><span class="pctv">'+pc(tot/PA.cafeSum*100)+'</span></div></td></tr>';
+  }).join('');
+  $('#cafeDetailBody').innerHTML='<table><thead><tr><th>Кафе</th>'+MA.map(a=>'<th class="num">'+a.M.short+'</th>').join('')+'<th class="num">Σ итог</th><th class="num">Среднедн.</th><th>Доля сети</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td>Итого сеть</td>'+MA.map(a=>'<td class="num">'+f0(a.cafeSum)+'</td>').join('')+'<td class="num">'+f0(PA.cafeSum)+'</td><td class="num">'+f1(PA.cafeAvg)+'</td><td class="num">100%</td></tr></tfoot></table>';
+ }
+}
+
+/* ================= 11 factory & TC ================= */
+function renderFactory(animate=true){
+ const mi=curMi(),el=$('#chartFactory');
+ const vals=mi>=0?{fkt:FK.tot[mi],fkd:FK.del[mi],fko:FK.opt[mi],tc:TC.daily[mi]}:{fkt:PA.timeline.fkTot,fkd:PA.timeline.fkDel,fko:PA.timeline.fkOpt,tc:PA.timeline.tc};
+ const sums=mi>=0?{fkt:MA[mi].fkSum,fkd:MA[mi].fkDel,fko:MA[mi].fkOpt,tc:MA[mi].tcSum}:{fkt:PA.fkSum,fkd:r1(MA.reduce((s,a)=>s+a.fkDel,0)),fko:r1(MA.reduce((s,a)=>s+a.fkOpt,0)),tc:PA.tcSum};
+ const n=mi>=0?MA[mi].M.days:PA.days;
+ const fkpVals=mi>=0?Array(n).fill(fkPlan(mi)):PA.timeline.fkPlan.concat(Array(n-PA.days).fill(fkPlan(6)));
+ const tcpVals=mi>=0?Array(n).fill(tcPlan(mi)):PA.timeline.tcPlan.concat(Array(n-PA.days).fill(tcPlan(6)));
+ $('#subFactory').textContent=(mi>=0?MA[mi].M.full+' · 01–'+String(MA[mi].M.dataDays).padStart(2,'0'):'1 мая – 22 ноя')+' · тыс. руб · '+srcTag(mi);
+ legend($('#factoryLegend'),'factory',[
+  {id:'fkt',name:'Фабрика кухня · итого',color:COPPER,sub:f0(sums.fkt)},
+  {id:'fkd',name:'ФК · доставка',color:BLUE,sub:f0(sums.fkd)},
+  {id:'fko',name:'ФК · оптовые отгрузки',color:'#ffb020',sub:f0(sums.fko)},
+  {id:'tc',name:'ТЦ «Простые вещи»',color:GREEN,sub:f0(sums.tc)},
+  {id:'fkp',name:'План ФК',color:COPPER},
+  {id:'tcp',name:'План ТЦ',color:GREEN}
+ ],()=>renderFactory(false));
+ const series=[
+  {id:'fkt',name:'ФК итого',color:COPPER,values:vals.fkt,width:2.4,area:true,hidden:S.hide.factory.has('fkt')},
+  {id:'fkd',name:'ФК доставка',color:BLUE,values:vals.fkd,width:1.7,hidden:S.hide.factory.has('fkd')},
+  {id:'fko',name:'ФК опт',color:'#ffb020',values:vals.fko,width:1.7,hidden:S.hide.factory.has('fko')},
+  {id:'tc',name:'ТЦ',color:GREEN,values:vals.tc,width:2,hidden:S.hide.factory.has('tc')},
+  {id:'fkp',name:'План ФК',color:COPPER,values:fkpVals,width:1.3,dash:'6 5',dim:true,hidden:S.hide.factory.has('fkp')},
+  {id:'tcp',name:'План ТЦ',color:GREEN,values:tcpVals,width:1.3,dash:'2 5',dim:true,hidden:S.hide.factory.has('tcp')}
+ ];
+ const tip=i=>{
+  const g=mi>=0?{mi,d:i+1}:dayLabelGlobal(i);
+  let h='<div class="tt-title">'+g.d+' '+MGEN[g.mi]+(mi>=0?' · '+WDN[dow(mi,i+1)]:'')+'</div>';
+  [['fkt','ФК итого',COPPER],['fkd','ФК доставка',BLUE],['fko','ФК опт','#ffb020'],['tc','ТЦ',GREEN]].forEach(x=>{
+   if(!S.hide.factory.has(x[0])){const v=vals[x[0]][i];h+=ttRow(x[2],x[1],v==null?'—':f1(v));}
+  });
+  h+='<div class="tt-note">план: ФК '+f1(fkPlan(g.mi))+' · ТЦ '+f1(tcPlan(g.mi))+' тыс/дн</div>';
+  if(g.mi===0&&g.d===9)h+='<div class="tt-note">09.05 · ТЦ не работал (День Победы)</div>';
+  if(g.mi===5&&g.d===31)h+='<div class="tt-note">31.10 · рекорд ТЦ — 665,9 тыс</div>';
+  return h;
+ };
+ if(mi>=0)lineChart(el,{n,xLabels:Array.from({length:n},(_,i)=>String(i+1)),series,tip},animate);
+ else lineChart(el,{n,xLabels:Array(n).fill(''),tickEvery:1,guides:PA.guides,series,tip},animate);
+ const days=mi>=0?MA[mi].M.dataDays:PA.days;
+ const fkPlanTot=mi>=0?fkPlan(mi)*days:MA.reduce((s,a)=>s+fkPlan(a.mi)*a.M.dataDays,0);
+ const tcPlanTot=mi>=0?tcPlan(mi)*days:MA.reduce((s,a)=>s+tcPlan(a.mi)*a.M.dataDays,0);
+ const fkPct=sums.fkt/fkPlanTot*100,tcPct=sums.tc/tcPlanTot*100;
+ $('#factoryChips').innerHTML=
+  '<div class="fchip"><small>Фабрика кухня · итого</small><b style="color:'+COPPER+'">'+f0(sums.fkt)+' тыс</b></div>'+
+  '<div class="fchip"><small>ФК · доставка</small><b style="color:'+BLUE+'">'+f0(sums.fkd)+' тыс</b></div>'+
+  '<div class="fchip"><small>ФК · оптовые</small><b style="color:#ffb020">'+f0(sums.fko)+' тыс</b></div>'+
+  '<div class="fchip"><small>ФК · % плана</small><b style="color:'+pctColor(fkPct)+'">'+pc(fkPct)+'</b></div>'+
+  '<div class="fchip"><small>ТЦ «Простые вещи»</small><b style="color:'+GREEN+'">'+f0(sums.tc)+' тыс</b></div>'+
+  '<div class="fchip"><small>ТЦ · % плана</small><b style="color:'+pctColor(tcPct)+'">'+pc(tcPct)+'</b></div>'+
+  '<div class="fchip"><small>ТЦ · среднедневная</small><b>'+f1(sums.tc/days)+' тыс/дн</b></div>';
+}
+
+/* ================= 12 plan table ================= */
+function getPlanRows(){
+ const mi=curMi(),q=S.plan.q.trim().toLowerCase();
+ let rows=POINTS.map((p,i)=>({i,p,st:mi>=0?MA[mi].pts[i]:PA.pts[i]}));
+ if(S.plan.city!=='all')rows=rows.filter(r=>r.p.city===S.plan.city);
+ if(q)rows=rows.filter(r=>(r.p.code+' '+r.p.name+' '+CITIES[r.p.city].name).toLowerCase().includes(q));
+ const valid=mi>=0?['code','city','status','op','sum','plan','delta','pct','avg']:['code','city','m0','m1','m2','m3','m4','m5','m6','pct','sum'];
+ if(!valid.includes(S.plan.sort[0]))S.plan.sort=['pct',-1];
+ const [key,dir]=S.plan.sort;
+ const val=r=>{switch(key){
+  case 'code':return r.p.code;case 'city':return CITIES[r.p.city].name;case 'status':return r.st.active?1:0;
+  case 'op':return r.st.op;case 'sum':return r.st.sum;case 'plan':return r.st.planSum;case 'delta':return r.st.sum-r.st.planSum;
+  case 'pct':return r.st.pct==null?-1:r.st.pct;case 'avg':return r.st.avg;
+  default:if(key[0]==='m'&&mi<0){const m=r.st.monthly[+key[1]];return m.pct==null?-1:m.pct;}return r.st.pct==null?-1:r.st.pct;}};
+ rows.sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='string'?x.localeCompare(y,'ru'):x-y)*dir;});
+ return rows;
+}
+function pth(key,label,num){const [k,d]=S.plan.sort;return '<th data-k="'+key+'"'+(num?' class="num"':'')+'>'+label+(k===key?' <span class="arr">'+(d<0?'▼':'▲')+'</span>':'')+'</th>';}
+function renderPlan(){
+ const mi=curMi();
+ $('#subPlan').textContent=(mi>=0?MA[mi].M.full+' · план точки = план/день × раб. дни':'май–ноя · % выполнения по месяцам')+' · тыс. руб';
+ $('#planCityChips').innerHTML=[['all','Все · '+POINTS.length]].concat(CITY_ORDER.map(k=>[k,CITIES[k].name+' · '+CITY_COUNT[k]]))
+  .map(c=>'<button class="cm'+(S.plan.city===c[0]?' on':'')+'" data-c="'+c[0]+'">'+(c[0]==='all'?'':'<span class="dot" style="background:'+CITIES[c[0]].color+'"></span>')+c[1]+'</button>').join('');
+ renderPlanBody();
+}
+function opCell(op,total){
+ const p=total?op/total*100:0,c=op===0?RED:op<total?COPPER:GREEN;
+ return '<div class="opcell"><span class="opbar"><i style="width:'+p.toFixed(0)+'%;background:'+c+'"></i></span><span style="color:'+c+'">'+op+'/'+total+'</span></div>';
+}
+function renderPlanBody(){
+ const mi=curMi(),rows=getPlanRows();
+ let head,body,foot='',cols;
+ if(mi>=0){
+  cols=9;const dd=MA[mi].M.dataDays;
+  head='<tr>'+pth('code','Точка')+pth('city','Город')+pth('status','Статус')+pth('op','Дни')+pth('sum','Факт',1)+pth('plan','План',1)+pth('delta','Δ',1)+pth('pct','Выполнение')+pth('avg','Среднедн.',1)+'</tr>';
+  body=rows.map(r=>{
+   const cc=CITIES[r.p.city].color,d=r.st.sum-r.st.planSum;
+   return '<tr data-i="'+r.i+'"'+(isNewIn(r.p,mi)?' class="hlrow"':'')+'><td><div class="pcell"><span class="dot" style="background:'+cc+'"></span><div><b>'+r.p.code+'</b><span>'+r.p.name+'</span></div></div></td><td>'+cityChip(r.p.city)+'</td><td>'+(isNewIn(r.p,mi)?newPill:statusPill(r.st.active))+'</td><td>'+opCell(r.st.op,dd)+'</td><td class="num">'+f1(r.st.sum)+'</td><td class="num">'+f0(r.st.planSum)+'</td><td class="num '+(d>=0?'pos':'neg')+'">'+(r.st.planSum?sg(d):'—')+'</td><td>'+pctCell(r.st.pct,r.st.active)+'</td><td class="num">'+f1(r.st.avg)+'</td></tr>';
+  }).join('');
+  if(rows.length){
+   const tS=r1(rows.reduce((s,r)=>s+r.st.sum,0)),tPS=r1(rows.reduce((s,r)=>s+r.st.planSum,0)),pct=tPS?tS/tPS*100:null;
+   foot='<tfoot><tr><td colspan="3">Итого · '+rows.length+' точек · '+rows.filter(r=>r.st.active).length+' акт.</td><td class="dim">'+rows.reduce((s,r)=>s+r.st.op,0)+' чел-дн</td><td class="num">'+f1(tS)+'</td><td class="num">'+f0(tPS)+'</td><td class="num '+(tS-tPS>=0?'pos':'neg')+'">'+sg(tS-tPS)+'</td><td>'+pctCell(pct,true)+'</td><td class="num dim">—</td></tr></tfoot>';
+  }
+ }else{
+  cols=11;
+  head='<tr>'+pth('code','Точка')+pth('city','Город')+MA.map((a,k)=>pth('m'+k,a.M.short+' %',1)).join('')+pth('pct','Период')+pth('sum','Σ факт',1)+'</tr>';
+  body=rows.map(r=>{
+   const cc=CITIES[r.p.city].color;
+   const heat=r.st.monthly.map(m=>{
+    if(!m.op)return '<td><div class="heat dim">—</div></td>';
+    if(m.pct==null)return '<td><div class="heat" style="color:'+CYAN+';background:'+CYAN+'18;border:1px solid '+CYAN+'44">новая</div></td>';
+    const c=pctColor(m.pct);
+    return '<td><div class="heat" style="color:'+c+';background:'+c+'22;border:1px solid '+c+'44">'+f0(m.pct)+'%</div></td>';
+   }).join('');
+   return '<tr data-i="'+r.i+'"><td><div class="pcell"><span class="dot" style="background:'+cc+'"></span><div><b>'+r.p.code+'</b><span>'+r.p.name+'</span></div></div></td><td>'+cityChip(r.p.city)+'</td>'+heat+'<td>'+pctCell(r.st.pct,true)+'</td><td class="num"><b>'+f0(r.st.sum)+'</b></td></tr>';
+  }).join('');
+ }
+ $('#planBody').innerHTML='<table><thead>'+head+'</thead><tbody>'+(body||'<tr><td colspan="'+cols+'" class="dim" style="text-align:center;padding:22px">Ничего не найдено</td></tr>')+'</tbody>'+foot+'</table>';
+}
+
+/* ================= 13 status ================= */
+function renderStatus(){
+ const mi=curMi();
+ const flags=POINTS.map((p,i)=>mi>=0?MA[mi].pts[i].active:MA[6].pts[i].active);
+ const act=flags.filter(Boolean).length;
+ const newCount=POINTS.filter(p=>NEW_IDX.includes(p.i)).length;
+ $('#subStatus').textContent=(mi>=0?'статус на период: '+MA[mi].M.full:'статус на 22.11.2026')+' · активных '+act+' из '+POINTS.length;
+ $('#cntAll').textContent=POINTS.length;$('#cntAct').textContent=act;$('#cntInact').textContent=POINTS.length-act;$('#cntNew').textContent=newCount;
+ $$('#statusTabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===S.status));
+ const idxs=POINTS.map((p,i)=>i).filter(i=>{
+  if(S.status==='all')return true;
+  if(S.status==='new')return NEW_IDX.includes(i);
+  return S.status==='active'?flags[i]:!flags[i];
+ });
+ $('#statusGrid').innerHTML=idxs.map((i,k)=>{
+  const p=POINTS[i],st=mi>=0?MA[mi].pts[i]:PA.pts[i],on=flags[i],cc=CITIES[p.city].color,note=pointNote(p,mi>=0?mi:6);
+  const isNew=NEW_IDX.includes(i)&&p.i!==I_KMK2;
+  const sp=mi>=0?spark(p.daily[mi],on?cc:'#8a7b62',86,24):spark(st.monthly.map(m=>m.sum),on?cc:'#8a7b62',86,24);
+  return '<div class="scard'+(on?'':' off')+(isNew?' isnew':'')+'" data-i="'+i+'" style="--d:'+(k*22)+'ms"><div class="scard-top"><span class="scode"><span class="dot" style="background:'+cc+'"></span>'+p.code+'</span>'+(isNew?newPill:statusPill(on))+'</div><div class="sname">'+p.name+' · '+CITIES[p.city].name+'</div><div class="sfoot"><div class="savg">'+(st.op?f1(st.avg):'0')+'<small>тыс. руб / день</small></div>'+sp+'</div>'+(note?'<div class="snote">'+note+'</div>':'')+'</div>';
+ }).join('')||'<div class="dim" style="padding:16px">Нет точек в этой категории</div>';
+}
+
+/* ================= 14 events ================= */
+function renderEvents(){
+ const counts={all:JOURNAL.length,open:0,close:0,holiday:0,record:0};
+ JOURNAL.forEach(e=>counts[e.type]++);
+ $('#subEvents').textContent=JOURNAL.filter(e=>e.real).length+' событий из файлов · '+JOURNAL.filter(e=>!e.real).length+' модельных · клик открывает месяц';
+ $('#eventChips').innerHTML=[['all','Все · '+counts.all],['open','Открытия · '+counts.open],['close','Простои и закрытия · '+counts.close],['holiday','Праздники · '+counts.holiday],['record','Рекорды · '+counts.record]]
+  .map(c=>'<button class="cm'+(S.evFilter===c[0]?' on':'')+'" data-e="'+c[0]+'">'+(c[0]==='all'?'':'<span class="dot" style="background:'+EV_COLOR[c[0]]+'"></span>')+c[1]+'</button>').join('');
+ const list=JOURNAL.filter(e=>S.evFilter==='all'||e.type===S.evFilter);
+ $('#eventList').innerHTML=list.map((e,k)=>{
+  const c=EV_COLOR[e.type];
+  return '<div class="tl-item" data-mi="'+e.mi+'" style="--d:'+(k*35)+'ms;--c:'+c+'"><div class="tl-date">'+e.date+'<small>'+MONTHS[e.mi].full+'</small></div><div class="tl-axis"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-h"><b>'+e.title+'</b><span class="tag '+e.type+'">'+EV_LABEL[e.type]+'</span><span class="tag '+(e.real?'real':'model')+'">'+(e.real?'файл':'модель')+'</span></div><div class="tl-txt">'+e.text+'</div></div></div>';
+ }).join('');
+}
+
+/* ================= drawer ================= */
+function openDrawer(kind,i){
+ S.drawer={kind,i};
+ const obj=kind==='point'?POINTS[i]:CAFES[i];
+ const mi=curMi(),isP=kind==='point';
+ const st=isP?(mi>=0?MA[mi].pts[i]:PA.pts[i]):null;
+ $('#drawerTitle').textContent=obj.code+' · '+obj.name;
+ $('#drawerSub').textContent=CITIES[obj.city].name+(isP?' · сеть КМ':' · сеть кафе');
+ const note=isP?pointNote(obj,mi>=0?mi:6):(obj.code==='Кафе-4'?'04.06 не работало · кассовое ПО':'');
+ const on=isP?(mi>=0?MA[mi].pts[i].active:MA[6].pts[i].active):true;
+ const stratNow=isP?stratOf(obj,mi>=0?mi:6):0;
+ $('#drawerMeta').innerHTML=cityChip(obj.city)+(isP?statusPill(on):'<span class="pill p-on">Кафе</span>')+(note?'<span class="citychip" style="--c:'+COPPER+'">'+note+'</span>':'')+(isP&&stratNow?'<span class="citychip" style="--c:'+MAGENTA+'">стратегия '+f1(stratNow)+'/дн</span>':'');
+ let kpis;
+ if(isP){
+  const pl=planOf(obj,mi>=0?mi:6);
+  kpis=[['Σ факт',f1(st.sum)+' тыс'],['Среднедн.',f1(st.avg)+' тыс'],['План/день'+(mi<0?' (ноя)':''),pl?f1(pl)+' тыс':'нет'],['Выполнение',st.pct==null?'—':pc(st.pct)]];
+ }else{
+  const sums=MA.map(a=>r1(obj.daily[a.mi].reduce((s,v)=>s+(v||0),0)));
+  const tot=r1(sums.reduce((s,v)=>s+v,0));
+  const cur=mi>=0?sums[mi]:tot;
+  kpis=[['Σ факт',f1(cur)+' тыс'],['Среднедн.',f1(cur/(mi>=0?MA[mi].M.dataDays:PA.days))+' тыс'],['Доля сети кафе',pc(cur/(mi>=0?MA[mi].cafeSum:PA.cafeSum)*100)],['План/день'+(mi<0?' (ноя)':''),f1(cafePlanOf(i,mi>=0?mi:6))+' тыс']];
+ }
+ $('#drawerKpis').innerHTML=kpis.map(k=>'<div class="dkpi"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>').join('');
+ $('#drawerChartTitle').textContent=mi>=0?'Динамика · '+MA[mi].M.full+' 2026 · '+srcTag(mi):'Выручка по месяцам · май–ноя';
+ const thead='<tr><th>Месяц</th><th class="num">Σ факт</th><th class="num">Дни</th><th class="num">Среднедн.</th>'+(isP?'<th class="num">План</th><th class="num">Выполн.</th>':'<th class="num">Доля кафе</th>')+'</tr>';
+ const tbody=MA.map((a,k)=>{
+  if(isP){const m=a.pts[i];return '<tr style="cursor:default"><td>'+a.M.full+' <span class="tag '+(a.M.real?'real':'model')+'">'+(a.M.real?'файл':'модель')+'</span></td><td class="num">'+f1(m.sum)+'</td><td class="num">'+m.op+'/'+a.M.dataDays+'</td><td class="num">'+(m.op?f1(m.avg):'—')+'</td><td class="num">'+(m.planSum?f0(m.planSum):'—')+'</td><td class="num" style="color:'+(m.pct!=null?pctColor(m.pct):'var(--faint)')+'">'+(m.pct!=null?pc(m.pct):'—')+'</td></tr>';}
+  const s=r1(obj.daily[k].reduce((s2,v)=>s2+(v||0),0));
+  return '<tr style="cursor:default"><td>'+a.M.full+'</td><td class="num">'+f1(s)+'</td><td class="num">'+a.M.dataDays+'</td><td class="num">'+f1(s/a.M.dataDays)+'</td><td class="num">'+pc(s/a.cafeSum*100)+'</td></tr>';
+ }).join('');
+ $('#drawerTable').innerHTML='<table style="min-width:0"><thead>'+thead+'</thead><tbody>'+tbody+'</tbody></table>';
+ renderDrawerChart(true);
+ $('#scrim').classList.add('show');$('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';$('#drawerClose').focus();
+}
+function renderDrawerChart(animate=true){
+ if(!S.drawer)return;
+ const {kind,i}=S.drawer,obj=kind==='point'?POINTS[i]:CAFES[i],mi=curMi(),el=$('#drawerChart');
+ const cc=kind==='point'?CITIES[obj.city].color:obj.color;
+ if(mi>=0){
+  const M=MA[mi].M,vals=obj.daily[mi];
+  const pl=kind==='point'?planOf(obj,mi):cafePlanOf(i,mi);
+  const series=[{id:'f',name:'Факт',color:cc,values:vals,width:2.2,area:true}];
+  if(pl>0)series.push({id:'p',name:'План/день',color:CYAN,values:Array(M.days).fill(pl),width:1.4,dash:'5 5'});
+  const st=kind==='point'?stratOf(obj,mi):0;
+  if(st>0)series.push({id:'s',name:'Стратегия',color:MAGENTA,values:Array(M.days).fill(st),width:1.2,dash:'2 4',dim:true});
+  lineChart(el,{n:M.days,xLabels:Array.from({length:M.days},(_,k)=>String(k+1)),series,
+   tip:k=>{const v=vals[k];let h='<div class="tt-title">'+(k+1)+' '+MGEN[mi]+' · '+WDN[dow(mi,k+1)]+'</div>'+ttRow(cc,'Факт',v==null?'не работала':f1(v));
+    if(v>0&&pl>0)h+=ttRow(pctColor(v/pl*100),'к плану',sg((v/pl-1)*100)+'%');
+    if(v==null)h+='<div class="tt-note">точка не работала в этот день</div>';return h;}},animate);
+ }else{
+  const sums=MA.map(a=>r1(obj.daily[a.mi].reduce((s,v)=>s+(v||0),0)));
+  barChart(el,{maxBw:52,labels:true,groups:MA.map((a,k)=>({label:a.M.short,bars:[{v:sums[k],color:MCOL[k]}]})),
+   tip:gi=>'<div class="tt-title">'+MA[gi].M.full+' · '+(MA[gi].M.real?'файл':'модель')+'</div>'+ttRow(MCOL[gi],'Σ факт',f1(sums[gi])+' тыс')+ttRow('#8a7b62','среднедн.',f1(sums[gi]/MA[gi].M.dataDays))},animate);
+ }
+}
+function closeDrawer(){
+ if(!S.drawer)return;S.drawer=null;
+ $('#scrim').classList.remove('show');$('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');
+ document.body.style.overflow='';hideTip();
+}
+
+/* ================= exports ================= */
+function exportPlan(){
+ const mi=curMi(),rows=getPlanRows();
+ const head=mi>=0?['Точка','Адрес','Город','Статус','Рабочих дней','Факт, тыс','План, тыс','Δ, тыс','Выполнение, %','Среднедневная, тыс']:['Точка','Адрес','Город',...MA.map(a=>a.M.short+' %'),'Период %','Σ факт, тыс'];
+ const data=rows.map(r=>mi>=0
+  ?[r.p.code,r.p.name,CITIES[r.p.city].name,r.st.active?'Активна':'Неактивна',r.st.op,f1(r.st.sum),f0(r.st.planSum),f1(r.st.sum-r.st.planSum),r.st.pct==null?'':f1(r.st.pct),f1(r.st.avg)]
+  :[r.p.code,r.p.name,CITIES[r.p.city].name].concat(r.st.monthly.map(m=>m.pct==null?'':f1(m.pct))).concat([r.st.pct==null?'':f1(r.st.pct),f1(r.st.sum)]));
+ csv([head,...data],'розница_план_'+(mi>=0?MONTHS[mi].key:'май-ноя')+'.csv');
+}
+function exportOther(){
+ const mi=curMi(),rows=getOtherRows();
+ const suffix=(S.other.city==='all'?'все_города':CITIES[S.other.city].name)+'_'+(mi>=0?MONTHS[mi].key:'май-ноя');
+ const head=mi>=0?['Точка','Адрес','Город','Статус','Σ факт, тыс','Среднедневная','План/день','Выполнение, %','Лучший день']:['Точка','Адрес','Город',...MA.map(a=>a.M.short),'Σ итог, тыс'];
+ const data=rows.map(r=>mi>=0
+  ?[r.p.code,r.p.name,CITIES[r.p.city].name,r.st.active?'Активна':'Неактивна',f1(r.st.sum),f1(r.st.avg),f1(planOf(r.p,mi)),r.st.pct==null?'':f1(r.st.pct),r.st.best?r.st.best.d+' '+MGEN[mi]:'']
+  :[r.p.code,r.p.name,CITIES[r.p.city].name].concat(r.st.monthly.map(m=>f1(m.sum))).concat([f1(r.st.sum)]));
+ csv([head,...data],'розница_другие_города_'+suffix+'.csv');
+}
+function exportCafeDetail(){
+ const mi=curMi();
+ if(mi>=0){
+  const a=MA[mi];
+  const head=['Дата','День',...CAFES.map(c=>c.code),'Итого, тыс'];
+  const data=[];for(let d=0;d<a.M.dataDays;d++)data.push([(d+1)+'.'+String(a.M.m+1).padStart(2,'0')+'.2026',WDN[dow(mi,d+1)],...CAFES.map((c,k)=>f1(a.cafeDaily[k][d]||0)),f1(a.cafeTotal[d])]);
+  csv([head,...data],'розница_кафе_'+MONTHS[mi].key+'.csv');
+ }else{
+  const head=['Кафе','Адрес',...MA.map(a=>a.M.short),'Σ итог, тыс'];
+  const data=CAFES.map(c=>[c.code,c.name,...MA.map(a=>f1(r1(c.daily[a.mi].reduce((s,v)=>s+(v||0),0)))),f1(r1(MA.reduce((s,a)=>s+c.daily[a.mi].reduce((s2,v)=>s2+(v||0),0),0)))]);
+  csv([head,...data],'розница_кафе_май-ноя.csv');
+ }
+}
+function exportDrawer(){
+ if(!S.drawer)return;const {kind,i}=S.drawer,obj=kind==='point'?POINTS[i]:CAFES[i];
+ const head=['Дата','День','Факт, тыс','План/день, тыс'].concat(kind==='point'?['Стратегия/день, тыс','Статус дня']:[]);
+ const data=[];
+ MA.forEach((a,mi)=>{for(let d=0;d<a.M.dataDays;d++){const v=obj.daily[mi][d];
+  const pl=kind==='point'?planOf(obj,mi):cafePlanOf(i,mi);
+  data.push([(d+1)+'.'+String(a.M.m+1).padStart(2,'0')+'.2026',WDN[dow(mi,d+1)],v==null?'':f1(v),f1(pl)].concat(kind==='point'?[f1(stratOf(obj,mi)),v==null?'не работала':v>0?'работала':'нулевая выручка']:[]));}});
+ csv([head,...data],'розница_'+obj.code.replace(/\s/g,'')+'_май-ноя.csv');
+}
+
+/* ================= render / wiring ================= */
+function renderAll(animate=true){
+ renderKPIs();renderDaily(animate);renderWeekday(animate);renderTop();renderAnti();
+ renderStructure(animate);renderForecast(animate);renderCities(animate);
+ renderOther();renderCafeDyn(animate);renderCafeDetail();renderFactory(animate);renderPlan();renderStatus();renderEvents();
+}
+function buildTabs(){
+ $('#periodTabs').innerHTML=MONTHS.map((m,i)=>'<button class="tab'+(S.period===String(i)?' on':'')+'" data-p="'+i+'" role="tab">'+m.tab+'<span class="ttag '+(m.real?'real':'model')+'">'+(m.real?'файл':'модель')+'</span></button>').join('')+'<button class="tab'+(S.period==='cmp'?' on':'')+'" data-p="cmp" role="tab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Сравнение (май–ноя)</button>';
+}
+function setPeriod(p){
+ if(String(p)===S.period)return;
+ closeDrawer();S.period=String(p);
+ $$('#periodTabs .tab').forEach(t=>t.classList.toggle('on',t.dataset.p===S.period));
+ renderAll(true);
+}
+buildTabs();buildKpiShells();
+$('#periodTabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setPeriod(b.dataset.p);});
+$('#citiesMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===S.citiesMode)return;S.citiesMode=b.dataset.m;renderCities(true);});
+$('#citiesQuick').addEventListener('click',e=>{
+ const b=e.target.closest('.cm');if(!b)return;const q=b.dataset.q;
+ S.hide.cities.delete('other');
+ OTHER_KEYS.forEach(k=>{if(q==='all'||k===q)S.hide.cities.delete(k);else S.hide.cities.add(k);});
+ renderCities(true);
+});
+$('#otherCityChips').addEventListener('click',e=>{const b=e.target.closest('.cm');if(!b)return;S.other.city=b.dataset.c;renderOther();});
+$('#statusTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.status=b.dataset.f;renderStatus();});
+$('#eventChips').addEventListener('click',e=>{const b=e.target.closest('.cm');if(!b)return;S.evFilter=b.dataset.e;renderEvents();});
+$('#eventList').addEventListener('click',e=>{
+ const it=e.target.closest('.tl-item');if(!it)return;
+ setPeriod(it.dataset.mi);
+ requestAnimationFrame(()=>{const t=document.getElementById('sec-daily');if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});});
+});
+$('#planCityChips').addEventListener('click',e=>{const b=e.target.closest('.cm');if(!b)return;S.plan.city=b.dataset.c;renderPlan();});
+$('#planSearch').addEventListener('input',e=>{S.plan.q=e.target.value;renderPlanBody();});
+$('#otherSearch').addEventListener('input',e=>{S.other.q=e.target.value;renderOtherBody();});
+$('#planBody').addEventListener('click',e=>{
+ const t=e.target.closest('th[data-k]');
+ if(t){const k=t.dataset.k;S.plan.sort=S.plan.sort[0]===k?[k,-S.plan.sort[1]]:[k,-1];renderPlanBody();return;}
+ const tr=e.target.closest('tr[data-i]');if(tr)openDrawer('point',+tr.dataset.i);
+});
+$('#otherBody').addEventListener('click',e=>{
+ const t=e.target.closest('th[data-k]');
+ if(t){const k=t.dataset.k;S.other.sort=S.other.sort[0]===k?[k,-S.other.sort[1]]:[k,-1];renderOtherBody();return;}
+ const tr=e.target.closest('tr[data-i]');if(tr)openDrawer('point',+tr.dataset.i);
+});
+$('#cafeDetailBody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-ci]');if(tr)openDrawer('cafe',+tr.dataset.ci);});
+$('#topList').addEventListener('click',e=>{const r=e.target.closest('.trow');if(r)openDrawer('point',+r.dataset.i);});
+$('#antiList').addEventListener('click',e=>{const r=e.target.closest('.trow');if(r)openDrawer('point',+r.dataset.i);});
+$('#statusGrid').addEventListener('click',e=>{const c=e.target.closest('.scard');if(c)openDrawer('point',+c.dataset.i);});
+$('#planExport').addEventListener('click',exportPlan);
+$('#otherExport').addEventListener('click',exportOther);
+$('#cafeDetailExport').addEventListener('click',exportCafeDetail);
+$('#drawerExport').addEventListener('click',exportDrawer);
+$('#drawerClose').addEventListener('click',closeDrawer);
+$('#scrim').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+
+const chartReg=new Map();
+const RO=new ResizeObserver(es=>{es.forEach(en=>{const r=chartReg.get(en.target);if(r&&Math.abs(en.contentRect.width-r.w)>3){r.w=en.contentRect.width;r.fn(false);}});});
+function regChart(el,fn){chartReg.set(el,{fn,w:el.clientWidth});RO.observe(el);}
+regChart($('#chartDaily'),a=>renderDaily(a));
+regChart($('#chartWeekday'),a=>renderWeekday(a));
+regChart($('#chartDonut'),a=>renderStructure(a));
+regChart($('#chartForecast'),a=>renderForecast(a));
+regChart($('#chartCities'),a=>renderCities(a));
+regChart($('#chartCafe'),a=>renderCafeDyn(a));
+regChart($('#chartFactory'),a=>renderFactory(a));
+regChart($('#drawerChart'),a=>renderDrawerChart(a));
+
+function setHH(){document.documentElement.style.setProperty('--hh',$('#hdr').offsetHeight+'px');}
+setHH();addEventListener('resize',setHH);
+
+const revealIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target);}}),{threshold:.05});
+$$('.pre').forEach(el=>revealIO.observe(el));
+const chipLinks=$$('#sectionChips a');
+const spyIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){chipLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-40% 0px -55% 0px'});
+$$('.grid .card[id]').forEach(s=>spyIO.observe(s));
+
+renderAll(true);
+</script>
+</body>
+</html>
