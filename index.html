@@ -117,6 +117,9 @@ const PROST_OCT=[241.33,218.14,408.22,586.94,192.15,243.30,222.20,248.74,304.86,
 const PROST_NOV=[431.54,176.11,311.38,401.39,234.56,319.08,416.89,548.02,203.67,406.80,265.01,366.93,271.98,456.68,509.63,197.42,280.06,307.88,346.05,339.84,590.65,489.22,0,0,0,0,0,0,0,404.15];
 const PROST_NOV25=[279.45,461.32,374.59,242.68,178.58,235.83,257.85,430.97,403.32,166.07,260.34,225.46,210.59,401.93,492.07,510.02,167.40,183.94,246.17,246.72,326.47,528.50,433.61,252.55,312.47,329.59,365.43,465.57,779.58,884.43];
 const PROST_DEC=[232.2,263.23,316.03,264.15,675.44,741.44,335.62,444.19,345.28,382.89,395.8,891.47,753.72,219.76,405.46,389.05,365.52,364.48909,698.60279,715.31387,279.582,510.988,300.653];
+// План/дн. для ТЦ «Простые вещи», тыс. (источник — Excel, декабрь 2026: BU46=588.868)
+// Можно подставить свои значения по месяцам.
+const PROST_PLAN_DAILY={apr26:588.868,may26:588.868,jun26:588.868,jul26:588.868,aug26:588.868,sep26:588.868,oct:588.868,nov:588.868,nov25:588.868,dec:588.868};
 
 const RAW_DAYS_APR26=[
 ["2026-04-01","ср",[80.95757,69.76029,92.19493,158.97971,111.66276,164.80311,58.43147,123.60686,101.63008,131.46046,101.26755,63.97998,77.84114,125.47435,80.71631,100.48605,134.60563,68.89112,70.28604,130.33091,116.34523,76.15766,13.2207,98.95596,84.24749,82.43598,46.47282,60.67203,115.11945,101.50103,51.12332,49.09139,126.12895,137.3105,134.40646,166.19544,53.46486,69.98854,210.46855,170.20603,75.02696,115.0821,92.57631,132.53569,79.67213,83.45534,52.22339,58.69537,89.7122,61.7099,53.59002,178.60861,105.59509,84.06353,60.33679,98.89905,42.67182,71.94965]],
@@ -504,7 +507,15 @@ function renderProstKPI(kpis){document.getElementById("prostKpis").innerHTML=kpi
 function renderCafeKPI(kpis){document.getElementById("cafeKpis").innerHTML=kpis.map(k=>`<div class="kpi"><div class="label">${k.label}</div><div class="value ${k.cls||''}">${k.value}</div><div class="hint">${k.hint||''}</div></div>`).join("");}
 function renderRankTable(el,sorted,planArr=PLAN){el.innerHTML=`<tr><th>#</th><th>Точка</th><th class="num">Ср./дн., тыс.</th><th class="num">% плана</th></tr>`+sorted.map(([name,val,i],idx)=>{const pl=planArr[i]||0;const pct=pl?(val/pl*100):0;const cls=pct>=100?"b-green":pct>=90?"b-yellow":"b-red";return `<tr><td>${idx+1}</td><td>${name}</td><td class="num">${fmt(val)}</td><td class="num"><span class="badge ${cls}">${pct?fmt(pct,0)+"%":"—"}</span></td></tr>`;}).join("");}
 
-function renderProstBlock(days,prostData,monthName,idxMap){const p=computeProst(prostData);renderProstKPI([{label:"ТЦ «Простые вещи»: факт",value:fmt(p.period)+" тыс.",hint:p.days+" дн."},{label:"Среднедневная (ТЦ)",value:fmt(p.avg)+" тыс./дн.",hint:""}]);}
+function renderProstBlock(days,prostData,monthName,idxMap,dim){const p=computeProst(prostData);const planDaily=PROST_PLAN_DAILY[CURRENT.month]||588.868;const planMonth=planDaily*dim;const forecast=p.avg*dim;const pct=planDaily?(p.avg/planDaily*100):0;const cls=pct>=100?"b-green":pct>=90?"b-yellow":"b-red";renderProstKPI([
+  {label:"ТЦ «Простые вещи»: факт",value:fmt(p.period)+" тыс.",hint:p.days+" дн."},
+  {label:"Среднедневная (ТЦ)",value:fmt(p.avg)+" тыс./дн.",hint:""},
+  {label:"План/дн. (ТЦ)",value:fmt(planDaily)+" тыс./дн.",hint:"D46"},
+  {label:"План на месяц (ТЦ)",value:fmt(planMonth)+" тыс.",hint:"D46 × "+dim},
+  {label:"% плана (ТЦ)",value:fmt(pct)+"%",hint:"за "+p.days+" дн.",cls:cls},
+  {label:"Прогноз на месяц (ТЦ)",value:fmt(forecast)+" тыс.",hint:dim+" дней"},
+  {label:"Отклонение прогноз−план (ТЦ)",value:fmt(forecast-planMonth)+" тыс.",hint:"",cls:forecast>=planMonth?"b-green":"b-red"}
+]);}
 
 function renderCafeBlock(cafeData,monthName,days){const c=computeCafe(cafeData);renderCafeKPI([{label:`${monthName}: кафе — факт`,value:fmt(c.grandTotal)+" тыс.",hint:c.days+" дн."},{label:"Среднедневная (все кафе)",value:fmt(c.grandTotal/c.days)+" тыс./дн.",hint:""},...CAFE_NAMES.map((name,i)=>({label:name,value:fmt(c.avg[i])+" тыс./дн.",hint:"ср./дн."}))]);const el=document.getElementById("cafeTable");const grand=c.grandTotal;el.innerHTML=`<tr><th>Кафе</th><th class="num">Ср./дн., тыс.</th><th class="num">Доля, %</th></tr>`+CAFE_NAMES.map((name,i)=>`<tr><td>${name}</td><td class="num">${fmt(c.avg[i])}</td><td class="num">${fmt(grand?c.totals[i]/grand*100:0)}%</td></tr>`).join("")+`<tr style="border-top:2px solid #3b82f6"><td><b>Всего</b></td><td class="num"><b>${fmt(c.grandTotal/c.days)}</b></td><td class="num"><b>100%</b></td></tr>`;}
 
@@ -541,7 +552,7 @@ function renderMonth(){
   renderRankTable(document.getElementById("topTable"),ranked.slice(0,10),planArr);
   renderRankTable(document.getElementById("bottomTable"),ranked.slice(-10).reverse(),planArr);
 
-  renderProstBlock(days,prostData,monthName,idxMap);
+  renderProstBlock(days,prostData,monthName,idxMap,daysInMonth);
   renderCafeBlock(cafeData,monthName,days);
   renderCityBlock(days,monthName,idxMap,planArr);
 }
