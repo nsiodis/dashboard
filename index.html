@@ -491,6 +491,9 @@ const CAFE_DEC=[[206.703,261.119,160.493,201.817],[237.596,267.029,161.326,220.7
 [227.86,281.893,177.718,167.835],
 [169.063,287.487,141.674,239.205]];
 const CAFE_NAMES=["Кафе-1 Ленина 21","Кафе-2 б.Чав.31","Кафе-3 Первом.115","Кафе-4 Брюгге 2"];
+// План/дн. по кафе, тыс. (источник — Excel, декабрь 2026: BX46=238.572, BY46=358.96, BZ46=194.246, CA46=274.93)
+// Порядок совпадает с CAFE_NAMES. При наличии планов по другим месяцам — добавить аналогичные ключи.
+const CAFE_PLAN_DAILY={dec:[238.572,358.96,194.246,274.93]};
 
 function fmt(n,d=1){if(n===null||n===undefined||isNaN(n))return "—";return Number(n).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});}
 function getGroup(name){if(name.startsWith("КМ-")||name.startsWith("Фудтрак"))return "КМ";if(name.startsWith("КМЧ-"))return "КМЧ";if(name.startsWith("КМК-"))return "КМК";return "Другое";}
@@ -517,7 +520,36 @@ function renderProstBlock(days,prostData,monthName,idxMap,dim){const p=computePr
   {label:"Отклонение прогноз−план (ТЦ)",value:fmt(forecast-planMonth)+" тыс.",hint:"",cls:forecast>=planMonth?"b-green":"b-red"}
 ]);}
 
-function renderCafeBlock(cafeData,monthName,days){const c=computeCafe(cafeData);renderCafeKPI([{label:`${monthName}: кафе — факт`,value:fmt(c.grandTotal)+" тыс.",hint:c.days+" дн."},{label:"Среднедневная (все кафе)",value:fmt(c.grandTotal/c.days)+" тыс./дн.",hint:""},...CAFE_NAMES.map((name,i)=>({label:name,value:fmt(c.avg[i])+" тыс./дн.",hint:"ср./дн."}))]);const el=document.getElementById("cafeTable");const grand=c.grandTotal;el.innerHTML=`<tr><th>Кафе</th><th class="num">Ср./дн., тыс.</th><th class="num">Доля, %</th></tr>`+CAFE_NAMES.map((name,i)=>`<tr><td>${name}</td><td class="num">${fmt(c.avg[i])}</td><td class="num">${fmt(grand?c.totals[i]/grand*100:0)}%</td></tr>`).join("")+`<tr style="border-top:2px solid #3b82f6"><td><b>Всего</b></td><td class="num"><b>${fmt(c.grandTotal/c.days)}</b></td><td class="num"><b>100%</b></td></tr>`;}
+function renderCafeBlock(cafeData,monthName,days,dim){
+  const c=computeCafe(cafeData);
+  const planArr=CAFE_PLAN_DAILY[CURRENT.month]||CAFE_PLAN_DAILY.dec;
+  const planDailyTotal=planArr.reduce((a,b)=>a+b,0);
+  const avgTotal=c.grandTotal/c.days;
+  const planMonth=planDailyTotal*dim;
+  const forecast=avgTotal*dim;
+  const pct=planDailyTotal?(avgTotal/planDailyTotal*100):0;
+  const cls=pct>=100?"b-green":pct>=90?"b-yellow":"b-red";
+  renderCafeKPI([
+    {label:`${monthName}: кафе — факт`,value:fmt(c.grandTotal)+" тыс.",hint:c.days+" дн."},
+    {label:"Среднедневная (все кафе)",value:fmt(avgTotal)+" тыс./дн.",hint:""},
+    {label:"План/дн. (все кафе)",value:fmt(planDailyTotal)+" тыс./дн.",hint:"D46"},
+    {label:"План на месяц (кафе)",value:fmt(planMonth)+" тыс.",hint:"D46 × "+dim},
+    {label:"% плана (кафе)",value:fmt(pct)+"%",hint:"за "+c.days+" дн.",cls:cls},
+    {label:"Прогноз на месяц (кафе)",value:fmt(forecast)+" тыс.",hint:dim+" дней"},
+    {label:"Отклонение прогноз−план (кафе)",value:fmt(forecast-planMonth)+" тыс.",hint:"",cls:forecast>=planMonth?"b-green":"b-red"},
+    ...CAFE_NAMES.map((name,i)=>({label:name,value:fmt(c.avg[i])+" тыс./дн.",hint:"ср./дн."}))
+  ]);
+  const el=document.getElementById("cafeTable");
+  const grand=c.grandTotal;
+  el.innerHTML=`<tr><th>Кафе</th><th class="num">Ср./дн., тыс.</th><th class="num">План/дн., тыс.</th><th class="num">% плана</th><th class="num">Доля, %</th></tr>`+
+    CAFE_NAMES.map((name,i)=>{
+      const pl=planArr[i]||0;
+      const p=pl?(c.avg[i]/pl*100):0;
+      const cl=p>=100?"b-green":p>=90?"b-yellow":"b-red";
+      return `<tr><td>${name}</td><td class="num">${fmt(c.avg[i])}</td><td class="num">${fmt(pl)}</td><td class="num"><span class="badge ${cl}">${p?fmt(p,0)+"%":"—"}</span></td><td class="num">${fmt(grand?c.totals[i]/grand*100:0)}%</td></tr>`;
+    }).join("")+
+    `<tr style="border-top:2px solid #3b82f6"><td><b>Всего</b></td><td class="num"><b>${fmt(avgTotal)}</b></td><td class="num"><b>${fmt(planDailyTotal)}</b></td><td class="num"><b>${fmt(pct,0)}%</b></td><td class="num"><b>100%</b></td></tr>`;
+}
 
 function renderCityBlock(days,monthName,idxMap,planArr){const city=computeCity(days,idxMap);renderCityKPI(CITY_NAMES.map(name=>({label:name,value:fmt(city[name].avg)+" тыс./дн.",hint:city[name].count+" точек"})));const total=city["Чебоксары"].period+city["Новочебоксарск"].period+city["Казань"].period;document.getElementById("cityTable").innerHTML=`<tr><th>Город</th><th class="num">Ср./дн., тыс.</th><th class="num">Факт за период</th><th class="num">Доля, %</th></tr>`+CITY_NAMES.map(name=>`<tr><td>${name}</td><td class="num">${fmt(city[name].avg)}</td><td class="num">${fmt(city[name].period)}</td><td class="num">${fmt(total?city[name].period/total*100:0)}%</td></tr>`).join("");}
 
@@ -553,7 +585,7 @@ function renderMonth(){
   renderRankTable(document.getElementById("bottomTable"),ranked.slice(-10).reverse(),planArr);
 
   renderProstBlock(days,prostData,monthName,idxMap,daysInMonth);
-  renderCafeBlock(cafeData,monthName,days);
+  renderCafeBlock(cafeData,monthName,days,daysInMonth);
   renderCityBlock(days,monthName,idxMap,planArr);
 }
 
