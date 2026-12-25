@@ -61,11 +61,11 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 <div class="cmp-panel" id="cmpMonthPicker">
   <span style="color:#94a3b8;">Сравнить:</span>
-  <select id="cmpMonth1"><option value="apr26">Апрель 2026 (01–30)</option><option value="may26">Май 2026 (01–31)</option><option value="jun26">Июнь 2026 (01–30)</option><option value="jul26">Июль 2026 (01–31)</option><option value="aug26">Август 2026 (01–31)</option><option value="sep26">Сентябрь 2026 (01–30)</option><option value="oct">Октябрь 2026</option><option value="nov25">Ноябрь 2025</option><option value="nov" selected>Ноябрь 2026</option><option value="dec">Декабрь 2026 (01–23)</option></select>
+  <select id="cmpMonth1"><option value="apr26">Апрель 2026 (01–30)</option><option value="may26">Май 2026 (01–31)</option><option value="jun26">Июнь 2026 (01–30)</option><option value="jul26">Июль 2026 (01–31)</option><option value="aug26">Август 2026 (01–31)</option><option value="sep26">Сентябрь 2026 (01–30)</option><option value="oct">Октябрь 2026</option><option value="nov25">Ноябрь 2025</option><option value="nov" selected>Ноябрь 2026</option><option value="dec">Декабрь 2026 (01–24)</option></select>
   <span style="color:#94a3b8;">vs</span>
-  <select id="cmpMonth2"><option value="apr26">Апрель 2026 (01–30)</option><option value="may26">Май 2026 (01–31)</option><option value="jun26">Июнь 2026 (01–30)</option><option value="jul26">Июль 2026 (01–31)</option><option value="aug26">Август 2026 (01–31)</option><option value="sep26">Сентябрь 2026 (01–30)</option><option value="oct">Октябрь 2026</option><option value="nov25" selected>Ноябрь 2025</option><option value="nov">Ноябрь 2026</option><option value="dec">Декабрь 2026 (01–23)</option></select>
+  <select id="cmpMonth2"><option value="apr26">Апрель 2026 (01–30)</option><option value="may26">Май 2026 (01–31)</option><option value="jun26">Июнь 2026 (01–30)</option><option value="jul26">Июль 2026 (01–31)</option><option value="aug26">Август 2026 (01–31)</option><option value="sep26">Сентябрь 2026 (01–30)</option><option value="oct">Октябрь 2026</option><option value="nov25" selected>Ноябрь 2025</option><option value="nov">Ноябрь 2026</option><option value="dec">Декабрь 2026 (01–24)</option></select>
   <span style="color:#94a3b8;">vs</span>
-  <select id="cmpMonth3"><option value="none" selected>— не использовать</option><option value="apr26">Апрель 2026 (01–30)</option><option value="may26">Май 2026 (01–31)</option><option value="jun26">Июнь 2026 (01–30)</option><option value="jul26">Июль 2026 (01–31)</option><option value="aug26">Август 2026 (01–31)</option><option value="sep26">Сентябрь 2026 (01–30)</option><option value="oct">Октябрь 2026</option><option value="nov25">Ноябрь 2025</option><option value="nov">Ноябрь 2026</option><option value="dec">Декабрь 2026 (01–23)</option></select>
+  <select id="cmpMonth3"><option value="none" selected>— не использовать</option><option value="apr26">Апрель 2026 (01–30)</option><option value="may26">Май 2026 (01–31)</option><option value="jun26">Июнь 2026 (01–30)</option><option value="jul26">Июль 2026 (01–31)</option><option value="aug26">Август 2026 (01–31)</option><option value="sep26">Сентябрь 2026 (01–30)</option><option value="oct">Октябрь 2026</option><option value="nov25">Ноябрь 2025</option><option value="nov">Ноябрь 2026</option><option value="dec">Декабрь 2026 (01–24)</option></select>
   <button class="cmp-build-btn" onclick="buildComparison()">Построить сравнение</button>
   <span id="cmpHint" style="color:#94a3b8;font-size:12px;"></span>
 </div>
@@ -88,7 +88,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <div class="footer">
   * План на месяц: апрель 2026 — D46 × 30; май 2026 — D46 × 31; июнь 2026 — D46 × 30; июль 2026 — D46 × 31; август 2026 — D46 × 31; сентябрь 2026 — D46 × 30; октябрь 2026 — 165 487; ноябрь 2026 — 154 953; ноябрь 2025 — 125 767.541; декабрь 2026 — D46 × 31.<br>
   * Интерполированы пустые ячейки: 05.05 КМЧ-5, 09.05 ТЦ «Простые вещи», 10.06 КМЧ-5, 04.06 Кафе-4 «Брюгге 2».<br>
-  * Декабрь 2026 — данные за 01–23.
+  * Декабрь 2026 — данные за 01–24.
 </div>
 
 <script>
@@ -116,7 +116,7 @@ const PROST_SEP26=[263.49,262.23,267.91,361.06,415.92,342.94,175.74,264.95,223.7
 const PROST_OCT=[241.33,218.14,408.22,586.94,192.15,243.30,222.20,248.74,304.86,624.23,427.75,213.96,221.22,246.29,313.26,225.58,472.02,410.40,198.74,341.35,304.07,232.49,296.78,426.31,398.82,201.09,269.71,287.97,319.51,331.25,665.93];
 const PROST_NOV=[431.54,176.11,311.38,401.39,234.56,319.08,416.89,548.02,203.67,406.80,265.01,366.93,271.98,456.68,509.63,197.42,280.06,307.88,346.05,339.84,590.65,489.22,0,0,0,0,0,0,0,404.15];
 const PROST_NOV25=[279.45,461.32,374.59,242.68,178.58,235.83,257.85,430.97,403.32,166.07,260.34,225.46,210.59,401.93,492.07,510.02,167.40,183.94,246.17,246.72,326.47,528.50,433.61,252.55,312.47,329.59,365.43,465.57,779.58,884.43];
-const PROST_DEC=[232.2,263.23,316.03,264.15,675.44,741.44,335.62,444.19,345.28,382.89,395.8,891.47,753.72,219.76,405.46,389.05,365.52,364.48909,698.60279,715.31387,279.582,510.988,300.653];
+const PROST_DEC=[232.2,263.23,316.03,264.15,675.44,741.44,335.62,444.19,345.28,382.89,395.8,891.47,753.72,219.76,405.46,389.05,365.52,364.48909,698.60279,715.31387,279.582,510.988,300.653,420.903];
 // План/дн. для ТЦ «Простые вещи», тыс. (источник — Excel, декабрь 2026: BU46=588.868)
 // Можно подставить свои значения по месяцам.
 const PROST_PLAN_DAILY={apr26:588.868,may26:588.868,jun26:588.868,jul26:588.868,aug26:588.868,sep26:588.868,oct:588.868,nov:588.868,nov25:588.868,dec:588.868};
@@ -445,7 +445,8 @@ const RAW_DAYS_DEC26=[
 ["2026-12-20","вс",[65.672,52.142,44.569,76.235,63.847,91.534,53.529,77.536,107.689,53.79,174.72,36.798,38.899,72.824,72.734,74.941,70.639,24.95,43.161,73.058,89.039,54.541,2.15,109.778,55.236,44.65,36.036,46.971,62.795,63.875,61.248,47.588,69.17,55.225,86.607,59.397,77.731,46.929,33.87,115.215,74.862,58.125,79.372,62.012,83.009,62.667,86.07,58.048,90.351,27.793,66.23,0,37.38,52.443,27.227,29.132,41.185,73.052,42.232,56.09,22.454]],
 ["2026-12-21","пн",[81.819,68.587,92.676,119.093,105.777,145.033,57.527,118.509,110.729,118.943,105.492,62.329,71.967,106.325,90.795,96.771,131.064,57.887,54.519,145.612,118.374,74.34,13.066,119.079,72.465,87.431,52.69,54.911,132.529,109.451,67.361,44.993,78.508,116.081,132.826,123.162,167.512,52.072,62.684,187.443,160.484,64.918,125.003,82.686,105.377,84.057,82.881,50.024,54.137,62.591,100.452,0,58.15,180.906,103.935,71.868,56.405,92.87,44.564,68.559,37.138]],
 ["2026-12-22","вт",[79.808,81.095,87.403,120.013,115.83,152.205,71.361,130.074,115.66,137.865,114.972,78.243,78.631,129.226,86.698,113.698,117.047,62.263,77.558,141.685,120.92,72.229,14.903,114.899,89.998,79.648,59.899,62.012,124.721,117.094,67.699,43.275,70.397,112.948,136.736,148.054,181.604,56.19,66.941,224.597,167.381,70.779,132.877,81.503,111.181,91.347,102.295,45.532,60.142,65.502,91.359,0,62.776,199.575,88.363,78.819,63.061,114.205,52.752,80.78,32.627]],
-["2026-12-23","ср",[96.18,69.311,87.407,150.687,108.233,152.581,54.492,126.464,131.713,129.348,121.187,64.979,65.733,116.159,76.336,109.63,134.74,73.432,75.342,132.323,119.657,76.028,16.762,128.357,89.13,91.396,56.624,61.505,132.305,122.866,61.546,37.601,73.595,115.085,149.031,132.125,185.733,49.174,85.75,191.847,166.499,74.386,128.895,99.223,124.433,87.001,100.321,51.432,56.125,60.997,80.746,0,56.433,227.355,105.778,83.01,57.893,117.803,51.909,87.025,33.156]]
+["2026-12-23","ср",[96.18,69.311,87.407,150.687,108.233,152.581,54.492,126.464,131.713,129.348,121.187,64.979,65.733,116.159,76.336,109.63,134.74,73.432,75.342,132.323,119.657,76.028,16.762,128.357,89.13,91.396,56.624,61.505,132.305,122.866,61.546,37.601,73.595,115.085,149.031,132.125,185.733,49.174,85.75,191.847,166.499,74.386,128.895,99.223,124.433,87.001,100.321,51.432,56.125,60.997,80.746,0,56.433,227.355,105.778,83.01,57.893,117.803,51.909,87.025,33.156]],
+["2026-12-24","чт",[79.007,76.33,92.445,132.673,114.988,173.011,71.175,118.924,139.204,132.744,128.728,77.42,83.944,121.836,96.508,109.638,144.19,67.103,76.913,159.12,106.072,88.43,12.509,129.735,77.043,90.285,67.105,65.19,133.989,122.14,62.908,55.75,87.389,117.16,140.999,135.755,196.218,54.436,75.313,228.066,158.578,64.563,123.104,97.794,109.873,93.584,101.573,51.57,62.728,58.577,72.925,0,61.977,205.567,102.466,77.391,69.078,113.267,53.654,93.261,41.628]]
 ];
 
 const PLAN=[84.065,78.511,73.523,122.4,112.248,142.8,58.434,115.667,109.327,118.453,132.6,55.695,65.929,87.72,80.85,93.84,108.844,58.14,65.631,109.14,117.096,76.01,15.667,115.748,83.142,74.825,52.75,73.834,109.52,97.357,66.3,52.02,96.9,114.24,147.9,43.86,55.954,183.6,142.8,71.4,112.2,80.58,107.1,81.6,91.8,60.18,63.24,65.662,76.5,54.431,119,80.246,64.195,53,95,50,72,40,0,0,0,56];
@@ -489,7 +490,8 @@ const CAFE_DEC=[[206.703,261.119,160.493,201.817],[237.596,267.029,161.326,220.7
 [254.8894,442.9786,188.80207,346.91717],
 [207.147,229.543,135.903,199.492],
 [227.86,281.893,177.718,167.835],
-[169.063,287.487,141.674,239.205]];
+[169.063,287.487,141.674,239.205],
+[241.413,342.001,155.387,245.777]];
 const CAFE_NAMES=["Кафе-1 Ленина 21","Кафе-2 б.Чав.31","Кафе-3 Первом.115","Кафе-4 Брюгге 2"];
 // План/дн. по кафе, тыс. (источник — Excel, декабрь 2026: BX46=238.572, BY46=358.96, BZ46=194.246, CA46=274.93)
 // Порядок совпадает с CAFE_NAMES. При наличии планов по другим месяцам — добавить аналогичные ключи.
@@ -563,7 +565,7 @@ function renderMonth(){
   else if(CURRENT.month==="sep26"){days=RAW_DAYS_SEP26;daysInMonth=30;monthName="Сентябрь 2026";cafeData=CAFE_SEP26;prostData=PROST_SEP26;idxMap=IDX_SEP26;planArr=SEP26_PLAN;stratArr=SEP26_STRATEGY;}
   else if(CURRENT.month==="oct"){days=RAW_DAYS_OCT;daysInMonth=31;monthName="Октябрь 2026";cafeData=CAFE_OCT;prostData=PROST_OCT;idxMap=IDX_OCT;planArr=PLAN;stratArr=STRATEGY;}
   else if(CURRENT.month==="nov25"){days=RAW_DAYS_NOV25;daysInMonth=30;monthName="Ноябрь 2025";cafeData=CAFE_NOV25;prostData=PROST_NOV25;idxMap=IDX25;planArr=PLAN;stratArr=STRATEGY;}
-  else if(CURRENT.month==="dec"){days=RAW_DAYS_DEC26;daysInMonth=31;monthName="Декабрь 2026 (01–23)";cafeData=CAFE_DEC;prostData=PROST_DEC;idxMap=IDX_DEC26;planArr=DEC_PLAN;stratArr=DEC_STRATEGY;}
+  else if(CURRENT.month==="dec"){days=RAW_DAYS_DEC26;daysInMonth=31;monthName="Декабрь 2026 (01–24)";cafeData=CAFE_DEC;prostData=PROST_DEC;idxMap=IDX_DEC26;planArr=DEC_PLAN;stratArr=DEC_STRATEGY;}
   else{days=RAW_DAYS;daysInMonth=30;monthName="Ноябрь 2026";cafeData=CAFE_NOV;prostData=PROST_NOV;idxMap=IDX26_FIX;planArr=PLAN;stratArr=STRATEGY;}
 
   const m=computeMetrics(days,idxMap);
@@ -608,7 +610,7 @@ function buildComparison(){
     oct:{m:computeMetrics(RAW_DAYS_OCT,IDX_OCT),name:"Октябрь 2026",days:RAW_DAYS_OCT,cafe:CAFE_OCT,prost:PROST_OCT,idx:IDX_OCT,dim:31,planArr:PLAN,stratArr:STRATEGY},
     nov25:{m:computeMetrics(RAW_DAYS_NOV25,IDX25),name:"Ноябрь 2025",days:RAW_DAYS_NOV25,cafe:CAFE_NOV25,prost:PROST_NOV25,idx:IDX25,dim:30,planArr:PLAN,stratArr:STRATEGY},
     nov:{m:computeMetrics(RAW_DAYS,IDX26_FIX),name:"Ноябрь 2026",days:RAW_DAYS,cafe:CAFE_NOV,prost:PROST_NOV,idx:IDX26_FIX,dim:30,planArr:PLAN,stratArr:STRATEGY},
-    dec:{m:computeMetrics(RAW_DAYS_DEC26,IDX_DEC26),name:"Декабрь 2026 (01–23)",days:RAW_DAYS_DEC26,cafe:CAFE_DEC,prost:PROST_DEC,idx:IDX_DEC26,dim:31,planArr:DEC_PLAN,stratArr:DEC_STRATEGY}
+    dec:{m:computeMetrics(RAW_DAYS_DEC26,IDX_DEC26),name:"Декабрь 2026 (01–24)",days:RAW_DAYS_DEC26,cafe:CAFE_DEC,prost:PROST_DEC,idx:IDX_DEC26,dim:31,planArr:DEC_PLAN,stratArr:DEC_STRATEGY}
   };
   Object.keys(monthsData).forEach(k=>{monthsData[k].p=computePlan(monthsData[k].m.days,k,monthsData[k].planArr,monthsData[k].stratArr);});
 
@@ -678,7 +680,7 @@ const MONTHS_BY_YEAR={
     {key:"sep26",label:"Сентябрь 2026 (01–30)",hasData:true},
     {key:"oct",label:"Октябрь 2026 (01–31)",hasData:true},
     {key:"nov",label:"Ноябрь 2026 (01–30)",hasData:true},
-    {key:"dec",label:"Декабрь 2026 (01–23)",hasData:true}
+    {key:"dec",label:"Декабрь 2026 (01–24)",hasData:true}
   ],
   "2027":[
     {key:"jan27",label:"Январь 2027",hasData:false},
