@@ -576,7 +576,20 @@ function renderMonth(){
 
   const m=computeMetrics(days,idxMap);
   const p=computePlan(m.days,CURRENT.month,planArr,stratArr);
-  const forecast=m.avg*daysInMonth;
+  let forecast;
+  if(CURRENT.month==="dec"){
+    // Excel-формула: (D44−AA44−AL44)×BY49 + AA44×(31−1) + AL44×(31−21)
+    // D44 = сумма средних по всем точкам (как SUM(E44:BN44) в Excel)
+    // AA44 = средняя Фудтрак, AL44 = средняя КМ-35
+    const allPointAvgSum=m.pointAvg.filter(v=>v!==null&&v>0).reduce((a,b)=>a+b,0);
+    const fudtrakIdx=22;   // POINTS[22] = "Фудтрак Зеленая 1а"
+    const km35Idx=62;      // POINTS[62] = "КМ-35 Семеновка"
+    const fudtrakAvg=m.pointAvg[fudtrakIdx]||0;
+    const km35Avg=m.pointAvg[km35Idx]||0;
+    forecast=(allPointAvgSum-fudtrakAvg-km35Avg)*daysInMonth+fudtrakAvg*(daysInMonth-1)+km35Avg*(daysInMonth-21);
+  }else{
+    forecast=m.avg*daysInMonth;
+  }
   const planMonth=(CURRENT.month==="apr26"||CURRENT.month==="may26"||CURRENT.month==="jun26"||CURRENT.month==="jul26"||CURRENT.month==="aug26"||CURRENT.month==="sep26"||CURRENT.month==="dec")?p.d46*daysInMonth:p.planMonth;
 
   renderKPI([
