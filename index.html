@@ -502,6 +502,33 @@ const CAFE_NAMES=["Кафе-1 Ленина 21","Кафе-2 б.Чав.31","Каф
 // План/дн. по кафе, тыс. (источник — Excel, декабрь 2026: BX46=238.572, BY46=358.96, BZ46=194.246, CA46=274.93)
 // Порядок совпадает с CAFE_NAMES. При наличии планов по другим месяцам — добавить аналогичные ключи.
 const CAFE_PLAN_DAILY={dec:[238.572,358.96,194.246,274.93]};
+// Трафик и средний чек за 01–21.12.2026 (21 день, источник — Excel «!ВЫРУЧКА декабрь 2026 (01.12-21.12.2026).xlsx»).
+// Используются как есть, отдельно от 27-дневных данных декабря — с явной пометкой периода.
+const TRAFFIC_DEC21={
+  km:{fact:14185.61,plan:15014.55,pct:94.48},
+  kmByCity:{"Йошкар-Ола":{fact:8125.57,plan:8738,pct:92.99},"Чебоксары":{fact:4239.43,plan:4475.78,pct:94.72},"Казань":{fact:1820.62,plan:1800.77,pct:101.10}},
+  prost:{fact:247.14,plan:327.16,pct:75.54},
+  cafeTotal:{fact:2021.33,plan:2175.15,pct:92.93},
+  cafeByPoint:[
+    {fact:503.86,plan:484.11,pct:104.08},
+    {fact:617.05,plan:673.00,pct:91.69},
+    {fact:405.43,plan:465.63,pct:87.07},
+    {fact:495.00,plan:552.42,pct:89.61}
+  ]
+};
+const AVGCHECK_DEC21={
+  km:{fact:364.43,plan:361.82,pct:100.72},
+  kmByCity:{"Йошкар-Ола":{fact:346.73,plan:339.83,pct:102.03},"Чебоксары":{fact:377.82,plan:382.59,pct:98.75},"Казань":{fact:412.22,plan:416.88,pct:98.88}},
+  prost:{fact:1826.45,plan:1799.93,pct:101.47},
+  cafeTotal:{fact:477.99,plan:490.41,pct:97.47},
+  cafeByPoint:[
+    {fact:455.72,plan:492.81,pct:92.47},
+    {fact:517.63,plan:533.37,pct:97.05},
+    {fact:422.04,plan:417.17,pct:101.17},
+    {fact:497.07,plan:497.68,pct:99.88}
+  ]
+};
+function pctCls(p){return p>=100?"b-green":p>=90?"b-yellow":"b-red";}
 
 function fmt(n,d=1){if(n===null||n===undefined||isNaN(n))return "—";return Number(n).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});}
 function getGroup(name){if(name.startsWith("КМ-")||name.startsWith("Фудтрак"))return "КМ";if(name.startsWith("КМЧ-"))return "КМЧ";if(name.startsWith("КМК-"))return "КМК";return "Другое";}
@@ -525,7 +552,11 @@ function renderProstBlock(days,prostData,monthName,idxMap,dim){const p=computePr
   {label:"План на месяц (ТЦ)",value:fmt(planMonth)+" тыс.",hint:"D46 × "+dim},
   {label:"% плана (ТЦ)",value:fmt(pct)+"%",hint:"за "+p.days+" дн.",cls:cls},
   {label:"Прогноз на месяц (ТЦ)",value:fmt(forecast)+" тыс.",hint:dim+" дней"},
-  {label:"Отклонение прогноз−план (ТЦ)",value:fmt(forecast-planMonth)+" тыс.",hint:"",cls:forecast>=planMonth?"b-green":"b-red"}
+  {label:"Отклонение прогноз−план (ТЦ)",value:fmt(forecast-planMonth)+" тыс.",hint:"",cls:forecast>=planMonth?"b-green":"b-red"},
+  ...(CURRENT.month==="dec"?[
+    {label:"Трафик, чек/дн. (01–21.12)",value:fmt(TRAFFIC_DEC21.prost.fact,0)+" / "+fmt(TRAFFIC_DEC21.prost.plan,0),hint:fmt(TRAFFIC_DEC21.prost.pct)+"% плана (21 дн.)",cls:pctCls(TRAFFIC_DEC21.prost.pct)},
+    {label:"Ср. чек, руб (01–21.12)",value:fmt(AVGCHECK_DEC21.prost.fact)+" / "+fmt(AVGCHECK_DEC21.prost.plan),hint:fmt(AVGCHECK_DEC21.prost.pct)+"% плана (21 дн.)",cls:pctCls(AVGCHECK_DEC21.prost.pct)}
+  ]:[])
 ]);}
 
 function renderCafeBlock(cafeData,monthName,days,dim){
@@ -544,22 +575,33 @@ function renderCafeBlock(cafeData,monthName,days,dim){
     {label:"План на месяц (кафе)",value:fmt(planMonth)+" тыс.",hint:"D46 × "+dim},
     {label:"% плана (кафе)",value:fmt(pct)+"%",hint:"за "+c.days+" дн.",cls:cls},
     {label:"Прогноз на месяц (кафе)",value:fmt(forecast)+" тыс.",hint:dim+" дней"},
-    {label:"Отклонение прогноз−план (кафе)",value:fmt(forecast-planMonth)+" тыс.",hint:"",cls:forecast>=planMonth?"b-green":"b-red"},
+        {label:"Отклонение прогноз−план (кафе)",value:fmt(forecast-planMonth)+" тыс.",hint:"",cls:forecast>=planMonth?"b-green":"b-red"},
+    ...(CURRENT.month==="dec"?[
+      {label:"Трафик, чек/дн. (01–21.12)",value:fmt(TRAFFIC_DEC21.cafeTotal.fact,0)+" / "+fmt(TRAFFIC_DEC21.cafeTotal.plan,0),hint:fmt(TRAFFIC_DEC21.cafeTotal.pct)+"% плана (21 дн.)",cls:pctCls(TRAFFIC_DEC21.cafeTotal.pct)},
+      {label:"Ср. чек, руб (01–21.12)",value:fmt(AVGCHECK_DEC21.cafeTotal.fact)+" / "+fmt(AVGCHECK_DEC21.cafeTotal.plan),hint:fmt(AVGCHECK_DEC21.cafeTotal.pct)+"% плана (21 дн.)",cls:pctCls(AVGCHECK_DEC21.cafeTotal.pct)}
+    ]:[]),
     ...CAFE_NAMES.map((name,i)=>({label:name,value:fmt(c.avg[i])+" тыс./дн.",hint:"ср./дн."}))
   ]);
   const el=document.getElementById("cafeTable");
   const grand=c.grandTotal;
-  el.innerHTML=`<tr><th>Кафе</th><th class="num">Ср./дн., тыс.</th><th class="num">План/дн., тыс.</th><th class="num">% плана</th><th class="num">Доля, %</th></tr>`+
+  const hasTd=CURRENT.month==="dec";
+  const extraHead=hasTd?`<th class="num">Чеки/дн. (01–21.12)</th><th class="num">Ср. чек, руб (01–21.12)</th>`:"";
+  el.innerHTML=`<tr><th>Кафе</th><th class="num">Ср./дн., тыс.</th><th class="num">План/дн., тыс.</th><th class="num">% плана</th><th class="num">Доля, %</th>${extraHead}</tr>`+
     CAFE_NAMES.map((name,i)=>{
       const pl=planArr[i]||0;
       const p=pl?(c.avg[i]/pl*100):0;
       const cl=p>=100?"b-green":p>=90?"b-yellow":"b-red";
-      return `<tr><td>${name}</td><td class="num">${fmt(c.avg[i])}</td><td class="num">${fmt(pl)}</td><td class="num"><span class="badge ${cl}">${p?fmt(p,0)+"%":"—"}</span></td><td class="num">${fmt(grand?c.totals[i]/grand*100:0)}%</td></tr>`;
+      let extra="";
+      if(hasTd){
+        const t=TRAFFIC_DEC21.cafeByPoint[i],a=AVGCHECK_DEC21.cafeByPoint[i];
+        extra=`<td class="num">${fmt(t.fact,0)} <span class="badge ${pctCls(t.pct)}">${fmt(t.pct,0)}%</span></td><td class="num">${fmt(a.fact)} <span class="badge ${pctCls(a.pct)}">${fmt(a.pct,0)}%</span></td>`;
+      }
+      return `<tr><td>${name}</td><td class="num">${fmt(c.avg[i])}</td><td class="num">${fmt(pl)}</td><td class="num"><span class="badge ${cl}">${p?fmt(p,0)+"%":"—"}</span></td><td class="num">${fmt(grand?c.totals[i]/grand*100:0)}%</td>${extra}</tr>`;
     }).join("")+
-    `<tr style="border-top:2px solid #3b82f6"><td><b>Всего</b></td><td class="num"><b>${fmt(avgTotal)}</b></td><td class="num"><b>${fmt(planDailyTotal)}</b></td><td class="num"><b>${fmt(pct,0)}%</b></td><td class="num"><b>100%</b></td></tr>`;
+    `<tr style="border-top:2px solid #3b82f6"><td><b>Всего</b></td><td class="num"><b>${fmt(avgTotal)}</b></td><td class="num"><b>${fmt(planDailyTotal)}</b></td><td class="num"><b>${fmt(pct,0)}%</b></td><td class="num"><b>100%</b></td>${hasTd?`<td class="num"><b>${fmt(TRAFFIC_DEC21.cafeTotal.fact,0)}</b> <span class="badge ${pctCls(TRAFFIC_DEC21.cafeTotal.pct)}">${fmt(TRAFFIC_DEC21.cafeTotal.pct,0)}%</span></td><td class="num"><b>${fmt(AVGCHECK_DEC21.cafeTotal.fact)}</b> <span class="badge ${pctCls(AVGCHECK_DEC21.cafeTotal.pct)}">${fmt(AVGCHECK_DEC21.cafeTotal.pct,0)}%</span></td>`:""}</tr>`;
 }
 
-function renderCityBlock(days,monthName,idxMap,planArr){const city=computeCity(days,idxMap);renderCityKPI(CITY_NAMES.map(name=>({label:name,value:fmt(city[name].avg)+" тыс./дн.",hint:city[name].count+" точек"})));const total=city["Йошкар-Ола"].period+city["Чебоксары"].period+city["Казань"].period;document.getElementById("cityTable").innerHTML=`<tr><th>Город</th><th class="num">Ср./дн., тыс.</th><th class="num">Факт за период</th><th class="num">Доля, %</th></tr>`+CITY_NAMES.map(name=>`<tr><td>${name}</td><td class="num">${fmt(city[name].avg)}</td><td class="num">${fmt(city[name].period)}</td><td class="num">${fmt(total?city[name].period/total*100:0)}%</td></tr>`).join("");}
+function renderCityBlock(days,monthName,idxMap,planArr){const city=computeCity(days,idxMap);renderCityKPI(CITY_NAMES.map(name=>({label:name,value:fmt(city[name].avg)+" тыс./дн.",hint:city[name].count+" точек"})));const total=city["Йошкар-Ола"].period+city["Чебоксары"].period+city["Казань"].period;const hasTd=CURRENT.month==="dec";const extraHead=hasTd?`<th class="num">Чеки/дн. (01–21.12)</th><th class="num">Ср. чек, руб (01–21.12)</th>`:"";document.getElementById("cityTable").innerHTML=`<tr><th>Город</th><th class="num">Ср./дн., тыс.</th><th class="num">Факт за период</th><th class="num">Доля, %</th>${extraHead}</tr>`+CITY_NAMES.map(name=>{let extra="";if(hasTd){const t=TRAFFIC_DEC21.kmByCity[name],a=AVGCHECK_DEC21.kmByCity[name];extra=`<td class="num">${fmt(t.fact,0)} <span class="badge ${pctCls(t.pct)}">${fmt(t.pct,0)}%</span></td><td class="num">${fmt(a.fact)} <span class="badge ${pctCls(a.pct)}">${fmt(a.pct,0)}%</span></td>`;}return `<tr><td>${name}</td><td class="num">${fmt(city[name].avg)}</td><td class="num">${fmt(city[name].period)}</td><td class="num">${fmt(total?city[name].period/total*100:0)}%</td>${extra}</tr>`;}).join("");}
 
 function renderMonth(){
   let days,daysInMonth,monthName,cafeData,prostData,idxMap,planArr,stratArr;
@@ -599,7 +641,11 @@ function renderMonth(){
     {label:"План на месяц (D51)",value:fmt(planMonth)+" тыс.",hint:(CURRENT.month==="apr26"||CURRENT.month==="may26"||CURRENT.month==="jun26"||CURRENT.month==="jul26"||CURRENT.month==="aug26"||CURRENT.month==="sep26"||CURRENT.month==="dec")?"D46 × "+daysInMonth:"D51"},
     {label:"% плана",value:fmt(m.period/planMonth*100)+"%",hint:"за "+m.days+" дн.",cls:m.period/planMonth>=0.95?"b-green":m.period/planMonth>=0.85?"b-yellow":"b-red"},
     {label:"Прогноз на месяц",value:fmt(forecast)+" тыс.",hint:daysInMonth+" дней"},
-    {label:"Отклонение прогноз−план",value:fmt(forecast-planMonth)+" тыс.",hint:"",cls:forecast>=planMonth?"b-green":"b-red"}
+    {label:"Отклонение прогноз−план",value:fmt(forecast-planMonth)+" тыс.",hint:"",cls:forecast>=planMonth?"b-green":"b-red"},
+    ...(CURRENT.month==="dec"?[
+      {label:"Трафик, чек/дн. (01–21.12)",value:fmt(TRAFFIC_DEC21.km.fact,0)+" / "+fmt(TRAFFIC_DEC21.km.plan,0),hint:fmt(TRAFFIC_DEC21.km.pct)+"% плана (21 дн.)",cls:pctCls(TRAFFIC_DEC21.km.pct)},
+      {label:"Ср. чек, руб (01–21.12)",value:fmt(AVGCHECK_DEC21.km.fact)+" / "+fmt(AVGCHECK_DEC21.km.plan),hint:fmt(AVGCHECK_DEC21.km.pct)+"% плана (21 дн.)",cls:pctCls(AVGCHECK_DEC21.km.pct)}
+    ]:[])
   ]);
   const ranked=m.pointAvg.map((v,i)=>[POINTS[i],v,i]).filter(x=>x[1]!==null&&x[1]>0).sort((a,b)=>b[1]-a[1]);
   renderRankTable(document.getElementById("topTable"),ranked.slice(0,10),planArr);
